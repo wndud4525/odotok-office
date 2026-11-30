@@ -205,6 +205,7 @@ a{color:inherit}
 .team-h .no{margin-left:auto;font-size:11px;font-weight:800;color:#B9AB8E;letter-spacing:1.2px}
 
 .tgrid{padding:12px;display:grid;grid-template-columns:1.05fr .95fr;gap:12px;align-items:start}
+.tgrid .col2{display:flex;flex-direction:column;gap:12px;min-width:0}
 .tgrid.one{grid-template-columns:1fr}
 .tgrid.three{grid-template-columns:repeat(3,1fr)}
 @media (max-width:860px){
@@ -601,6 +602,7 @@ footer b{color:var(--ink)}
           <p class="hint" id="flightNote"></p>
         </div>
       </div>
+      <div class="col2">
       <div class="blk">
         <div class="blk-h">숙소<span class="tail">2인 1실 · 1박</span></div>
         <div class="blk-b">
@@ -611,11 +613,10 @@ footer b{color:var(--ink)}
           <p class="hint" id="hotelNote"></p>
         </div>
       </div>
-    </div>
-    <div class="tgrid one" style="padding-top:0">
       <div class="blk">
         <div class="blk-h">시험 관련 정리<span class="tail">오도독밤카이브 · 레딧 복기</span></div>
         <div class="blk-b" id="examWork"></div>
+      </div>
       </div>
     </div>
     <div class="gbtns">
