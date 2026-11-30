@@ -1,14 +1,20 @@
 {
-  "updated": "2026-11-30 10:05",
+  "updated": "2026-11-30 18:50",
   "today": {
     "date": "2026-11-30",
     "weekday": "월",
+    "eyebrow": "MON · 2026.11.30 · BUSAN",
+    "greet": "오늘도 다 챙겨뒀어요",
+    "lead": "날씨 · 일정 · 원정 · 도구까지 네 팀이 한 장에 모았어요. 팀 뱃지를 누르면 그 자리로 데려다 드려요.",
     "weather": {
       "place": "부산 온천동",
       "cond": "맑음",
       "low": 5,
       "high": 17,
-      "dust": "좋음"
+      "dust": "좋음",
+      "source": "Apple Weather · AirKorea · 부산 온천동 기준",
+      "wear": "일교차 커서 도톰한 가디건·겉옷 추천",
+      "wearNote": "아침·저녁은 쌀쌀하고 낮에는 17°까지 올라가요. 얇은 이너 + 겉옷 조합이 좋아요."
     }
   },
   "schedules": [
@@ -38,7 +44,8 @@
     "datetime": "2027-01-07T13:00:00+09:00",
     "place": "오사카",
     "title": "NCLEX-RN 시험",
-    "party": "어머님과 2인"
+    "party": "어머님과 2인",
+    "note": "오사카 원정 — 1/7(목) 13:00 시험, 숙소·항공권 확정 전"
   },
   "flights": {
     "note": "성인 1인 왕복 · 2026-11-30 09:15~10:05 조회 기준",
@@ -109,133 +116,121 @@
       {
         "name": "1안 에어부산 16:30",
         "color": "#2D6CDF",
-        "values": [
-          285000,
-          285000,
-          295000,
-          296000,
-          295700,
-          335700,
-          335700,
-          360700,
-          360700,
-          360700
-        ]
+        "values": [285000, 285000, 295000, 296000, 295700, 335700, 335700, 360700, 360700, 360700]
       },
       {
         "name": "2안 이스타 07:55",
         "color": "#E8849E",
-        "values": [
-          337379,
-          337408,
-          359400,
-          360800,
-          370527,
-          374600,
-          407900,
-          359891,
-          359891,
-          359891
-        ]
+        "values": [337379, 337408, 359400, 360800, 370527, 374600, 407900, 359891, 359891, 359891]
       }
     ]
   },
-  "office": {
-    "buttons": [
-      {
-        "room": "office",
-        "label": "사무실 업무"
-      },
-      {
-        "room": "meeting",
-        "label": "회의 소집"
-      },
-      {
-        "room": "cafe",
-        "label": "커피 타임"
-      },
-      {
-        "room": "lounge",
-        "label": "휴식"
-      },
-      {
-        "room": "play",
-        "label": "놀이공간"
-      }
-    ],
-    "rooms": [
-      {
-        "id": "office",
-        "name": "오픈형 사무실",
-        "short": "사무실",
-        "caption": "업무 처리 중",
-        "labelX": 13.4,
-        "labelY": 78.5,
-        "lines": {
-          "bul": "오사카 항공권 체크 중!",
-          "bam": "복기 88항목 정리 중!",
-          "corn": "알갱이만큼 꼼꼼 체크 중 🌽",
-          "gam": "감 잡았어요, 할 일!"
-        }
-      },
-      {
-        "id": "meeting",
-        "name": "다용도 회의실",
-        "short": "회의실",
-        "caption": "회의 자료 띄우는 중",
-        "labelX": 32.8,
-        "labelY": 78.5,
-        "lines": {
-          "bul": "회의 소집! 자료 띄웠어요",
-          "bam": "화이트보드 준비 완료",
-          "corn": "회의 안건 톡톡 정리했어요",
-          "gam": "회의록은 제가 감당할게요!"
-        }
-      },
-      {
-        "id": "cafe",
-        "name": "셀프카페",
-        "short": "카페",
-        "caption": "커피 타임",
-        "labelX": 47.8,
-        "labelY": 78.5,
-        "lines": {
-          "bul": "커피 한 잔 마시는 중 ☕",
-          "bam": "라떼 하나 주세요",
-          "corn": "달콤한 옥수수 라떼 드세요",
-          "gam": "따뜻한 유자차 한 잔 어때요?"
-        }
-      },
-      {
-        "id": "lounge",
-        "name": "사랑방",
-        "short": "사랑방",
-        "caption": "잠깐 쉬는 중",
-        "labelX": 66.3,
-        "labelY": 78.5,
-        "lines": {
-          "bul": "잠깐 쉬는 중 🌿",
-          "bam": "여기 소파 최고야",
-          "corn": "노른자처럼 폭신해~",
-          "gam": "홍시처럼 말랑말랑 🌿"
-        }
-      },
-      {
-        "id": "play",
-        "name": "놀이공간",
-        "short": "놀이",
-        "caption": "한 판 쉬는 중",
-        "labelX": 87.8,
-        "labelY": 78.5,
-        "lines": {
-          "bul": "한 판만 하고 일할게요 🎮",
-          "bam": "이번엔 내가 이긴다!",
-          "corn": "팝콘처럼 튀어볼까요?",
-          "gam": "한 판만! 제가 이길 듯"
-        }
-      }
-    ]
-  },
+  "examWork": [
+    {
+      "name": "오도독밤카이브",
+      "value": "2,997문항",
+      "note": "모바일 라이브 · 레딧 복기 아카이브",
+      "state": "운영 중",
+      "tone": "mint"
+    },
+    {
+      "name": "레딧 신규 복기",
+      "value": "14건",
+      "note": "레딧_신규복기_20261125_20261130.txt",
+      "state": "신규",
+      "tone": "blue"
+    },
+    {
+      "name": "기존 복기 88항목",
+      "value": "병합 대기",
+      "note": "신규 14건과 합쳐 한 번에 정리",
+      "state": "대기",
+      "tone": "pink"
+    }
+  ],
+  "apps": [
+    {
+      "name": "오도독 사진 꾸미기",
+      "kind": "이미지 편집기",
+      "desc": "사진 보정 · 틀 · 모자이크 · 스티커",
+      "url": "https://wndud4525.github.io/odotok-photo-deco/",
+      "icon": "🖼️",
+      "tone": "pink"
+    },
+    {
+      "name": "오도독 PPT 메이커",
+      "kind": "PPT 편집기",
+      "desc": "내용 넣으면 파워포인트에서 고칠 수 있는 PPTX",
+      "url": "https://wndud4525.github.io/odotok-ppt-maker/",
+      "icon": "📊",
+      "tone": "mint"
+    },
+    {
+      "name": "오도독 자막 스튜디오",
+      "kind": "동영상 편집기",
+      "desc": "릴스 자막 얹고 영상 내보내기",
+      "url": "https://odotok-reels-studio.netlify.app",
+      "icon": "🎬",
+      "tone": "blue"
+    }
+  ],
+  "webtoons": [
+    {
+      "name": "수영 인스타툰",
+      "body": "까꿍 썸네일 v3 · 1화 물개쌤편 5컷",
+      "state": "확인 대기",
+      "tone": "pink"
+    },
+    {
+      "name": "오도독밤툰",
+      "body": "1화 · 자전거편 8컷",
+      "state": "대기",
+      "tone": "blue"
+    },
+    {
+      "name": "DRPI 핑크 PPTX",
+      "body": "원본유지 18장 · 요약본 15장",
+      "state": "완료",
+      "tone": "mint"
+    }
+  ],
+  "projects": [
+    {
+      "team": "엔클팀",
+      "title": "NCLEX & 오도독밤카이브",
+      "body": "모바일 2,997문항 라이브 · 신규 복기 14건 + 기존 88항목 병합 대기",
+      "status": "진행 중",
+      "meta": "복기 병합"
+    },
+    {
+      "team": "기타팀",
+      "title": "스타걸 가죽 다이어리 모임",
+      "body": "1기 성공 · 12/7 시즌2 예고 · 1회차 7인 정산 1인 14,600원",
+      "status": "확인 대기",
+      "meta": "정산 확인"
+    },
+    {
+      "team": "디자인팀",
+      "title": "수영 인스타툰",
+      "body": "까꿍 썸네일 v3 · 1화 물개쌤편 5컷",
+      "status": "확인 대기",
+      "meta": "시안 확인"
+    },
+    {
+      "team": "기타팀",
+      "title": "네이버 블로그 & 교회 소식지",
+      "body": "피스타쵸 스타일 초안 3편 · 항서교회 소식지 원고",
+      "status": "확인 대기",
+      "meta": "원고 검수"
+    },
+    {
+      "team": "기타팀",
+      "title": "체험단 신청",
+      "body": "무신사 25건 · 카카오 선물하기 36건 신청분",
+      "status": "확인 대기",
+      "meta": "당첨 발표 대기"
+    }
+  ],
   "files": [
     {
       "name": "DRPI_case_report_원본유지_핑크.pptx",
@@ -250,6 +245,13 @@
       "tone": "pk",
       "desc": "요약본 15장 · 사진 적은 버전",
       "date": "2026-11-29"
+    },
+    {
+      "name": "레딧_신규복기_20261125_20261130.txt",
+      "type": "TXT",
+      "tone": "bl",
+      "desc": "오늘 뽑은 레딧 신규 복기 14건",
+      "date": "2026-11-30"
     },
     {
       "name": "수영툰_1화_전체.png",
@@ -280,14 +282,6 @@
       "date": "2026-11-25"
     },
     {
-      "name": "오도독 자막 스튜디오",
-      "type": "WEB",
-      "tone": "bl",
-      "desc": "릴스 자막 얹고 영상 내보내기",
-      "date": "라이브",
-      "url": "https://odotok-reels-studio.netlify.app"
-    },
-    {
       "name": "오도독 사진 꾸미기",
       "type": "WEB",
       "tone": "pk",
@@ -302,61 +296,14 @@
       "desc": "내용 넣으면 편집 가능한 PPTX",
       "date": "라이브",
       "url": "https://wndud4525.github.io/odotok-ppt-maker/"
-    }
-  ],
-  "apps": [
+    },
     {
       "name": "오도독 자막 스튜디오",
+      "type": "WEB",
+      "tone": "bl",
       "desc": "릴스 자막 얹고 영상 내보내기",
-      "url": "https://odotok-reels-studio.netlify.app",
-      "icon": "🎬",
-      "tone": "blue"
-    },
-    {
-      "name": "오도독 사진 꾸미기",
-      "desc": "사진 보정·틀·스티커",
-      "url": "https://wndud4525.github.io/odotok-photo-deco/",
-      "icon": "🖼️",
-      "tone": "pink"
-    },
-    {
-      "name": "오도독 PPT 메이커",
-      "desc": "내용 넣으면 편집 가능한 PPTX",
-      "url": "https://wndud4525.github.io/odotok-ppt-maker/",
-      "icon": "📊",
-      "tone": "mint"
-    }
-  ],
-  "projects": [
-    {
-      "title": "NCLEX & 오도독밤카이브",
-      "body": "모바일 2,997문항 라이브 · 신규 복기 88항목 병합 대기",
-      "status": "진행 중",
-      "meta": "최신 복기 병합"
-    },
-    {
-      "title": "스타걸 가죽 다이어리 모임",
-      "body": "1기 성공 · 12/7 시즌2 예고 · 1회차 7인 정산 1인 14,600원",
-      "status": "확인 대기",
-      "meta": "정산 확인"
-    },
-    {
-      "title": "수영 인스타툰",
-      "body": "까꿍 썸네일 v3 · 1화 물개쌤편 5컷",
-      "status": "확인 대기",
-      "meta": "시안 확인"
-    },
-    {
-      "title": "네이버 블로그 & 교회 소식지",
-      "body": "피스타쵸 스타일 초안 3편 · 항서교회 소식지 원고",
-      "status": "확인 대기",
-      "meta": "원고 검수"
-    },
-    {
-      "title": "체험단 신청",
-      "body": "무신사 25건 · 카카오 선물하기 36건 신청분",
-      "status": "확인 대기",
-      "meta": "당첨 발표 대기"
+      "date": "라이브",
+      "url": "https://odotok-reels-studio.netlify.app"
     }
   ]
 }
