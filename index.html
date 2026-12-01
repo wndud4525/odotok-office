@@ -79,37 +79,36 @@ a{color:inherit}
 .top .right{margin-left:auto;text-align:right;font-size:10.5px;color:var(--ink-soft);line-height:1.35}
 .top .right b{display:block;font-size:12.5px;color:var(--ink)}
 
-/* ── 도트 오피스(슬림 배너) ─────────────────────────── */
+/* ── 도트 오피스(초슬림 미니 배너) ───────────────────── */
 .office{
-  position:relative;margin-top:12px;height:124px;overflow:hidden;
+  position:relative;margin-top:12px;height:66px;overflow:hidden;
   background:#F7F1E5;border:1px solid var(--line);box-shadow:var(--shadow);
 }
 .office canvas{position:absolute;inset:0;display:block;width:100%;height:100%;image-rendering:pixelated}
-.office .stns{position:absolute;inset:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.office .stns{position:absolute;inset:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
 .office .stn{
   position:relative;display:block;min-width:0;padding:0;border:0;background:none;
   font:inherit;color:inherit;cursor:pointer;touch-action:manipulation;
 }
 .office .stn:focus-visible{outline:2px solid var(--blue);outline-offset:-3px}
-.office .stn:hover .bb{background:#FFFDF6;border-color:var(--blue)}
+.office .stn:hover .bb{background:#fff;border-color:var(--blue)}
 .office .stn:active .bb{transform:translateX(-50%) translateY(1px)}
+/* 이름·상태는 머리 위 말풍선 대신 책상 앞 아주 작은 1줄 명패 */
 .office .bb{
-  position:absolute;left:50%;top:5px;transform:translateX(-50%);
-  background:#fff;border:1px solid var(--line);box-shadow:2px 2px 0 rgba(43,38,32,.14);
-  padding:2px 6px 3px;line-height:1.1;white-space:nowrap;text-align:left;
+  position:absolute;left:50%;bottom:3px;transform:translateX(-50%);
+  display:inline-flex;align-items:center;gap:2px;
+  background:rgba(255,253,246,.96);border:1px solid var(--line);
+  padding:1px 4px;line-height:1;white-space:nowrap;text-align:left;
+  box-shadow:1px 1px 0 rgba(43,38,32,.10);
 }
-.office .bb::after{
-  content:"";position:absolute;left:50%;bottom:-4px;width:4px;height:4px;
-  background:#fff;border-right:1px solid var(--line);border-bottom:1px solid var(--line);
-  transform:translateX(-50%) rotate(45deg);
-}
-.office .bb b{display:block;font-size:9.5px;letter-spacing:-.3px;line-height:1.15}
-.office .bb i{display:flex;align-items:center;gap:3px;font-style:normal;font-size:8.5px;color:var(--ink-soft);letter-spacing:-.2px;margin-top:1px}
-.office .bb i::before{content:"";width:4px;height:4px;background:#2FBF9B;border-radius:50%;flex:0 0 auto;animation:pulse 2s ease-in-out infinite}
+.office .bb b{font-size:7.5px;letter-spacing:-.35px;line-height:1;font-weight:800}
+.office .bb b::after{content:"·";margin:0 2px;color:var(--ink-mute);font-weight:400}
+.office .bb i{display:inline-flex;align-items:center;gap:2px;font-style:normal;font-size:7px;color:var(--ink-soft);letter-spacing:-.3px;line-height:1}
+.office .bb i::before{content:"";width:3px;height:3px;background:#2FBF9B;border-radius:50%;flex:0 0 auto;animation:pulse 2s ease-in-out infinite}
 .office .olive{
-  position:absolute;left:7px;bottom:5px;display:inline-flex;align-items:center;gap:4px;
-  background:rgba(255,255,255,.92);border:1px solid var(--line);padding:1px 6px;
-  font-size:9px;font-weight:800;letter-spacing:-.2px;pointer-events:none;
+  position:absolute;left:5px;bottom:3px;display:inline-flex;align-items:center;gap:3px;
+  background:rgba(255,255,255,.92);border:1px solid var(--line);padding:1px 4px;
+  font-size:8px;font-weight:800;letter-spacing:-.2px;pointer-events:none;line-height:1;
 }
 .office .olive i{width:5px;height:5px;background:#2FBF9B;border-radius:50%;box-shadow:0 0 0 2px rgba(47,191,155,.18);animation:pulse 2s ease-in-out infinite}
 @keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
@@ -174,11 +173,11 @@ a{color:inherit}
   .top{gap:8px;padding:10px 0 9px}
   .top h1{font-size:15px}
   .top .sub,.top .right span{display:none}
-  .office{height:114px;margin-top:10px}
-  .office .bb{top:4px;padding:2px 4px 3px}
-  .office .bb b{font-size:8.5px}
-  .office .bb i{font-size:7.5px;gap:2px}
-  .office .olive{font-size:8px;padding:0 4px;left:5px;bottom:4px;gap:3px}
+  .office{height:66px;margin-top:10px}
+  .office .bb{bottom:3px;padding:1px 4px;gap:2px}
+  .office .bb b{font-size:7px;letter-spacing:-.4px}
+  .office .bb b::after{content:none}
+  .office .bb i{display:none}
   .nowbar{padding:7px 8px;gap:4px 8px;margin-top:8px}
   .nowbar .wx{gap:4px}
   .nowbar .pill{font-size:10.5px;padding:4px 7px;gap:4px}
@@ -247,6 +246,39 @@ a{color:inherit}
   border:1px solid var(--hair);padding:1px 5px;letter-spacing:-.2px;white-space:nowrap;
 }
 
+/* ── 프로젝트팀(걸스저널 시즌2) ───────────────────── */
+.prjsum{
+  display:flex;align-items:center;gap:6px;background:#fff;border:1px solid var(--hair);
+  padding:4px 7px;margin:0 0 8px;font-size:10px;color:var(--ink-soft);letter-spacing:-.2px;
+}
+.prjsum b{font-size:13.5px;font-weight:800;color:#2C7A63;font-variant-numeric:tabular-nums;letter-spacing:-.5px}
+.prjsum .ok{margin-left:auto;font-size:9px;font-weight:800;color:#2C7A63;background:#EAF9F3;border:1px solid #9BD9C6;padding:1px 5px}
+.apr{border:1px solid var(--hair);background:#fff;padding:6px 8px 7px;margin-bottom:7px}
+.apr .ar{display:flex;align-items:baseline;gap:5px;flex-wrap:wrap;min-width:0}
+.apr .nm{font-size:12.5px;font-weight:800;letter-spacing:-.2px}
+.apr .hd{font-size:9.5px;color:var(--blue-deep);word-break:break-all}
+.apr .dt{margin-left:auto;font-size:9px;color:var(--ink-mute);white-space:nowrap}
+.apr .meta{display:flex;align-items:center;gap:4px;flex-wrap:wrap;margin-top:4px}
+.apr .meta .chip{font-size:9px;padding:1px 5px}
+.paybtn{
+  display:inline-flex;align-items:center;gap:4px;margin-top:5px;font:inherit;font-size:9.5px;font-weight:800;
+  letter-spacing:-.2px;padding:3px 7px;background:#fff;border:1px solid var(--line);color:var(--ink-soft);cursor:pointer;
+}
+.paybtn::before{content:"○";font-size:10px;line-height:1}
+.paybtn[aria-pressed="true"]{background:#EAF9F3;border-color:#2C7A63;color:#2C7A63}
+.paybtn[aria-pressed="true"]::before{content:"✓"}
+.chatrow{display:flex;gap:4px;flex-wrap:wrap}
+.chatrow .chatIn{
+  flex:1 1 100%;min-width:0;font:inherit;font-size:10.5px;padding:5px 7px;
+  border:1px solid var(--hair);background:#fff;color:var(--ink);letter-spacing:-.2px;
+}
+.chatrow .chatIn::placeholder{color:var(--ink-mute)}
+.chatrow .btn{flex:0 0 auto}
+.addrow{display:flex;gap:4px;margin-top:7px}
+.addrow input{flex:1;min-width:0;font:inherit;font-size:10.5px;padding:5px 7px;border:1px solid var(--hair);background:#fff;color:var(--ink)}
+.addrow input::placeholder{color:var(--ink-mute)}
+.formlink{display:inline-flex;align-items:center;gap:4px;font-size:10.5px;font-weight:800;color:var(--blue-deep);text-decoration:none;border-bottom:1px solid #B9CDF5;letter-spacing:-.2px}
+
 /* ── 휴지통 · 토스트 ─────────────────────────────────── */
 .trash[hidden]{display:none}
 .trash{position:fixed;inset:0;background:rgba(43,38,32,.55);z-index:70;display:flex;align-items:flex-end;justify-content:center}
@@ -290,6 +322,8 @@ a{color:inherit}
 .team[data-team="exam"]{--acc:var(--blue);--acc-soft:var(--blue-soft)}
 .team[data-team="design"]{--acc:var(--pink);--acc-soft:var(--pink-soft)}
 .team[data-team="etc"]{--acc:var(--mint);--acc-soft:var(--mint-soft)}
+.team[data-team="prj"]{--acc:#5FC3A8;--acc-soft:#EAF9F3}
+.board4 .team.wide{grid-column:1 / -1}
 .team.flash{animation:flash .85s ease-out 2}
 .team.hl{border-color:var(--blue);box-shadow:0 0 0 3px rgba(45,108,223,.14), var(--shadow)}
 @keyframes flash{
@@ -334,6 +368,9 @@ a{color:inherit}
 }
 .board4 .team{margin-top:0}
 .board4 .tgrid,.board4 .tgrid.three{grid-template-columns:1fr;padding:10px;gap:10px}
+@media (min-width:900px){
+  .board4 .team.wide .tgrid,.board4 .team.wide .tgrid.three{grid-template-columns:1.05fr .95fr 1.15fr}
+}
 .mini{display:none}
 .more{display:none}
 .mrow{display:flex;flex-direction:column;padding:4px 0;border-bottom:1px dashed #EDE3CE;min-width:0}
@@ -625,7 +662,7 @@ footer b{color:var(--ink)}
     <div class="mark">ㅂ</div>
     <div>
       <h1>주영님 비서실</h1>
-      <div class="sub" id="topSub">불이 · 오도독밤 · 옥수수 · 감 — 네 팀이 챙기는 오늘</div>
+      <div class="sub" id="topSub">불이 · 오도독밤 · 옥수수 · 감 · 실이 — 다섯 팀이 챙기는 오늘</div>
     </div>
     <div class="right">
       <b id="topDate">2026-12-01 화</b>
@@ -638,19 +675,21 @@ footer b{color:var(--ink)}
     <canvas id="dotOffice" aria-hidden="true"></canvas>
     <div class="stns" id="stns">
       <button class="stn" type="button" data-team="sec" aria-label="불이 · 날씨와 일정 챙기는 중 — 비서팀으로 이동">
-        <span class="bb"><b>불이 ㅂ</b><i>날씨·일정</i></span>
+        <span class="bb"><b>불이 ㅂ</b><i data-s="날씨">날씨·일정</i></span>
       </button>
       <button class="stn" type="button" data-team="exam" aria-label="오도독밤 · 원정 준비 중 — 엔클팀으로 이동">
-        <span class="bb"><b>오도독밤</b><i>원정 준비</i></span>
+        <span class="bb"><b>오도독밤</b><i data-s="원정">원정 준비</i></span>
       </button>
       <button class="stn" type="button" data-team="design" aria-label="옥수수 · 속지와 웹툰 — 디자인팀으로 이동">
-        <span class="bb"><b>옥수수</b><i>속지·웹툰</i></span>
+        <span class="bb"><b>옥수수</b><i data-s="속지">속지·웹툰</i></span>
       </button>
       <button class="stn" type="button" data-team="etc" aria-label="감 · 모임과 원고 — 기타팀으로 이동">
-        <span class="bb"><b>감</b><i>모임·원고</i></span>
+        <span class="bb"><b>감</b><i data-s="모임">모임·원고</i></span>
+      </button>
+      <button class="stn" type="button" data-team="prj" aria-label="실이 · 걸스저널 시즌2 준비 중 — 프로젝트팀으로 이동">
+        <span class="bb"><b>실이</b><i data-s="시즌2">시즌2 준비</i></span>
       </button>
     </div>
-    <span class="olive"><i></i>네 명 근무 중</span>
   </section>
 
   <!-- ══ 오늘 요약 바 ═══════════════════════════════════ -->
@@ -986,6 +1025,101 @@ footer b{color:var(--ink)}
     <button class="more" type="button" data-more="etc">자세히 보기 ▾</button>
   </section>
 
+  <!-- ══ 5. 프로젝트팀(걸스저널 시즌2) ═════════════════ -->
+  <section class="team wide" id="team-prj" data-team="prj">
+    <div class="team-h">
+      <button class="av" type="button" data-poke="sil" aria-label="실이에게 말 걸기"><svg viewBox="0 0 40 60" aria-hidden="true">
+                  <ellipse cx="20" cy="56.6" rx="9.8" ry="2.1" fill="#2B2620" opacity=".13"/>
+                  <g stroke="#2C7A63" stroke-width="2.2" stroke-linecap="round">
+                    <path d="M17 44.2 16.2 51.8"/><path d="M23 44.2 23.8 51.8"/>
+                  </g>
+                  <g fill="#FFFDF6" stroke="#2C7A63" stroke-width="1.5">
+                    <ellipse cx="15.8" cy="53.2" rx="3.2" ry="1.85"/><ellipse cx="24.2" cy="53.2" rx="3.2" ry="1.85"/>
+                  </g>
+                  <path d="M20 13.4 C28.4 13.4 34.9 19.7 34.9 28.3 C34.9 38.7 28.6 46.8 20 46.8 C11.4 46.8 5.1 38.7 5.1 28.3 C5.1 19.7 11.6 13.4 20 13.4 Z" fill="#5FC3A8" stroke="#2C7A63" stroke-width="2.2" stroke-linejoin="round"/>
+                  <path d="M9.7 22.2 C10.7 18.4 13.9 16.2 16.9 16 C14.1 18.8 12.1 22.6 11.5 27.4 C9.9 26.4 9.3 24.4 9.7 22.2 Z" fill="#A9E5D3" opacity=".75"/>
+                  <g stroke="#2C7A63" stroke-width="2" stroke-linecap="round" fill="none">
+                    <path d="M6.6 31.2 C5.2 34.8 5.2 38 6 39.8"/>
+                    <path d="M33.4 31.2 C34.8 34.8 34.8 38 34 39.8"/>
+                  </g>
+                  <g fill="#FFFDF6" stroke="#2C7A63" stroke-width="1.5">
+                    <circle cx="6.1" cy="41" r="2.05"/><circle cx="33.9" cy="41" r="2.05"/>
+                  </g>
+                  <g stroke="#2C7A63" stroke-width="1.6" stroke-linejoin="round">
+                    <rect x="14.6" y="6.2" width="10.8" height="7.6" rx="1.8" fill="#FFFDF6"/>
+                    <path d="M14.6 8.6 H25.4" stroke="#E8849E" stroke-width="1.3"/>
+                    <path d="M14.6 11.2 H25.4" stroke="#E8849E" stroke-width="1.3"/>
+                    <path d="M25.4 10 C28.6 10.4 29.4 13 27.6 14.6" fill="none" stroke="#E8849E" stroke-width="1.2" stroke-linecap="round"/>
+                  </g>
+                  <g class="eo" fill="#231106">
+                    <circle cx="15.1" cy="24.6" r="1.9"/><circle cx="24.9" cy="24.6" r="1.9"/><circle cx="14.5" cy="24.0" r=".55" fill="#FFF8EA"/><circle cx="24.3" cy="24.0" r=".55" fill="#FFF8EA"/>
+                  </g>
+                  <g class="ec" stroke="#231106" stroke-width="1.85" stroke-linecap="round">
+                    <path d="M13.2 24.9 H16.9"/><path d="M23.1 24.9 H26.8"/>
+                  </g>
+                  <circle cx="20" cy="24.2" r=".68" fill="#231106"/>
+                  <path d="M16.1 28.2 A1.95 1.95 0 0 0 20 28.2 A1.95 1.95 0 0 0 23.9 28.2"
+                        fill="none" stroke="#231106" stroke-width="1.3" stroke-linecap="round"/>
+                  <g fill="none" stroke="#231106" stroke-width="1.05" stroke-linecap="round">
+                    <path d="M14.4 27.8 q-1.75 2.2 0 4.4"/><path d="M25.6 27.8 q1.75 2.2 0 4.4"/>
+                  </g>
+                  <g stroke="#E86868" stroke-width="1.5" stroke-linecap="round">
+                    <path d="M10.2 29.0 11.3 26.7"/><path d="M11.5 29.4 12.6 27.1"/>
+                    <path d="M29.8 29.0 28.7 26.7"/><path d="M28.4 29.4 27.4 27.1"/>
+                  </g>
+                </svg></button>
+      <div class="hd">
+        <h2><span class="em">🧵</span>프로젝트팀<span class="own">담당 · 실이</span></h2>
+        <p class="tl" id="line-sil">걸스저널 시즌2 신청·준비, 제가 실 꿰어 챙길게요</p>
+      </div>
+      <span class="icnt" data-cnt="prj">진행 0/0</span>
+      <span class="no">05</span>
+    </div>
+    <div class="mini" id="mini-prj"></div>
+    <div class="full">
+    <div class="itmbar" data-team="prj">
+      <span class="ib-sum" data-sum="prj">항목 <b>0</b> · 진행중 <b>0</b></span>
+      <button class="ib-btn" type="button" data-act="filter" data-team="prj" aria-pressed="false">진행중만</button>
+      <button class="ib-btn sp" type="button" data-act="trash">🗑 휴지통 <b data-trashn>0</b></button>
+      <button class="ib-btn" type="button" data-act="reset" data-team="prj">초기화</button>
+    </div>
+    <div class="tgrid three">
+      <div class="blk">
+        <div class="blk-h">📝 네이버 폼 신청<span class="tail" id="prjFormTail">신청 0명</span></div>
+        <div class="blk-b">
+          <div class="prjsum"><span>이체 확인</span><b id="prjPayN">0</b><span id="prjPayCnt">/ 0명</span><span class="ok" id="prjPayOk" hidden>모두 확인</span></div>
+          <div id="prjFormList"></div>
+          <a class="formlink" id="prjFormLink" href="https://naver.me/5HywBIj9" target="_blank" rel="noopener">네이버 폼 열기 ↗</a>
+          <p class="hint" style="margin:6px 0 0">공개 페이지라 이름은 가운데만, 연락처는 싣지 않았어요.</p>
+        </div>
+      </div>
+      <div class="blk">
+        <div class="blk-h">💬 오픈채팅방<span class="tail">링크 저장</span></div>
+        <div class="blk-b">
+          <div class="chatrow">
+            <input class="chatIn" id="chatUrl" type="url" inputmode="url" autocomplete="off" placeholder="open.kakao.com/o/... 주소를 붙여넣기" aria-label="오픈채팅방 주소">
+            <button class="btn small" type="button" data-act="chat-save">저장</button>
+            <button class="btn small" type="button" data-act="chat-open">열기 ↗</button>
+            <button class="btn small" type="button" data-act="chat-copy">복사</button>
+          </div>
+          <p class="hint" id="chatState" style="margin:7px 0 0">아직 링크가 없어요. 방을 만든 뒤 주소를 붙여넣으면 이 기기에만 저장돼요.</p>
+        </div>
+      </div>
+      <div class="blk">
+        <div class="blk-h">✅ 모임 준비 · 재료<span class="tail" id="prjChkTail">0개</span></div>
+        <div class="blk-b">
+          <div id="prjCheck"></div>
+          <div class="addrow">
+            <input id="prjNewItem" type="text" autocomplete="off" placeholder="준비 항목 추가" aria-label="준비 항목 추가">
+            <button class="btn small" type="button" data-act="prj-add">+ 추가</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    </div>
+    <button class="more" type="button" data-more="prj">자세히 보기 ▾</button>
+  </section>
+
   </div>
 
   </div>
@@ -1055,12 +1189,12 @@ footer b{color:var(--ink)}
 
 <script type="application/json" id="fallback">
 {
- "updated": "2026-12-01 17:05",
+ "updated": "2026-12-01 23:45",
  "today": {
   "date": "2026-12-01",
   "weekday": "화",
   "eyebrow": "TUE · 2026.12.01 · BUSAN",
-  "greet": "12월 첫날, 다 챙겨뒀어요",
+  "greet": "12월 첫날, 다섯 팀이 다 챙겨뒀어요",
   "lead": "날씨 · 12월 달력 · 원정 · 도구까지 네 팀이 한 화면에 모았어요. 달력 날짜를 누르면 그날 일정이 아래에 펼쳐져요.",
   "weather": {
    "place": "부산 온천동",
@@ -1115,6 +1249,10 @@ footer b{color:var(--ink)}
   "etc": [
    "다이어리 모임 2기 12/14 남포동 — 카드뉴스 완성",
    "블로그 초안 3편 · 체험단 61건 결과 대기"
+  ],
+  "prj": [
+   "걸스저널 시즌2 폼 신청 2명 — 이체 확인 대기",
+   "12/14 남포동 모임 준비 8항목"
   ]
  },
  "calendar": {
@@ -1620,6 +1758,62 @@ footer b{color:var(--ink)}
    ]
   }
  ],
+ "prj": {
+  "title": "걸스저널 만들기 시즌2",
+  "when": "12/14(월) 18:30 · 남포동",
+  "formUrl": "https://naver.me/5HywBIj9",
+  "formNote": "네이버 폼 · 2번 문항 금액 2만원 확인 필요",
+  "applicants": [
+   {
+    "name": "이*진",
+    "handle": "@haesol_70_",
+    "cover": "와인",
+    "strap": "블랙",
+    "at": "12/1 12:15"
+   },
+   {
+    "name": "양*슬",
+    "handle": "@yes._.eul2",
+    "cover": "블랙",
+    "strap": "와인",
+    "at": ""
+   }
+  ],
+  "prep": [
+   {
+    "label": "남포동 장소 예약하기",
+    "note": "12/14(월) 18:30 · 남포동"
+   },
+   {
+    "label": "음료 준비하기",
+    "note": ""
+   },
+   {
+    "label": "다과 준비하기",
+    "note": ""
+   },
+   {
+    "label": "네이버 폼 2번 문항 금액(2만7천원→2만원) 확인",
+    "note": "신청 폼 문항 수정"
+   },
+   {
+    "label": "재료 구입 · 가죽 (검정/와인 · 12/4 테무)",
+    "note": "A7 커버용"
+   },
+   {
+    "label": "재료 구입 · A7 6공 바인더 링 (12/5 쿠팡)",
+    "note": ""
+   },
+   {
+    "label": "재료 구입 · 2mm 가죽 끈 (검정/와인)",
+    "note": ""
+   },
+   {
+    "label": "재료 구입 · A7 속지 인쇄 (80×120mm)",
+    "note": "속지 6종 PDF"
+   }
+  ]
+ },
  "projects": [
   {
    "team": "엔클팀",
@@ -1669,6 +1863,13 @@ footer b{color:var(--ink)}
    "body": "무신사 25건 · 카카오 선물하기 36건 신청분",
    "status": "확인 대기",
    "meta": "당첨 대기"
+  },
+  {
+   "team": "프로젝트팀",
+   "title": "걸스저널 만들기 시즌2",
+   "body": "12/14(월) 18:30 남포동 · 폼 신청 2명 · 준비 8항목(장소·음료·다과·재료 4종)",
+   "status": "진행 중",
+   "meta": "모집·준비"
   }
  ],
  "files": [
@@ -1808,6 +2009,8 @@ footer b{color:var(--ink)}
   store.del = store.del || {};
   store.meta = store.meta || {};
   store.filter = store.filter || {};
+  store.pay = store.pay || {};
+  store.addPrj = store.addPrj || [];
 
   function esc(s){
     return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){
@@ -1819,7 +2022,8 @@ footer b{color:var(--ink)}
 
   /* ── 상세 항목 상태(진행중 → 완료 → 기간만료) · 삭제 ────────── */
   var ST_NEXT = { "진행중": "완료", "완료": "기간만료", "기간만료": "진행중" };
-  var TEAM_NAME = { sec: "비서팀", exam: "엔클팀", design: "디자인팀", etc: "기타팀", cal: "캘린더" };
+  var TEAM_NAME = { sec: "비서팀", exam: "엔클팀", design: "디자인팀", etc: "기타팀", prj: "프로젝트팀", cal: "캘린더" };
+  var TEAM_IDS = ["sec", "exam", "design", "etc", "prj"];
   var META = {};
   var armKey = null, armEl = null, armTimer = null;
 
@@ -1906,7 +2110,7 @@ footer b{color:var(--ink)}
         if (hide) cnt[team].hidden++;
       }
     }
-    ["sec", "exam", "design", "etc"].forEach(function(t){
+    TEAM_IDS.forEach(function(t){
       var c = cnt[t] || { all: 0, doing: 0, hidden: 0 };
       var sum = document.querySelector('[data-sum="' + t + '"]');
       if (sum) sum.innerHTML = "항목 <b>" + c.all + "</b> · 진행중 <b>" + c.doing + "</b>" + (c.hidden ? " · 가림 <b>" + c.hidden + "</b>" : "");
@@ -1989,6 +2193,54 @@ footer b{color:var(--ink)}
       toast("복구했어요");
       return;
     }
+    if (act === "pay"){
+      var pk = b.getAttribute("data-pk");
+      if (store.pay[pk]) delete store.pay[pk]; else store.pay[pk] = true;
+      saveLS(store); paintPay();
+      toast(store.pay[pk] ? "이체 확인으로 표시했어요" : "이체 확인을 해제했어요");
+      return;
+    }
+    if (act === "chat-save"){
+      var inp = document.getElementById("chatUrl");
+      var u = ((inp && inp.value) || "").trim();
+      if (!u){ toast("오픈채팅방 주소를 먼저 붙여넣어 주세요"); if (inp) inp.focus(); return; }
+      store.chat = u; saveLS(store); paintChat();
+      toast("오픈채팅방 링크를 저장했어요");
+      return;
+    }
+    if (act === "chat-open"){
+      if (!store.chat){ toast("먼저 링크를 저장해 주세요"); return; }
+      window.open(store.chat, "_blank", "noopener");
+      return;
+    }
+    if (act === "chat-copy"){
+      if (!store.chat){ toast("먼저 링크를 저장해 주세요"); return; }
+      var link = store.chat;
+      var done = function(){ toast("오픈채팅방 링크를 복사했어요"); };
+      var fail = function(){
+        var el = document.getElementById("chatUrl");
+        if (el){ el.focus(); el.select(); try{ document.execCommand("copy"); done(); return; }catch(e){} }
+        toast("복사가 안 됐어요 — 입력칸에서 직접 복사해 주세요");
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(link).then(done, fail);
+      } else { fail(); }
+      return;
+    }
+    if (act === "prj-add"){
+      var box = document.getElementById("prjNewItem");
+      var label = ((box && box.value) || "").trim();
+      if (!label){ toast("추가할 항목을 적어 주세요"); if (box) box.focus(); return; }
+      if (prjItems().some(function(x){ return x.label === label; })){
+        toast("이미 있는 항목이에요"); return;
+      }
+      store.addPrj.push(label);
+      saveLS(store);
+      if (box) box.value = "";
+      renderPrjCheck(); applyItems();
+      toast("「" + label + "」 항목을 추가했어요");
+      return;
+    }
   });
 
   /* ── 팀으로 이동 (도트 오피스 캐릭터 누르기) ──────────── */
@@ -2027,10 +2279,11 @@ footer b{color:var(--ink)}
     bul:  ["제가 챙길게요! ㅂ", "날씨랑 일정, 다 확인했어요", "겉옷 하나 챙기세요!", "오늘도 화이팅이에요"],
     bam:  ["오도독~ 원정 준비 중이에요 🌰", "항공권 다시 볼까요?", "복기 14건 정리했어요", "제가 같이 갈게요!"],
     corn: ["톡톡 튀는 아이디어 중 🌽", "도구는 한 번에 열려요", "웹툰 5컷 확인해 주세요!", "알갱이만큼 꼼꼼히 볼게요"],
-    gam:  ["감 잡았어요! 🍅", "모임 정산 끝났어요", "원고 3편 기다리고 있어요", "제가 감당할게요!"]
+    gam:  ["감 잡았어요! 🍅", "모임 정산 끝났어요", "원고 3편 기다리고 있어요", "제가 감당할게요!"],
+    sil:  ["실 꿰었어요! 🧵", "폼 신청 2명 왔어요", "이체 확인 누르면 제가 세요", "12/14 남포동 준비 중이에요"]
   };
-  var pokeIdx = { bul: 1, bam: 1, corn: 1, gam: 1 };
-  var teamOf = { bul: "sec", bam: "exam", corn: "design", gam: "etc" };
+  var pokeIdx = { bul: 1, bam: 1, corn: 1, gam: 1, sil: 1 };
+  var teamOf = { bul: "sec", bam: "exam", corn: "design", gam: "etc", sil: "prj" };
   document.querySelectorAll(".av").forEach(function(btn){
     btn.addEventListener("click", function(){
       var k = btn.getAttribute("data-poke");
@@ -2202,6 +2455,7 @@ footer b{color:var(--ink)}
     renderCal(D);
     renderMinis(D);
     renderEtc(D);
+    renderPrj();
     var sn = document.getElementById("sparkNote");
     if (sn) sn.textContent = (D.trend && D.trend.note) || "";
     document.getElementById("todayMemo").value = store.memo || "";
@@ -2212,7 +2466,7 @@ footer b{color:var(--ink)}
     var host = document.getElementById("heroStatus");
     if (!host) return;
     var stt = D.status || {}, fl = [], total = 0;
-    ["sec", "exam", "design", "etc"].forEach(function(t){
+    TEAM_IDS.forEach(function(t){
       if (!stt[t]) return;
       total += stt[t].length;
       if (fl.length < 2 && stt[t][0]) fl.push(stt[t][0]);
@@ -2243,6 +2497,90 @@ footer b{color:var(--ink)}
         '<div class="blk-b">' + rows + (b.hint ? '<p class="hint">' + esc(b.hint) + '</p>' : "") + '</div>';
       host.appendChild(blk);
     });
+  }
+
+  /* ── 프로젝트팀(걸스저널 시즌2) ─────────────────────── */
+  function prjData(){ return (DATA && DATA.prj) || {}; }
+  function payKey(name){ return "pr|pay|" + name; }
+
+  function paintPay(){
+    var p = prjData(), list = p.applicants || [];
+    var n = list.filter(function(a){ return !!store.pay[payKey(a.name)]; }).length;
+    var num = document.getElementById("prjPayN");
+    if (num) num.textContent = n;
+    var cntEl = document.getElementById("prjPayCnt");
+    if (cntEl) cntEl.textContent = "/ " + list.length + "명";
+    var ok = document.getElementById("prjPayOk");
+    if (ok) ok.hidden = !(list.length && n === list.length);
+    var mb = document.querySelectorAll("#mini-prj .mrow b");
+    if (mb[1]) mb[1].textContent = "💳 이체 확인 " + n + "/" + list.length + "";
+    document.querySelectorAll('.paybtn[data-pk]').forEach(function(b){
+      b.setAttribute("aria-pressed", String(!!store.pay[b.getAttribute("data-pk")]));
+    });
+  }
+
+  function renderPrjForm(){
+    var p = prjData(), host = document.getElementById("prjFormList");
+    if (!host) return;
+    var list = p.applicants || [];
+    host.innerHTML = list.map(function(a){
+      var k = payKey(a.name);
+      return '<div class="apr">' +
+        '<div class="ar"><b class="nm">' + esc(a.name) + '</b>' +
+          (a.handle ? '<span class="hd">' + esc(a.handle) + '</span>' : '') +
+          (a.at ? '<span class="dt">' + esc(a.at) + '</span>' : '') + '</div>' +
+        '<div class="meta"><span class="chip pk">커버 ' + esc(a.cover || "-") + '</span>' +
+          '<span class="chip gy">끈 ' + esc(a.strap || "-") + '</span></div>' +
+        '<button class="paybtn" type="button" data-act="pay" data-pk="' + esc(k) + '" aria-pressed="' +
+          (!!store.pay[k]) + '">이체 확인</button>' +
+        '</div>';
+    }).join("");
+    var tail = document.getElementById("prjFormTail");
+    if (tail) tail.textContent = "신청 " + list.length + "명";
+    var link = document.getElementById("prjFormLink");
+    if (link && p.formUrl) link.setAttribute("href", p.formUrl);
+  }
+
+  function prjItems(){
+    var p = prjData();
+    var base = (p.prep || []).map(function(x){ return (typeof x === "string") ? { label: x } : x; });
+    return base.concat((store.addPrj || []).map(function(l){ return { label: l, custom: true }; }));
+  }
+
+  function renderPrjCheck(){
+    var host = document.getElementById("prjCheck");
+    if (!host) return;
+    var items = prjItems();
+    host.innerHTML = items.map(function(x){
+      var key = "p|" + x.label;
+      var base = x.state === "완료" ? "완료" : "진행중";
+      regItem(key, "prj", x.label);
+      return '<div class="erow itm" data-ik="' + esc(key) + '" data-team="prj" data-base="' + esc(base) +
+        '" data-nm="' + esc(x.label) + '">' +
+        '<div style="min-width:0;flex:1"><div class="nm">' + esc(x.label) +
+          (x.custom ? ' <span style="font-size:8.5px;color:#9C9284;font-weight:700">직접 추가</span>' : '') + '</div>' +
+          (x.note ? '<div class="nt">' + esc(x.note) + '</div>' : '') + '</div>' +
+        ctl(key, "prj", x.label, base, stateOf(key, base)) + '</div>';
+    }).join("");
+    var t = document.getElementById("prjChkTail");
+    if (t) t.textContent = items.length + "개";
+  }
+
+  function paintChat(){
+    var inp = document.getElementById("chatUrl");
+    if (inp && document.activeElement !== inp) inp.value = store.chat || "";
+    var st = document.getElementById("chatState");
+    if (!st) return;
+    st.innerHTML = store.chat
+      ? "저장됨 · 이 기기 브라우저에만 보관돼요"
+      : "아직 링크가 없어요. 방을 만든 뒤 주소를 붙여넣으면 이 기기에만 저장돼요.";
+  }
+
+  function renderPrj(){
+    renderPrjForm();
+    renderPrjCheck();
+    paintPay();
+    paintChat();
   }
 
   function renderProjects(ps){
@@ -2453,6 +2791,15 @@ footer b{color:var(--ink)}
       ['✏️ 블로그 · 소식지', '초안 3편 · 검수 대기'],
       ['🎁 체험단', '무신사 25 · 카카오 36']
     ]);
+    var pj = D.prj || {};
+    var apps = pj.applicants || [];
+    var prep = prjItems();
+    setMini('prj', [
+      ['📝 폼 신청 ' + apps.length + '명', apps.map(function(a){ return a.name; }).join(' · ')],
+      ['💳 이체 확인 0/' + apps.length, '누르면 바로 집계'],
+      ['🧵 준비 ' + prep.length + '항목', '장소 · 음료 · 다과 · 재료']
+    ]);
+    paintPay();
   }
 
   document.querySelectorAll('.more').forEach(function(b){
@@ -2526,9 +2873,10 @@ footer b{color:var(--ink)}
       bul:  { b: "#3E7BE0", d: "#2456B4", l: "#7FA9EA" },
       bam:  { b: "#F5D88E", d: "#33170A", l: "#FBEAB8" },
       corn: { b: "#F7C948", d: "#4A3208", l: "#FBE28C" },
-      gam:  { b: "#F0813C", d: "#7A3410", l: "#F7A166" }
+      gam:  { b: "#F0813C", d: "#7A3410", l: "#F7A166" },
+      prj:  { b: "#5FC3A8", d: "#2C7A63", l: "#A9E5D3" }
     };
-    var WHO = ["bul", "bam", "corn", "gam"];
+    var WHO = ["bul", "bam", "corn", "gam", "prj"];
 
     function size(){
       var r = cv.getBoundingClientRect();
@@ -2539,7 +2887,7 @@ footer b{color:var(--ink)}
       cv.height = Math.round(H * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.imageSmoothingEnabled = false;
-      u = Math.max(3, Math.min(4, Math.round(H / 41)));
+      u = Math.max(2, Math.min(4, Math.round(H / 41)));
     }
 
     function rect(x, y, w, h, col){
@@ -2599,7 +2947,7 @@ footer b{color:var(--ink)}
 
     function station(cx, by, who, t, i){
       var p = PAL[who];
-      var sw = W / 4;
+      var sw = W / WHO.length;
       var dw = Math.min(22, Math.max(14, Math.round((sw / u) * 0.2)));
       var arm = ((Math.floor(t / 190) + i) % 2) ? 1 : 0;
       var bob = (Math.floor((t + i * 430) / 1300) % 2) ? 1 : 0;
@@ -2668,14 +3016,23 @@ footer b{color:var(--ink)}
         P(-2, 5, 1, 1, "#E5A82C");
         P(-8, 16, 1, 6, "#6FA83C");
         P(7, 16, 1, 6, "#6FA83C");
-      } else {
+      } else if (who === "gam"){
         P(-5, 23 + bob, 10, 2, "#6FA83C");
         P(-2, 25 + bob, 4, 1, "#6FA83C");
         P(-6, 22 + bob, 2, 1, "#6FA83C");
         P(4, 22 + bob, 2, 1, "#6FA83C");
         P(-5, 6, 2, 12, "rgba(255,255,255,.16)");
+      } else {
+        /* 실이 — 민트 몸통 + 앞치마 끈(뒤에서 세로 두 줄) + 허리 매듭 + 실 몽치 */
+        P(-6, 7, 1, 11, "#A9E5D3");
+        P(5, 7, 1, 11, "#A9E5D3");
+        P(-7, 5, 14, 2, "#DCF4EB");
+        P(-2, 4, 4, 2, "#DCF4EB");
+        P(-1, 2, 2, 1, "#A9E5D3");
+        P(-4, 18, 2, 1, "#A9E5D3");
+        P(6, 9, 2, 2, "#E8849E");
+        P(-5, 6, 1, 11, "rgba(255,255,255,.22)");
       }
-
       /* 타이핑하는 팔 — 책상 위 손 */
       P(-11, 8 + arm, 2, 4, p.d);
       P(9, 8 + (1 - arm), 2, 4, p.d);
@@ -2692,7 +3049,7 @@ footer b{color:var(--ink)}
       var t = ts || 0;
       var floorH = Math.max(7, Math.round(u * 2.2));
       var by = H - floorH;
-      var sw = W / 4;
+      var sw = W / WHO.length;
 
       rect(0, 0, W, H, "#F7F1E5");
       ctx.fillStyle = "rgba(205,190,165,.28)";
@@ -2702,19 +3059,20 @@ footer b{color:var(--ink)}
       rect(0, by, W, floorH, "#EADDC6");
       rect(0, by, W, 2, "#D8C7A8");
 
-      if (W > 700){
+      /* 벽·바닥 소품 — 다섯 자리 사이 빈칸에만 놓는다(캐릭터와 겹치지 않게) */
+      if (W >= 820){
         frame(26, by);
-        frame(W - 74, by);
-        clock(Math.round(W * 0.5), by);
-        cooler(Math.round(W * 0.5), by);
-        cabinet(Math.round(W * 0.25), by);
-        cabinet(Math.round(W * 0.75), by);
+        frame(W - 58, by);
       }
-      if (W > 560 && W <= 700){
-        plant(Math.round(W * 0.25), by);
-        plant(Math.round(W * 0.75), by);
+      if (W >= 760){
+        for (var g = 1; g < WHO.length; g++){
+          if (g % 2) cabinet(Math.round(sw * g), by);
+          else plant(Math.round(sw * g), by);
+        }
+      } else if (W >= 600){
+        for (var g2 = 1; g2 < WHO.length; g2++) plant(Math.round(sw * g2), by);
       }
-      for (var i = 0; i < 4; i++){
+      for (var i = 0; i < WHO.length; i++){
         station(Math.round(sw * (i + 0.5)), by, WHO[i], t, i);
       }
     }
