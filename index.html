@@ -79,28 +79,47 @@ a{color:inherit}
 .top .right{margin-left:auto;text-align:right;font-size:10.5px;color:var(--ink-soft);line-height:1.35}
 .top .right b{display:block;font-size:12.5px;color:var(--ink)}
 
-/* ── 히어로 ───────────────────────────────────────────── */
+/* ── 히어로(3D 워크스테이션) ─────────────────────── */
 .hero{
-  display:grid;grid-template-columns:.84fr 1.16fr;
+  display:grid;grid-template-columns:342px 1fr;
   background:var(--paper);border:1px solid var(--line);box-shadow:var(--shadow);
   margin-top:14px;overflow:hidden;
 }
-.hero-media{position:relative;background:#FBF2E3;border-right:1px solid var(--line);min-width:0;overflow:hidden}
-.hero-media img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;object-position:50% 46%}
-.live{
-  position:absolute;left:14px;bottom:14px;
-  display:inline-flex;align-items:center;gap:7px;
-  background:#fff;border:1px solid var(--line);padding:5px 10px;
-  font-size:11.5px;font-weight:800;letter-spacing:-.2px;
-  box-shadow:2px 2px 0 rgba(43,38,32,.18);
+.hero-media{position:relative;background:#EFE7DA;border-right:1px solid var(--line);min-width:0;overflow:hidden;min-height:300px}
+.hero-media canvas{position:absolute;inset:0;display:block;width:100%;height:100%;touch-action:none;cursor:grab}
+.hero-media canvas:active{cursor:grabbing}
+.hero-media img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;object-position:50% 46%;transition:opacity .35s}
+.hero-media img.is-hidden{opacity:0;pointer-events:none}
+.teamtag{
+  position:absolute;left:8px;top:8px;z-index:2;
+  background:rgba(255,255,255,.94);border:1px solid var(--line);
+  font-size:10px;font-weight:800;letter-spacing:-.2px;padding:3px 7px;
+  max-width:calc(100% - 16px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
 }
-.live i{width:8px;height:8px;background:#2FBF9B;border-radius:50%;box-shadow:0 0 0 3px rgba(47,191,155,.18);animation:pulse 2s ease-in-out infinite}
+.hero-team-btns{position:absolute;right:7px;bottom:7px;z-index:2;display:flex;gap:3px}
+.hero-team-btns button{
+  font:inherit;font-size:9px;font-weight:800;padding:2px 5px;border:1px solid var(--line);
+  background:rgba(255,255,255,.94);cursor:pointer;color:var(--ink);letter-spacing:-.2px;
+}
+.hero-team-btns button[aria-pressed="true"]{background:var(--blue);color:#fff;border-color:var(--blue-deep)}
+.live{
+  position:absolute;left:8px;bottom:7px;z-index:2;
+  display:inline-flex;align-items:center;gap:5px;
+  background:rgba(255,255,255,.94);border:1px solid var(--line);padding:3px 7px;
+  font-size:9.5px;font-weight:800;letter-spacing:-.2px;
+}
+.live i{width:6px;height:6px;background:#2FBF9B;border-radius:50%;box-shadow:0 0 0 2px rgba(47,191,155,.18);animation:pulse 2s ease-in-out infinite}
 @keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+.status{border:1px solid #EAD9AE;background:linear-gradient(#FFFCF2,#FDF6E1);padding:7px 9px;margin:4px 0 9px}
+.status b{display:block;font-size:9.5px;letter-spacing:.4px;color:#8A6B1F;margin-bottom:3px}
+.status ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:2px}
+.status li{font-size:11px;color:#6B5B47;line-height:1.4;padding-left:9px;position:relative}
+.status li::before{content:"";position:absolute;left:0;top:6px;width:4px;height:4px;background:var(--blue)}
 
-.hero-body{padding:20px 22px 16px;display:flex;flex-direction:column;min-width:0}
-.eyebrow{font-size:10.5px;font-weight:800;letter-spacing:1.7px;color:#9C8769}
-.hero-body h1{font-size:33px;line-height:1.12;margin:7px 0 3px;letter-spacing:-1.4px}
-.greet{margin:0 0 9px;font-size:18px;font-weight:800;color:var(--blue);letter-spacing:-.6px}
+.hero-body{padding:14px 18px 13px;display:flex;flex-direction:column;min-width:0}
+.eyebrow{font-size:10px;font-weight:800;letter-spacing:1.6px;color:#9C8769}
+.hero-body h1{font-size:26px;line-height:1.12;margin:5px 0 2px;letter-spacing:-1.1px}
+.greet{margin:0 0 8px;font-size:15.5px;font-weight:800;color:var(--blue);letter-spacing:-.5px}
 .lead{margin:0 0 12px;font-size:12.5px;color:var(--ink-soft);line-height:1.6}
 .wx{display:flex;flex-wrap:wrap;gap:6px}
 .pill{
@@ -120,12 +139,12 @@ a{color:inherit}
 .hero .wear{margin-bottom:13px}
 .wear b{display:block;font-size:11px;color:#8A6B1F;letter-spacing:.2px}
 .counters{
-  display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--hair);
+  display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--hair);
   border:1px solid var(--hair);margin-top:auto;
 }
-.cnt{background:var(--paper);padding:12px 12px;min-width:0}
-.cnt b{display:block;font-size:20px;line-height:1.15;letter-spacing:-.8px}
-.cnt span{font-size:10.5px;color:var(--ink-soft)}
+.cnt{background:var(--paper);padding:9px 10px;min-width:0}
+.cnt b{display:block;font-size:18px;line-height:1.15;letter-spacing:-.8px}
+.cnt span{font-size:10px;color:var(--ink-soft)}
 .cnt:nth-child(1) b{color:var(--blue)}
 .cnt:nth-child(2) b{color:var(--yellow-deep)}
 .cnt:nth-child(3) b{color:var(--mint-deep)}
@@ -133,24 +152,27 @@ a{color:inherit}
 
 @media (max-width:860px){
   .hero{grid-template-columns:1fr}
-  .hero-media{border-right:0;border-bottom:1px solid var(--line);aspect-ratio:4/3}
-  .hero-body{padding:16px 16px 13px}
-  .hero-body h1{font-size:27px}
-  .greet{font-size:16px}
+  .hero-media{border-right:0;border-bottom:1px solid var(--line);height:200px;min-height:200px}
+  .hero-body{padding:12px 14px 11px}
+  .hero-body h1{font-size:23px}
+  .greet{font-size:14.5px}
 }
 @media (max-width:520px){
   body{padding:0 10px 34px}
   .top{gap:8px;padding:10px 0 9px}
   .top h1{font-size:15px}
   .top .sub,.top .right span{display:none}
-  .hero-media{aspect-ratio:1/1}
-  .counters{grid-template-columns:1fr 1fr}
-  .cnt b{font-size:18px}
+  .hero-media{height:186px;min-height:186px}
+  .counters{grid-template-columns:repeat(4,1fr)}
+  .cnt b{font-size:15px}
+  .cnt span{font-size:9.5px}
 }
 
 /* ── 팀 바로가기 ──────────────────────────────────────── */
 .tnav{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:14px}
 @media (max-width:760px){.tnav{grid-template-columns:1fr 1fr}}
+@media (max-width:700px){.tnav{display:none}}
+@media (max-width:520px){.tnav{gap:6px;margin-top:10px}.tbtn{padding:7px 8px;gap:5px}.tbtn .em{font-size:14px}.tbtn .tx b{font-size:11.5px}.tbtn .tx small{font-size:9px}}
 .tbtn{
   --acc:var(--yellow);--acc-soft:var(--yellow-soft);
   display:flex;align-items:center;gap:8px;text-align:left;
@@ -179,6 +201,7 @@ a{color:inherit}
 .team[data-team="design"]{--acc:var(--pink);--acc-soft:var(--pink-soft)}
 .team[data-team="etc"]{--acc:var(--mint);--acc-soft:var(--mint-soft)}
 .team.flash{animation:flash .85s ease-out 2}
+.team.hl{border-color:var(--blue);box-shadow:0 0 0 3px rgba(45,108,223,.14), var(--shadow)}
 @keyframes flash{
   0%{box-shadow:0 0 0 0 rgba(45,108,223,.5), var(--shadow)}
   100%{box-shadow:0 0 0 13px rgba(45,108,223,0), var(--shadow)}
@@ -212,6 +235,88 @@ a{color:inherit}
   .tgrid,.tgrid.three{grid-template-columns:1fr}
 }
 
+/* ── 4팀 2×2 보드 ──────────────────────────────────── */
+.board4{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px;align-items:stretch}
+.maincol{display:flex;flex-direction:column}
+@media (max-width:700px){
+  .maincol #board4{order:1;margin-top:12px}
+  .maincol #cal{order:2;margin-top:12px}
+}
+.board4 .team{margin-top:0}
+.board4 .tgrid,.board4 .tgrid.three{grid-template-columns:1fr;padding:10px;gap:10px}
+.mini{display:none}
+.more{display:none}
+.mrow{display:flex;flex-direction:column;padding:4px 0;border-bottom:1px dashed #EDE3CE;min-width:0}
+.mrow:last-child{border-bottom:0}
+.mrow b{font-size:11px;letter-spacing:-.2px;line-height:1.25;color:var(--ink)}
+.mrow span{font-size:9.5px;color:var(--ink-soft);line-height:1.3;margin-top:1px;overflow-wrap:anywhere}
+@media (max-width:700px){
+  .board4{grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+  .board4 .team{box-shadow:2px 2px 0 rgba(43,38,32,.1);border-left-width:4px}
+  .board4 .team-h{padding:7px 8px;gap:0}
+  .board4 .av,.board4 .own,.board4 .no,.board4 .tl{display:none}
+  .board4 .team-h h2{font-size:12px;gap:4px;letter-spacing:-.5px;line-height:1.2}
+  .board4 .team-h h2 .em{font-size:12px}
+  .board4 .mini{display:block;padding:6px 7px 7px}
+  .board4 .full{display:none}
+  .board4 .more{display:block;width:calc(100% - 14px);margin:0 7px 7px;font:inherit;font-size:10px;font-weight:800;padding:4px 0;background:#fff;border:1px solid var(--line);cursor:pointer}
+  .board4 .team.detail-open .full{display:block}
+  .board4 .team.detail-open .mini{display:none}
+  .board4 .team.detail-open .av,.board4 .team.detail-open .tl{display:block}
+  .board4 .tgrid{padding:8px;gap:8px}
+}
+
+/* ── 12월 일정 달력 ─────────────────────────────────── */
+.calbox{margin-top:14px;background:var(--paper);border:1px solid var(--line);box-shadow:var(--shadow)}
+.calbox .blk-h{font-size:12px;padding:9px 12px}
+.cal-wrap{padding:10px 12px 10px}
+.cal-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px}
+.cal-dow{font-size:10px;font-weight:800;color:var(--ink-soft);text-align:center;padding:1px 0 3px}
+.cal-dow.sun{color:#C0453C}
+.cal-dow.sat{color:var(--blue-deep)}
+.cal-cell{border:1px solid var(--hair);background:#fff;padding:3px 4px 4px;min-height:62px;min-width:0;cursor:pointer;overflow:hidden}
+.cal-cell.empty{background:#FBF7EC;border-style:dashed;cursor:default}
+.cal-num{font-size:10.5px;font-weight:800;color:var(--ink);line-height:1.15;display:inline-block}
+.cal-cell.sun .cal-num{color:#C0453C}
+.cal-cell.sat .cal-num{color:var(--blue-deep)}
+.cal-cell.today{border-color:var(--blue);background:var(--blue-soft);box-shadow:inset 0 0 0 1px var(--blue)}
+.cal-cell.today .cal-num{background:var(--blue);color:#fff;padding:0 4px}
+.cal-cell.sel{outline:2px solid var(--ink);outline-offset:-2px}
+.cal-ev{display:block;margin-top:2px;font-size:9px;font-weight:700;line-height:1.3;padding:0 2px;border-left:2px solid var(--hair);background:#F3EEE2;color:var(--ink-soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cal-ev.bl{border-left-color:var(--blue);background:var(--blue-soft);color:var(--blue-deep)}
+.cal-ev.pk{border-left-color:var(--pink);background:var(--pink-soft);color:var(--pink-deep)}
+.cal-ev.mt{border-left-color:var(--mint);background:var(--mint-soft);color:var(--mint-deep)}
+.cal-ev.yl{border-left-color:#D9AE33;background:var(--yellow-soft);color:#8A6B1F}
+.cal-ev.gy{border-left-color:#CFC4AC;background:#F3EEE2;color:var(--ink-soft)}
+.cal-detail{margin-top:9px;border:1px solid var(--hair);background:#fff}
+.cal-detail .cd-h{display:flex;align-items:center;gap:6px;padding:5px 9px;background:var(--cream);border-bottom:1px solid var(--hair);font-size:11px;font-weight:800;letter-spacing:-.2px}
+.cal-detail .cd-h .tail{margin-left:auto;font-size:9.5px;font-weight:600;color:var(--ink-mute)}
+.cd-row{display:flex;gap:8px;padding:6px 9px;border-bottom:1px dashed #EDE3CE;font-size:11px;line-height:1.4}
+.cd-row:last-child{border-bottom:0}
+.cd-row .ck{flex:0 0 34px;font-size:9.5px;font-weight:800;color:var(--ink-soft);white-space:nowrap}
+.cd-row .cx{min-width:0}
+.cd-row b{display:block;font-size:11.5px;letter-spacing:-.2px}
+.cd-row small{display:block;font-size:10px;color:var(--ink-soft);margin-top:1px}
+.cd-empty{padding:9px;font-size:10.5px;color:var(--ink-mute)}
+@media (max-width:520px){
+  .cal-wrap{padding:8px 6px 8px}
+  .cal-grid{gap:2px}
+  .cal-dow{font-size:8.5px;padding-bottom:2px}
+  .cal-cell{min-height:50px;padding:1px 2px 2px}
+  .cal-num{font-size:9px}
+  .cal-cell.today .cal-num{padding:0 2px}
+  .cal-ev{font-size:7.5px;border-left-width:1.5px;padding:0 1px;margin-top:1px;line-height:1.25}
+  .calbox .blk-h{font-size:11.5px;padding:7px 9px}
+  .cal-detail .cd-h{font-size:10.5px}
+  .cd-row{padding:5px 8px;font-size:10.5px}
+  .cd-row b{font-size:11px}
+  .cd-row small{font-size:9.5px}
+  .cd-row .ck{flex:0 0 30px;font-size:9px}
+  .hero-body{padding:14px 14px 12px}
+  .hero-body h1{font-size:24px}
+  .lead{font-size:11.5px}
+}
+
 .blk{border:1px solid var(--hair);background:#FFFDF7;min-width:0}
 .blk-h{
   display:flex;align-items:center;gap:6px;
@@ -227,6 +332,10 @@ a{color:inherit}
 .wnow .big{font-size:25px;font-weight:800;letter-spacing:-1.1px;line-height:1.05}
 .wnow .sm{font-size:11px;color:var(--ink-soft);margin-top:1px}
 .wchips{display:flex;flex-wrap:wrap;gap:5px;margin-top:9px}
+.whours{display:grid;grid-template-columns:repeat(6,1fr);gap:1px;background:var(--hair);border:1px solid var(--hair);margin-top:9px}
+.whour{background:#fff;text-align:center;padding:5px 1px;min-width:0}
+.whour b{display:block;font-size:9.5px;color:var(--ink-mute);font-weight:700}
+.whour span{display:block;font-size:11.5px;font-weight:800;margin-top:1px;letter-spacing:-.3px}
 .chip{border:1px solid var(--line);background:#fff;font-size:10.5px;padding:2px 7px;white-space:nowrap;font-weight:600}
 .chip.mt{background:var(--mint-soft);border-color:var(--mint);color:var(--mint-deep)}
 .chip.bl{background:var(--blue-soft);border-color:var(--blue);color:var(--blue-deep)}
@@ -429,38 +538,45 @@ footer b{color:var(--ink)}
       <div class="sub" id="topSub">불이 · 오도독밤 · 옥수수 · 감 — 네 팀이 챙기는 오늘</div>
     </div>
     <div class="right">
-      <b id="topDate">2026-11-30 월</b>
-      <span id="topUpdated">업데이트 18:50</span>
+      <b id="topDate">2026-12-01 화</b>
+      <span id="topUpdated">업데이트 17:05</span>
     </div>
   </header>
 
   <!-- ══ 히어로 ═════════════════════════════════════════ -->
   <section class="hero" id="hero">
-    <div class="hero-media">
+    <div class="hero-media" id="heroMedia">
+      <canvas id="hero3d" aria-label="불이 3D 워크스테이션 — 손가락으로 돌려 네 팀을 볼 수 있어요"></canvas>
       <img id="heroImg" src="assets/office-hero-3d.webp" width="1100" height="1100"
-           alt="파란 ㅂ 모양 클레이 캐릭터 불이가 따뜻한 3D 미니어처 비서실에서 컴퓨터로 일하고 있어요">
+           alt="파란 ㅂ 모양 불이가 흰 책상 위 실버 노트북으로 일하는 3D 일러스트">
       <span class="live"><i></i>불이 상주 중</span>
+      <div class="teamtag" id="heroTeam">비서팀 · 12월 일정·알람 챙기는 중</div>
+      <div class="hero-team-btns" role="group" aria-label="팀 방향으로 돌리기">
+        <button type="button" data-go="0" aria-pressed="true">비서</button>
+        <button type="button" data-go="1" aria-pressed="false">엔클</button>
+        <button type="button" data-go="2" aria-pressed="false">디자인</button>
+        <button type="button" data-go="3" aria-pressed="false">기타</button>
+      </div>
     </div>
     <div class="hero-body">
-      <div class="eyebrow" id="heroDate">MON · 2026.11.30 · BUSAN</div>
+      <div class="eyebrow" id="heroDate">TUE · 2026.12.01 · BUSAN</div>
       <h1 id="heroTitle">주영님 비서실</h1>
-      <p class="greet" id="heroGreet">오늘도 다 챙겨뒀어요</p>
-      <p class="lead" id="heroLead">날씨 · 일정 · 원정 · 도구까지 네 팀이 한 장에 모았어요. 팀 뱃지를 누르면 그 자리로 데려다 드려요.</p>
+      <p class="greet" id="heroGreet">12월 첫날, 다 챙겨뒀어요</p>
+      <div class="status">
+        <b>지금 불이가 챙기는 중</b>
+        <ul id="heroStatus"></ul>
+      </div>
       <div class="wx">
-        <span class="pill yl" id="pillWx">☀️ 부산 5° ~ 17°</span>
-        <span class="pill mt" id="pillDust">🌿 미세먼지 좋음</span>
-        <span class="pill bl">🧥 겉옷 챙기기</span>
+        <span class="pill yl" id="pillWx">☀️ 부산 11° ~ 19°</span>
+        <span class="pill mt" id="pillDust">🌿 미세먼지 보통</span>
+        <span class="pill bl">🧥 얇은 겉옷</span>
       </div>
-      <p class="src" id="wxSource">Apple Weather · AirKorea · 부산 온천동 기준</p>
-      <div class="wear">
-        <span aria-hidden="true">🧥</span>
-        <div><b>오늘 옷차림</b><span id="wearText">일교차 커서 도톰한 가디건·겉옷 추천 · 아침·저녁은 쌀쌀해요</span></div>
-      </div>
+      <p class="src" id="wxSource">Apple Weather · AirKorea(연산동 측정소 16:00) · 부산 온천동 기준</p>
       <div class="counters">
-        <div class="cnt"><b id="stExam">D-38</b><span>시험까지</span></div>
-        <div class="cnt"><b id="stSched">2</b><span>남은 일정</span></div>
+        <div class="cnt"><b id="stExam">D-37</b><span>시험까지</span></div>
+        <div class="cnt"><b id="stSched">11</b><span>남은 일정</span></div>
         <div class="cnt"><b id="stApp">3</b><span>운영 웹앱</span></div>
-        <div class="cnt"><b id="stProj">5</b><span>진행 프로젝트</span></div>
+        <div class="cnt"><b id="stProj">7</b><span>진행 프로젝트</span></div>
       </div>
     </div>
   </section>
@@ -480,6 +596,18 @@ footer b{color:var(--ink)}
       <span class="em">📦</span><span class="tx"><b>기타팀</b><small>감 🍅 · 모임·원고</small></span>
     </button>
   </nav>
+
+  <!-- ══ 12월 일정 달력 ════════════════════════════════ -->
+  <div class="maincol">
+  <section class="calbox" id="cal">
+    <div class="blk-h"><span aria-hidden="true">🗓️</span>12월 일정 달력<span class="tail" id="calTail">2026년 12월 · 날짜를 누르면 자세히</span></div>
+    <div class="cal-wrap">
+      <div class="cal-grid" id="calGrid"></div>
+      <div class="cal-detail" id="calDetail"></div>
+    </div>
+  </section>
+
+  <div class="board4" id="board4">
 
   <!-- ══ 1. 비서팀 ══════════════════════════════════════ -->
   <section class="team" id="team-sec" data-team="sec">
@@ -508,6 +636,8 @@ footer b{color:var(--ink)}
       </div>
       <span class="no">01</span>
     </div>
+    <div class="mini" id="mini-sec"></div>
+    <div class="full">
     <div class="tgrid">
       <div class="blk">
         <div class="blk-h">날씨 &amp; 오늘 옷차림<span class="tail">부산 온천동</span></div>
@@ -515,20 +645,21 @@ footer b{color:var(--ink)}
           <div class="wnow">
             <span class="ic" id="wIcon">☀️</span>
             <div>
-              <div class="big" id="wTemp">5° ~ 17°</div>
+              <div class="big" id="wTemp">11° ~ 19°</div>
               <div class="sm"><b id="wCond">맑음</b> · <span id="wPlace">부산 온천동</span></div>
             </div>
           </div>
           <div class="wchips">
-            <span class="chip mt" id="wDust">미세먼지 좋음</span>
-            <span class="chip yl" id="wGap">일교차 12°</span>
-            <span class="chip bl">겉옷 필수</span>
+            <span class="chip mt" id="wDust">미세먼지 보통</span>
+            <span class="chip yl" id="wGap">일교차 8°</span>
+            <span class="chip bl">얇은 겉옷</span>
           </div>
+          <div class="whours" id="wHours"></div>
           <div class="wear" style="margin-top:9px">
             <span aria-hidden="true">👕</span>
-            <div><b>오늘 옷차림</b><span id="wearText2">도톰한 가디건 + 겉옷</span></div>
+            <div><b>오늘 옷차림</b><span id="wearText2">얇은 겉옷 + 이너</span></div>
           </div>
-          <p class="hint" id="wearNote">아침·저녁은 쌀쌀하고 낮에는 17°까지 올라가요.</p>
+          <p class="hint" id="wearNote">낮에는 포근하고 해가 진 뒤 11°까지 떨어져요.</p>
         </div>
       </div>
       <div class="blk">
@@ -536,6 +667,8 @@ footer b{color:var(--ink)}
         <div class="blk-b"><ul class="list" id="schedList"></ul></div>
       </div>
     </div>
+    </div>
+    <button class="more" type="button" data-more="sec">자세히 보기 ▾</button>
   </section>
 
   <!-- ══ 2. 엔클팀 ══════════════════════════════════════ -->
@@ -581,8 +714,10 @@ footer b{color:var(--ink)}
       </div>
       <span class="no">02</span>
     </div>
+    <div class="mini" id="mini-exam"></div>
+    <div class="full">
     <div class="dday">
-      <div class="n" id="dday">D-38</div>
+      <div class="n" id="dday">D-37</div>
       <div class="m">
         <b id="examTitle">오사카 NCLEX 원정 · 2027-01-07(목) 13:00</b>
         <span id="examParty">어머님과 2인 · 오사카</span>
@@ -591,20 +726,21 @@ footer b{color:var(--ink)}
     </div>
     <div class="tgrid">
       <div class="blk">
-        <div class="blk-h">항공권<span class="tail">성인 1인 왕복</span></div>
+        <div class="blk-h">항공권<span class="tail">2인 왕복 · 1/9 귀국</span></div>
         <div class="blk-b">
           <table class="tbl">
             <thead><tr><th>편명</th><th style="text-align:right">가격</th></tr></thead>
             <tbody id="flightBody"></tbody>
           </table>
-          <div class="spark" id="spark"></div>
-          <div class="legend" id="sparkLegend"></div>
+          <div class="spark" id="spark" hidden></div>
+          <div class="legend" id="sparkLegend" hidden></div>
+          <p class="hint" id="sparkNote"></p>
           <p class="hint" id="flightNote"></p>
         </div>
       </div>
       <div class="col2">
       <div class="blk">
-        <div class="blk-h">숙소<span class="tail">2인 1실 · 1박</span></div>
+        <div class="blk-h">숙소<span class="tail">2인 1실 · 2박</span></div>
         <div class="blk-b">
           <table class="tbl">
             <thead><tr><th>호텔 · 객실</th><th style="text-align:right">1박</th></tr></thead>
@@ -623,6 +759,8 @@ footer b{color:var(--ink)}
       <button class="btn bl" id="btnFlight" type="button">항공권 그래프 크게 보기</button>
       <button class="btn" id="btnHotel" type="button">숙소 그래프 크게 보기</button>
     </div>
+    </div>
+    <button class="more" type="button" data-more="exam">자세히 보기 ▾</button>
   </section>
 
   <!-- ══ 3. 디자인팀 ════════════════════════════════════ -->
@@ -672,6 +810,8 @@ footer b{color:var(--ink)}
       </div>
       <span class="no">03</span>
     </div>
+    <div class="mini" id="mini-design"></div>
+    <div class="full">
     <div class="tgrid">
       <div class="blk">
         <div class="blk-h">직접 쓰는 웹앱 3종<span class="tail">원터치 실행</span></div>
@@ -682,6 +822,8 @@ footer b{color:var(--ink)}
         <div class="blk-b"><div class="wlist" id="toonList"></div></div>
       </div>
     </div>
+    </div>
+    <button class="more" type="button" data-more="design">자세히 보기 ▾</button>
   </section>
 
   <!-- ══ 4. 기타팀 ══════════════════════════════════════ -->
@@ -734,14 +876,16 @@ footer b{color:var(--ink)}
       </div>
       <span class="no">04</span>
     </div>
+    <div class="mini" id="mini-etc"></div>
+    <div class="full">
     <div class="tgrid three">
       <div class="blk">
-        <div class="blk-h">스타걸 가죽 다이어리<span class="tail">모임</span></div>
+        <div class="blk-h">부산 다이어리 모임<span class="tail">2기 모집</span></div>
         <div class="blk-b">
-          <div class="fact"><b>1기</b><span>성공적으로 마무리</span><span class="n">완료</span></div>
-          <div class="fact"><b>시즌2</b><span>12/7(월) 예고</span><span class="n">예정</span></div>
-          <div class="fact"><b>1회차 정산</b><span>7인 · 1인 14,600원</span><span class="n">확인</span></div>
-          <p class="hint">시즌2 공지·정산 안내는 원고 나오면 바로 정리해 둘게요.</p>
+          <div class="fact"><b>2기</b><span>12/14(월) 18:30 · 남포동</span><span class="n">모집</span></div>
+          <div class="fact"><b>1기</b><span>7인 마무리 · 후기 완성</span><span class="n">완료</span></div>
+          <div class="fact"><b>작업물</b><span>카드뉴스 2장 · 후기 1장</span><span class="n">완료</span></div>
+          <p class="hint">A7 6공 미니바인더 · 5인 이상 · 재료비 약 2만원</p>
         </div>
       </div>
       <div class="blk">
@@ -761,7 +905,13 @@ footer b{color:var(--ink)}
         </div>
       </div>
     </div>
+    </div>
+    <button class="more" type="button" data-more="etc">자세히 보기 ▾</button>
   </section>
+
+  </div>
+
+  </div>
 
   <!-- ══ 프로젝트 보드 ══════════════════════════════════ -->
   <section class="board">
@@ -799,7 +949,7 @@ footer b{color:var(--ink)}
   </div>
 
   <footer>
-    <span>주영님 비서실 · <b id="footUpdated">2026-11-30 18:50</b> 기준</span>
+    <span>주영님 비서실 · <b id="footUpdated">2026-12-01 17:05</b> 기준</span>
     <span>·</span>
     <span>공개 대시보드입니다. 주소·연락처·계정 정보는 담지 않았습니다.</span>
     <span>·</span>
@@ -817,44 +967,319 @@ footer b{color:var(--ink)}
 
 <script type="application/json" id="fallback">
 {
- "updated": "2026-11-30 18:50",
+ "updated": "2026-12-01 17:05",
  "today": {
-  "date": "2026-11-30",
-  "weekday": "월",
-  "eyebrow": "MON · 2026.11.30 · BUSAN",
-  "greet": "오늘도 다 챙겨뒀어요",
-  "lead": "날씨 · 일정 · 원정 · 도구까지 네 팀이 한 장에 모았어요. 팀 뱃지를 누르면 그 자리로 데려다 드려요.",
+  "date": "2026-12-01",
+  "weekday": "화",
+  "eyebrow": "TUE · 2026.12.01 · BUSAN",
+  "greet": "12월 첫날, 다 챙겨뒀어요",
+  "lead": "날씨 · 12월 달력 · 원정 · 도구까지 네 팀이 한 화면에 모았어요. 달력 날짜를 누르면 그날 일정이 아래에 펼쳐져요.",
   "weather": {
    "place": "부산 온천동",
    "cond": "맑음",
-   "low": 5,
-   "high": 17,
-   "dust": "좋음",
-   "source": "Apple Weather · AirKorea · 부산 온천동 기준",
-   "wear": "일교차 커서 도톰한 가디건·겉옷 추천",
-   "wearNote": "아침·저녁은 쌀쌀하고 낮에는 17°까지 올라가요. 얇은 이너 + 겉옷 조합이 좋아요."
+   "low": 11,
+   "high": 19,
+   "dust": "보통",
+   "hours": [
+    {
+     "t": "17",
+     "c": 16
+    },
+    {
+     "t": "18",
+     "c": 15
+    },
+    {
+     "t": "19",
+     "c": 14
+    },
+    {
+     "t": "20",
+     "c": 13
+    },
+    {
+     "t": "21",
+     "c": 13
+    },
+    {
+     "t": "22",
+     "c": 12
+    }
+   ],
+   "source": "Apple Weather · AirKorea(연산동 측정소 16:00) · 부산 온천동 기준",
+   "wear": "낮 19°까지 올라요 · 아침·저녁은 쌀쌀하니 얇은 겉옷",
+   "wearNote": "낮에는 포근하고 해가 진 뒤 11°까지 떨어져요. 수영 끝나고 나올 때 입을 얇은 겉옷 하나 챙기면 좋아요."
   }
+ },
+ "status": {
+  "sec": [
+   "오사카 1/7~9 2박 3일 특가 — 2인 88.8만원, 예매 대기",
+   "12월 일정 알림 8건 등록 · 12/8 농협 달력 챙기기"
+  ],
+  "exam": [
+   "이스타 07:55 + 칸데오 난바 2박 — 예매 링크 전달 완료",
+   "레딧 신규 복기 14건 + 기존 88항목 병합 대기"
+  ],
+  "design": [
+   "A7 6공 속지 6종 · 연간 스케줄 PDF 완성",
+   "수영 인스타툰 1화 5컷 — 확인 대기"
+  ],
+  "etc": [
+   "다이어리 모임 2기 12/14 남포동 — 카드뉴스 완성",
+   "블로그 초안 3편 · 체험단 61건 결과 대기"
+  ]
+ },
+ "calendar": {
+  "month": "2026-12",
+  "label": "2026년 12월",
+  "days": [
+   {
+    "date": "2026-12-01",
+    "items": [
+     {
+      "short": "국민은행",
+      "time": "09:00",
+      "title": "KB국민은행 미남지점 새해 달력",
+      "note": "배부 시작일 · 거래 고객 선착순 · 알림 등록됨",
+      "tone": "blue"
+     },
+     {
+      "short": "오사카2안",
+      "time": "",
+      "title": "오사카 원정 2안 비교 중",
+      "note": "1/7~9 2박 3일 · 이스타 07:55 + 칸데오 난바 중심",
+      "tone": "pink"
+     }
+    ]
+   },
+   {
+    "date": "2026-12-02",
+    "items": [
+     {
+      "short": "수영6",
+      "time": "06:00",
+      "title": "수영 클래스",
+      "note": "이번 주 마지막 아침 수영",
+      "tone": "mint"
+     },
+     {
+      "short": "개인10",
+      "time": "10:00",
+      "title": "개인 일정",
+      "note": "",
+      "tone": "gy"
+     },
+     {
+      "short": "홀드",
+      "time": "",
+      "title": "수영 당분간 홀드",
+      "note": "오늘부터 클래스 쉬어요",
+      "tone": "yellow"
+     }
+    ]
+   },
+   {
+    "date": "2026-12-03",
+    "items": [
+     {
+      "short": "저녁연락",
+      "time": "저녁",
+      "title": "저녁 개인 연락",
+      "note": "",
+      "tone": "gy"
+     }
+    ]
+   },
+   {
+    "date": "2026-12-04",
+    "items": [
+     {
+      "short": "테무",
+      "time": "",
+      "title": "테무 주문 (가죽)",
+      "note": "모임 2기 재료 주문",
+      "tone": "pink"
+     },
+     {
+      "short": "알레빈",
+      "time": "",
+      "title": "롯데호텔 알레빈학회",
+      "note": "",
+      "tone": "blue"
+     }
+    ]
+   },
+   {
+    "date": "2026-12-05",
+    "items": [
+     {
+      "short": "쿠팡",
+      "time": "",
+      "title": "쿠팡 주문 (바인더)",
+      "note": "A7 6공 링·부속",
+      "tone": "pink"
+     }
+    ]
+   },
+   {
+    "date": "2026-12-06",
+    "items": [
+     {
+      "short": "교회9",
+      "time": "09:00",
+      "title": "주일교회 예배",
+      "note": "항서교회",
+      "tone": "mint"
+     }
+    ]
+   },
+   {
+    "date": "2026-12-07",
+    "items": [
+     {
+      "short": "개인10",
+      "time": "10:00",
+      "title": "개인 일정",
+      "note": "",
+      "tone": "gy"
+     },
+     {
+      "short": "휴식3주",
+      "time": "",
+      "title": "수영 휴식 시작",
+      "note": "약 3주간 수영 쉬어요",
+      "tone": "yellow"
+     }
+    ]
+   },
+   {
+    "date": "2026-12-08",
+    "items": [
+     {
+      "short": "농협달력",
+      "time": "",
+      "title": "NH농협 온천동지점 새해 달력",
+      "note": "통장 지참 · 선착순",
+      "tone": "blue"
+     },
+     {
+      "short": "개인",
+      "time": "",
+      "title": "개인 일정",
+      "note": "",
+      "tone": "gy"
+     }
+    ]
+   },
+   {
+    "date": "2026-12-09",
+    "items": [
+     {
+      "short": "개인11",
+      "time": "11:00",
+      "title": "개인 일정",
+      "note": "",
+      "tone": "gy"
+     }
+    ]
+   },
+   {
+    "date": "2026-12-14",
+    "items": [
+     {
+      "short": "2기모임",
+      "time": "18:30",
+      "title": "부산 다이어리 모임 2기",
+      "note": "남포동 · A7 6공 미니바인더 만들기 · 18:30~21:00 · 5인 이상",
+      "tone": "pink"
+     }
+    ]
+   }
+  ]
  },
  "schedules": [
   {
-   "when": "오늘 10:00",
-   "title": "아침 수영 클래스",
-   "note": "12/2(수)까지 매일 아침, 수요일 제외",
-   "state": "지남",
-   "tone": "muted"
-  },
-  {
    "when": "12/1(화) 09:00",
    "title": "KB국민은행 미남지점 새해 달력",
-   "note": "알림 예약됨 · 배부 시작일에 맞춰 알려드립니다",
+   "note": "배부 시작일 · 알림 등록됨",
+   "state": "지남",
+   "tone": "blue"
+  },
+  {
+   "when": "12/1(화)",
+   "title": "오사카 원정 2안 비교",
+   "note": "1/7~9 2박 3일 · 이스타 07:55 + 칸데오 난바",
+   "state": "진행",
+   "tone": "pink"
+  },
+  {
+   "when": "12/2(수) 06:00",
+   "title": "수영 · 10:00 개인 일정",
+   "note": "오늘부터 수영은 당분간 홀드",
+   "state": "예약",
+   "tone": "blue"
+  },
+  {
+   "when": "12/3(목) 저녁",
+   "title": "개인 연락",
+   "note": "저녁에 문자 한 번",
+   "state": "예약",
+   "tone": "blue"
+  },
+  {
+   "when": "12/4(금)",
+   "title": "테무 주문 (가죽)",
+   "note": "모임 2기 재료",
+   "state": "예약",
+   "tone": "pink"
+  },
+  {
+   "when": "12/4(금)",
+   "title": "롯데호텔 알레빈학회",
+   "note": "",
+   "state": "예약",
+   "tone": "mint"
+  },
+  {
+   "when": "12/5(토)",
+   "title": "쿠팡 주문 (바인더)",
+   "note": "A7 6공 링·부속",
+   "state": "예약",
+   "tone": "pink"
+  },
+  {
+   "when": "12/6(일) 09:00",
+   "title": "주일교회 예배",
+   "note": "항서교회",
+   "state": "예약",
+   "tone": "mint"
+  },
+  {
+   "when": "12/7(월) 10:00",
+   "title": "개인 일정",
+   "note": "약 3주간 수영 휴식 시작",
    "state": "예약",
    "tone": "blue"
   },
   {
    "when": "12/8(화)",
-   "title": "NH농협은행 온천동지점 달력 배부",
-   "note": "선착순 · 통장 지참 · 알림 등록 대기",
+   "title": "개인 일정 · NH농협 달력",
+   "note": "온천동지점 · 통장 지참 · 선착순",
    "state": "대기",
+   "tone": "pink"
+  },
+  {
+   "when": "12/9(수) 11:00",
+   "title": "개인 일정",
+   "note": "",
+   "state": "예약",
+   "tone": "blue"
+  },
+  {
+   "when": "12/14(월) 18:30",
+   "title": "다이어리 모임 2기",
+   "note": "남포동 · A7 6공 미니바인더 · 5인 이상",
+   "state": "모집",
    "tone": "pink"
   }
  ],
@@ -863,63 +1288,64 @@ footer b{color:var(--ink)}
   "place": "오사카",
   "title": "NCLEX-RN 시험",
   "party": "어머님과 2인",
-  "note": "오사카 원정 — 1/7(목) 13:00 시험, 숙소·항공권 확정 전"
+  "tag": "예매 전",
+  "note": "오사카 원정 — 1/7(목) 13:00 · 2안(1/7~9 2박 3일) · 항공·숙소 예매 전"
  },
  "flights": {
-  "note": "성인 1인 왕복 · 2026-11-30 09:15~10:05 조회 기준",
+  "note": "성인 2인 왕복 · 2026-12-01 조회 · 1/7(목) 07:55 출국 / 1/9(토) 17:00 귀국",
   "items": [
    {
-    "label": "2안 · 1/7(목) 이스타 07:55",
-    "route": "ZE913 → 1/8(금) 10:50 ZE914",
-    "price": 359891,
-    "delta": 0,
+    "label": "Kiwi.com · 2인",
+    "route": "ZE913 07:55 → 1/9 17:00 ZE914",
+    "price": 887869,
+    "sub": "조회 최저가",
     "best": true
    },
    {
-    "label": "1안 · 1/6(수) 에어부산 16:30",
-    "route": "BX617 → 1/8(금) 11:00 BX608",
-    "price": 360700,
-    "delta": 0,
+    "label": "트립닷컴 · 2인",
+    "route": "같은 편 · OTA 발권",
+    "price": 925000,
+    "sub": "OTA",
     "best": false
    },
    {
-    "label": "2안 · 1/7(목) 에어부산 08:30",
-    "route": "BX607 → 1/8(금) 11:00 BX608",
-    "price": 400700,
-    "delta": 20000,
+    "label": "이스타 공식 · 2인",
+    "route": "같은 편 · 위탁 15kg×2 포함",
+    "price": 964400,
+    "sub": "공식가",
     "best": false
    }
   ]
  },
  "hotels": {
-  "note": "성인 2인 1실 · 세금 포함 · 1/7~1/8 1박 기준",
+  "note": "2인 1실 트윈 · 1/7~9 2박 · 세금 포함 · 칸데오 난바 중심 검토(1안·힐튼 제외)",
   "items": [
    {
     "name": "칸데오 호텔스 오사카 난바",
-    "room": "스페리어 소파 트윈 18~19㎡",
-    "price": "18,800엔",
-    "sub": "회원가 16,920엔",
-    "tag": "공식 사이트"
+    "room": "스페리어 소파 트윈 18~19㎡ · 룸온리",
+    "price": "272,671원",
+    "sub": "공식 30일 전 회원가 32,760엔",
+    "tag": "선택"
    },
    {
-    "name": "힐튼 오사카",
-    "room": "트윈룸 30㎡ · 무료취소",
-    "price": "373,230원",
-    "sub": "환불불가 307,558원",
-    "tag": "1/7까지 무료취소"
+    "name": "도미 인 프리미엄 난바",
+    "room": "트윈 · 천연온천 대욕장",
+    "price": "415,069원",
+    "sub": "2박 기준",
+    "tag": "비교"
    },
    {
-    "name": "한큐 그란 리스파이어",
-    "room": "JR오사카역 직결",
-    "price": "196,029원",
-    "sub": "선결제 166,265원",
-    "tag": "현장결제"
+    "name": "칸데오 오사카 신사이바시",
+    "room": "트윈 · 루프탑 스카이스파",
+    "price": "410,505원",
+    "sub": "공식 회원가",
+    "tag": "비교"
    }
   ]
  },
  "trend": {
+  "note": "매일 09:00 자동 조회한 가격 그래프는 아래 버튼으로 크게 볼 수 있어요 (성인 1인 · 1/7~8 기준)",
   "dates": [
-   "11-21",
    "11-22",
    "11-23",
    "11-24",
@@ -928,30 +1354,14 @@ footer b{color:var(--ink)}
    "11-27",
    "11-28",
    "11-29",
-   "11-30"
+   "11-30",
+   "12-01"
   ],
   "series": [
    {
-    "name": "1안 에어부산 16:30",
+    "name": "2안 이스타 07:55",
     "color": "#2D6CDF",
     "values": [
-     285000,
-     285000,
-     295000,
-     296000,
-     295700,
-     335700,
-     335700,
-     360700,
-     360700,
-     360700
-    ]
-   },
-   {
-    "name": "2안 이스타 07:55",
-    "color": "#E8849E",
-    "values": [
-     337379,
      337408,
      359400,
      360800,
@@ -960,7 +1370,24 @@ footer b{color:var(--ink)}
      407900,
      359891,
      359891,
-     359891
+     359891,
+     411400
+    ]
+   },
+   {
+    "name": "2안 에어부산 08:30",
+    "color": "#E8849E",
+    "values": [
+     365000,
+     365000,
+     null,
+     365700,
+     365700,
+     365700,
+     380700,
+     380700,
+     400700,
+     392500
     ]
    }
   ]
@@ -1028,6 +1455,12 @@ footer b{color:var(--ink)}
    "tone": "blue"
   },
   {
+   "name": "A7 다이어리 속지",
+   "body": "속지 6종 80×120 · 연간 스케줄 PDF",
+   "state": "완료",
+   "tone": "mint"
+  },
+  {
    "name": "DRPI 핑크 PPTX",
    "body": "원본유지 18장 · 요약본 15장",
    "state": "완료",
@@ -1038,16 +1471,23 @@ footer b{color:var(--ink)}
   {
    "team": "엔클팀",
    "title": "NCLEX & 오도독밤카이브",
-   "body": "모바일 2,997문항 라이브 · 신규 복기 14건 + 기존 88항목 병합 대기",
+   "body": "2,997문항 라이브 · 신규 복기 14건 + 기존 88항목 병합 대기",
    "status": "진행 중",
    "meta": "복기 병합"
   },
   {
-   "team": "기타팀",
-   "title": "스타걸 가죽 다이어리 모임",
-   "body": "1기 성공 · 12/7 시즌2 예고 · 1회차 7인 정산 1인 14,600원",
-   "status": "확인 대기",
-   "meta": "정산 확인"
+   "team": "엔클팀",
+   "title": "오사카 원정 예매",
+   "body": "2안 1/7~9 2박 3일 · 이스타 07:55 + 칸데오 난바 2박 · 링크 전달 완료",
+   "status": "진행 중",
+   "meta": "예매 대기"
+  },
+  {
+   "team": "디자인팀",
+   "title": "A7 6공 다이어리 속지",
+   "body": "속지 6종 80×120 위클리 도트 · 연간 스케줄 2026.11~2028.01 · 검정/와인 가죽 샘플",
+   "status": "완료",
+   "meta": "PDF 완성"
   },
   {
    "team": "디자인팀",
@@ -1055,6 +1495,13 @@ footer b{color:var(--ink)}
    "body": "까꿍 썸네일 v3 · 1화 물개쌤편 5컷",
    "status": "확인 대기",
    "meta": "시안 확인"
+  },
+  {
+   "team": "기타팀",
+   "title": "부산 다이어리 모임 2기",
+   "body": "12/14(월) 18:30 남포동 · 카드뉴스 2장 + 1기 후기 모음 1장 완성",
+   "status": "진행 중",
+   "meta": "2기 모집"
   },
   {
    "team": "기타팀",
@@ -1068,10 +1515,59 @@ footer b{color:var(--ink)}
    "title": "체험단 신청",
    "body": "무신사 25건 · 카카오 선물하기 36건 신청분",
    "status": "확인 대기",
-   "meta": "당첨 발표 대기"
+   "meta": "당첨 대기"
   }
  ],
  "files": [
+  {
+   "name": "A7_다이어리속지_원본사이즈_80x120.pdf",
+   "type": "PDF",
+   "tone": "pk",
+   "desc": "A7 6공 속지 6종 · 12쪽 · 위클리 도트",
+   "date": "2026-11-30"
+  },
+  {
+   "name": "A7_다이어리속지_A4인쇄용_재단선포함.pdf",
+   "type": "PDF",
+   "tone": "pk",
+   "desc": "A4 한 장 4칸 · 재단선 포함",
+   "date": "2026-11-30"
+  },
+  {
+   "name": "A7_연간스케줄_202611_원본80x120.pdf",
+   "type": "PDF",
+   "tone": "mt",
+   "desc": "2026.11~2028.01 15개월 · 오렌지 톤",
+   "date": "2026-11-30"
+  },
+  {
+   "name": "A7_6공_가죽다이어리_샘플.png",
+   "type": "PNG",
+   "tone": "pk",
+   "desc": "검정·와인 가죽 완성 샘플 · 2mm 가로 끈",
+   "date": "2026-12-01"
+  },
+  {
+   "name": "부산다이어리모임_2기_A7미니바인더_카드1.png",
+   "type": "PNG",
+   "tone": "mt",
+   "desc": "2기 모집 표지 · 12/14 남포동",
+   "date": "2026-11-30"
+  },
+  {
+   "name": "부산다이어리모임_2기_A7미니바인더_카드2.png",
+   "type": "PNG",
+   "tone": "mt",
+   "desc": "제작 옵션·모임 안내 · 신청 방법",
+   "date": "2026-11-30"
+  },
+  {
+   "name": "부산다이어리모임_1기_후기모음.png",
+   "type": "PNG",
+   "tone": "pk",
+   "desc": "1기 후기 4장 한 장 · 아이디 블러",
+   "date": "2026-12-01"
+  },
   {
    "name": "DRPI_case_report_원본유지_핑크.pptx",
    "type": "PPTX",
@@ -1090,7 +1586,7 @@ footer b{color:var(--ink)}
    "name": "레딧_신규복기_20261125_20261130.txt",
    "type": "TXT",
    "tone": "bl",
-   "desc": "오늘 뽑은 레딧 신규 복기 14건",
+   "desc": "레딧 신규 복기 14건",
    "date": "2026-11-30"
   },
   {
@@ -1106,20 +1602,6 @@ footer b{color:var(--ink)}
    "tone": "mt",
    "desc": "까꿍 예고 썸네일 v3",
    "date": "2026-11-27"
-  },
-  {
-   "name": "오도독밤툰_1화.mp4",
-   "type": "MP4",
-   "tone": "bl",
-   "desc": "오도독밤툰 1화 4컷 애니메이션",
-   "date": "2026-11-15"
-  },
-  {
-   "name": "오루_모임공지_6정산내역.png",
-   "type": "IMG",
-   "tone": "gy",
-   "desc": "스타걸 다이어리 1회차 정산 · 7인 1인 14,600원",
-   "date": "2026-11-25"
   },
   {
    "name": "오도독 사진 꾸미기",
@@ -1230,7 +1712,10 @@ footer b{color:var(--ink)}
     document.getElementById("footUpdated").textContent = D.updated || "";
     document.getElementById("heroDate").textContent = t.eyebrow || "";
     if (t.greet) document.getElementById("heroGreet").textContent = t.greet;
-    if (t.lead) document.getElementById("heroLead").textContent = t.lead;
+    var leadEl = document.getElementById("heroLead");
+    if (leadEl && t.lead) leadEl.textContent = t.lead;
+    if (window.Hero3D && D.status) window.Hero3D.setStatus(D.status);
+    if (D.status) window.__heroStatus = D.status;
 
     var w = t.weather || {};
     var lo = w.low, hi = w.high;
@@ -1242,9 +1727,19 @@ footer b{color:var(--ink)}
     document.getElementById("pillWx").textContent = (w.cond === "맑음" ? "☀️ " : "⛅ ") + "부산 " + (lo != null ? lo + "° ~ " + hi + "°" : "");
     document.getElementById("pillDust").textContent = "🌿 미세먼지 " + (w.dust || "-");
     document.getElementById("wxSource").textContent = w.source || "Apple Weather · AirKorea · 부산 온천동 기준";
-    if (w.wear){ document.getElementById("wearText").textContent = w.wear; document.getElementById("wearText2").textContent = w.wear; }
+    if (w.wear){
+      var wt = document.getElementById("wearText"), wt2 = document.getElementById("wearText2");
+      if (wt) wt.textContent = w.wear;
+      if (wt2) wt2.textContent = w.wear;
+    }
     if (w.wearNote) document.getElementById("wearNote").textContent = w.wearNote;
     if (lo != null && hi != null) document.getElementById("wGap").textContent = "일교차 " + (hi - lo) + "°";
+    var wh = document.getElementById("wHours");
+    if (wh && w.hours && w.hours.length){
+      wh.innerHTML = w.hours.map(function(h){
+        return '<div class="whour"><b>' + esc(h.t) + '시</b><span>' + esc(h.c) + '°</span></div>';
+      }).join("");
+    }
 
     var ex = D.exam || {};
     if (ex.datetime){
@@ -1260,12 +1755,12 @@ footer b{color:var(--ink)}
         "(" + ["일","월","화","수","목","금","토"][d.getDay()] + ") " +
         String(d.getHours()).padStart(2,"0") + ":" + String(d.getMinutes()).padStart(2,"0");
       document.getElementById("examParty").textContent = (ex.party ? ex.party + " · " : "") + (ex.place || "");
-      if (ex.note) document.getElementById("ddayTag").textContent = "예약 전";
+      if (ex.note) document.getElementById("ddayTag").textContent = ex.tag || "예약 전";
     }
 
     var sc = D.schedules || [], list = document.getElementById("schedList");
     list.innerHTML = "";
-    sc.forEach(function(s){
+    sc.slice(0, 6).forEach(function(s){
       var li = document.createElement("li");
       li.className = "item" + (s.state === "지남" ? " muted" : "");
       var badgeCls = s.tone === "blue" ? " bl" : s.tone === "pink" ? " pk" : s.tone === "mint" ? " mt" : " gy";
@@ -1276,14 +1771,17 @@ footer b{color:var(--ink)}
     });
     var remaining = sc.filter(function(s){ return s.state !== "지남"; }).length;
     document.getElementById("stSched").textContent = remaining;
-    document.getElementById("schedTail").textContent = "남은 " + remaining + "건";
+    document.getElementById("schedTail").textContent = sc.length > 6
+      ? "외 " + (sc.length - 6) + "건은 달력에"
+      : "남은 " + remaining + "건";
 
     var f = D.flights || { items: [] }, fb = document.getElementById("flightBody");
     fb.innerHTML = "";
     (f.items || []).forEach(function(x){
       var tr = document.createElement("tr");
       if (x.best) tr.className = "best";
-      var dl = x.delta > 0 ? '<span class="dl up">▲' + (x.delta / 10000).toFixed(0) + "만</span>"
+      var dl = x.sub ? '<span class="dl same">' + esc(x.sub) + '</span>'
+             : x.delta > 0 ? '<span class="dl up">▲' + (x.delta / 10000).toFixed(0) + "만</span>"
              : x.delta < 0 ? '<span class="dl" style="color:#1F4FA8">▼' + Math.abs(x.delta).toLocaleString("ko-KR") + "</span>"
              : '<span class="dl same">보합</span>';
       tr.innerHTML = '<td><span class="nm">' + esc(x.label) + '</span><span class="rt">' + esc(x.route) + '</span></td>' +
@@ -1344,6 +1842,10 @@ footer b{color:var(--ink)}
     document.getElementById("stProj").textContent = (D.projects || []).length;
 
     renderFiles(D.files || []);
+    renderCal(D);
+    renderMinis(D);
+    var sn = document.getElementById("sparkNote");
+    if (sn) sn.textContent = (D.trend && D.trend.note) || "";
     document.getElementById("todayMemo").value = store.memo || "";
   }
 
@@ -1433,17 +1935,145 @@ footer b{color:var(--ink)}
     memo.value = ""; store.memo = ""; saveLS(store); memoState.textContent = "지움";
   });
 
+  /* ── 12월 일정 달력 ────────────────────────────── */
+  var DOW = ["일", "월", "화", "수", "목", "금", "토"];
+
+  function toneCls(t){
+    return t === "blue" ? "bl" : t === "pink" ? "pk" : t === "mint" ? "mt" : t === "yellow" ? "yl" : "gy";
+  }
+
+  function renderCal(D){
+    var cal = D.calendar || {};
+    var grid = document.getElementById("calGrid");
+    if (!grid || !cal.days || !cal.days.length) return;
+    var todayStr = (D.today && D.today.date) || "";
+    var byDate = {};
+    cal.days.forEach(function(d){ byDate[d.date] = d; });
+    var y = +cal.month.slice(0, 4), m = +cal.month.slice(5, 7);
+    var start = new Date(y, m - 1, 1).getDay();
+    var last = new Date(y, m, 0).getDate();
+    var cells = [];
+    DOW.forEach(function(w, i){
+      cells.push('<div class="cal-dow' + (i === 0 ? ' sun' : i === 6 ? ' sat' : '') + '">' + w + '</div>');
+    });
+    for (var i = 0; i < start; i++) cells.push('<div class="cal-cell empty"></div>');
+    for (var d = 1; d <= last; d++){
+      var ds = cal.month + '-' + (d < 10 ? '0' : '') + d;
+      var wd = (start + d - 1) % 7;
+      var cls = 'cal-cell' + (wd === 0 ? ' sun' : wd === 6 ? ' sat' : '') + (ds === todayStr ? ' today' : '');
+      var evs = (byDate[ds] && byDate[ds].items) || [];
+      var inner = '<span class="cal-num">' + d + '</span>';
+      evs.slice(0, 3).forEach(function(ev){
+        inner += '<span class="cal-ev ' + toneCls(ev.tone) + '">' + esc(ev.short || ev.title) + '</span>';
+      });
+      cells.push('<div class="' + cls + '" data-date="' + ds + '" role="button" tabindex="0">' + inner + '</div>');
+    }
+    while (cells.length % 7 !== 0) cells.push('<div class="cal-cell empty"></div>');
+    grid.innerHTML = cells.join("");
+
+    var box = document.getElementById("calDetail");
+    function detail(ds){
+      if (!box) return;
+      var day = byDate[ds];
+      var dt = new Date(ds + 'T00:00:00');
+      var head = (dt.getMonth() + 1) + '월 ' + dt.getDate() + '일 (' + DOW[dt.getDay()] + ')';
+      var rows = '';
+      var n = (day && day.items.length) || 0;
+      if (n){
+        day.items.forEach(function(ev){
+          rows += '<div class="cd-row"><span class="ck">' + esc(ev.time || '—') + '</span><div class="cx"><b>' + esc(ev.title) + '</b>' +
+            (ev.note ? '<small>' + esc(ev.note) + '</small>' : '') + '</div></div>';
+        });
+      } else {
+        rows = '<p class="cd-empty">더 잡힌 일정이 없어요. 새 일정이 생기면 날짜를 누르면 여기에 바로 펼쳐드릴게요.</p>';
+      }
+      box.innerHTML = '<div class="cd-h">' + head +
+        (ds === todayStr ? '<span class="badge bl">오늘</span>' : '') +
+        '<span class="tail">' + n + '건</span></div>' + rows;
+      var prev = grid.querySelector('.cal-cell.sel');
+      if (prev) prev.classList.remove('sel');
+      var cell = grid.querySelector('.cal-cell[data-date="' + ds + '"]');
+      if (cell) cell.classList.add('sel');
+    }
+    grid.addEventListener('click', function(e){
+      var c = e.target.closest('.cal-cell[data-date]');
+      if (c) detail(c.getAttribute('data-date'));
+    });
+    grid.addEventListener('keydown', function(e){
+      if (e.key !== 'Enter' && e.key !== ' ') return;
+      var c = e.target.closest('.cal-cell[data-date]');
+      if (!c) return;
+      e.preventDefault();
+      detail(c.getAttribute('data-date'));
+    });
+    var open = byDate[todayStr] ? todayStr : cal.days[0].date;
+    detail(open);
+  }
+
+  /* ── 팀 카드 미니 요약(모바일 2×2) ────────────────── */
+  function setMini(id, rows){
+    var el = document.getElementById('mini-' + id);
+    if (!el) return;
+    el.innerHTML = rows.map(function(r){
+      return '<div class="mrow"><b>' + esc(r[0]) + '</b><span>' + esc(r[1]) + '</span></div>';
+    }).join('');
+  }
+
+  function renderMinis(D){
+    var t = D.today || {}, w = t.weather || {};
+    var sc = (D.schedules || []).filter(function(s){ return s.state !== '지남'; });
+    var nx = sc[0] || {};
+    setMini('sec', [
+      ['☀️ ' + (w.low != null ? w.low + '°~' + w.high + '° ' : '') + (w.cond || ''), '미세먼지 ' + (w.dust || '-')],
+      ['🗓️ 남은 일정 ' + sc.length + '건', (nx.when ? nx.when + ' · ' : '') + (nx.title || '')],
+      ['🏦 은행 달력', '12/8 NH농협 · 통장 챙기기']
+    ]);
+
+    var dLabel = 'D-DAY';
+    if (D.exam && D.exam.datetime){
+      var ex = new Date(D.exam.datetime);
+      var today = new Date();
+      var dd = Math.round((new Date(ex.getFullYear(), ex.getMonth(), ex.getDate()) -
+        new Date(today.getFullYear(), today.getMonth(), today.getDate())) / 86400000);
+      dLabel = dd > 0 ? 'D-' + dd : dd === 0 ? 'D-DAY' : 'D+' + Math.abs(dd);
+    }
+    setMini('exam', [
+      ['✈️ ' + dLabel, '1/7(목) 13:00 · 오사카'],
+      ['2안 · 2박 3일', '이스타 07:55 · 1/9 17:00 귀국'],
+      ['🏨 칸데오 난바', '2박 27.3만 · 룸온리']
+    ]);
+    setMini('design', [
+      ['🖼️ 웹앱 3종', '사진 · PPT · 자막'],
+      ['🌽 수영 인스타툰', '1화 5컷 · 확인 대기'],
+      ['📓 A7 속지 PDF', '6종 + 연간 스케줄 완료']
+    ]);
+    setMini('etc', [
+      ['📓 다이어리 모임 2기', '12/14 18:30 · 남포동'],
+      ['✏️ 블로그 · 소식지', '초안 3편 · 검수 대기'],
+      ['🎁 체험단', '무신사 25 · 카카오 36']
+    ]);
+  }
+
+  document.querySelectorAll('.more').forEach(function(b){
+    b.addEventListener('click', function(){
+      var sec = b.closest('.team');
+      var open = sec.classList.toggle('detail-open');
+      b.textContent = open ? '접기 ▴' : '자세히 보기 ▾';
+      if (open && sec.scrollIntoView) sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  });
+
   function drawSpark(trend){
     var host = document.getElementById("spark"), leg = document.getElementById("sparkLegend");
     if (!trend || !trend.series || !trend.series.length){ host.innerHTML = ""; leg.innerHTML = ""; return; }
-    var W = 340, H = 92, padL = 6, padR = 6, padT = 12, padB = 15, vals = [];
+    var W = 340, H = 100, padL = 30, padR = 10, padT = 14, padB = 16, vals = [];
     trend.series.forEach(function(s){ s.values.forEach(function(v){ if (v != null) vals.push(v); }); });
     var min = Math.min.apply(null, vals), max = Math.max.apply(null, vals);
     if (max === min) max = min + 1;
     var n = trend.dates.length;
     var x = function(i){ return padL + (W - padL - padR) * (n === 1 ? 0.5 : i / (n - 1)); };
     var y = function(v){ return padT + (H - padT - padB) * (1 - (v - min) / (max - min)); };
-    var out = ['<svg viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="none" role="img" aria-label="최근 10일 항공권 가격 추이">'];
+    var out = ['<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="최근 10일 항공권 가격 추이">'];
     out.push('<line x1="' + padL + '" y1="' + (H - padB) + '" x2="' + (W - padR) + '" y2="' + (H - padB) + '" stroke="#E2D7C0" stroke-width="1"/>');
     trend.series.forEach(function(s){
       var d = "", started = false;
@@ -1457,8 +2087,6 @@ footer b{color:var(--ink)}
         if (i === s.values.length - 1) out.push('<circle cx="' + x(i).toFixed(1) + '" cy="' + y(v).toFixed(1) + '" r="3" fill="' + s.color + '" stroke="#2B2620" stroke-width="1"/>');
       });
     });
-    out.push('<text x="' + padL + '" y="' + (padT - 2) + '" font-size="8.5" fill="#6B6257">' + Math.round(max / 10000) + '만</text>');
-    out.push('<text x="' + padL + '" y="' + (H - padB - 2) + '" font-size="8.5" fill="#6B6257">' + Math.round(min / 10000) + '만</text>');
     out.push('<text x="' + (W - padR) + '" y="' + (H - 3) + '" font-size="8.5" fill="#6B6257" text-anchor="end">' + trend.dates[0] + ' → ' + trend.dates[n - 1] + '</text>');
     out.push("</svg>");
     host.innerHTML = out.join("");
@@ -1498,5 +2126,8 @@ footer b{color:var(--ink)}
   boot();
 })();
 </script>
+<script src="assets/vendor/three.min.js"></script>
+<script src="assets/vendor/OrbitControls.js"></script>
+<script src="assets/hero3d.js"></script>
 </body>
 </html>
