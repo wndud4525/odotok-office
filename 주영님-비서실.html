@@ -499,6 +499,24 @@ a{color:inherit}
 .dday .m{font-size:11px;line-height:1.35;min-width:0}
 .dday .m b{display:block;font-size:12.3px;color:var(--ink);letter-spacing:-.2px}
 .dday .badge{margin-left:auto}
+/* 오사카 가는 날 준비물 체크리스트 */
+.packblk{grid-column:1 / -1}
+.packgrid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+@media (max-width:560px){.packgrid{grid-template-columns:1fr}}
+.packgrp{border:1px solid var(--hair);background:#fff;min-width:0}
+.packgrp-h{display:flex;align-items:center;gap:5px;padding:5px 8px;border-bottom:1px solid #E2D7C0;background:var(--blue-soft);font-size:10px;font-weight:700;color:var(--blue-deep);letter-spacing:-.2px}
+.packgrp-h b{font-size:11.5px;color:var(--ink);letter-spacing:-.3px}
+.packgrp-h .n{margin-left:auto;font-size:10px;font-weight:800;color:var(--blue-deep);font-variant-numeric:tabular-nums}
+.packit{display:flex;align-items:center;gap:8px;width:100%;font:inherit;text-align:left;color:var(--ink);background:none;border:0;border-bottom:1px dashed #EDE3CE;padding:7px 8px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.packit:last-child{border-bottom:0}
+.packit:active{background:var(--cream)}
+.packit .bx{flex:0 0 auto;width:15px;height:15px;border:1.5px solid #8C8275;background:#fff;display:flex;align-items:center;justify-content:center;font-size:10.5px;font-weight:900;line-height:1;color:transparent}
+.packit .lb{font-size:11.5px;font-weight:700;letter-spacing:-.2px;min-width:0;line-height:1.3}
+.packit .sub{font-size:9.5px;font-weight:600;color:var(--ink-mute)}
+.packit[aria-pressed="true"] .bx{background:var(--blue);border-color:var(--blue);color:#fff}
+.packit[aria-pressed="true"] .lb{color:var(--ink-mute);text-decoration:line-through}
+.packit[aria-pressed="true"] .sub{text-decoration:line-through}
+.packtail{font-variant-numeric:tabular-nums}
 .tbl{width:100%;border-collapse:collapse;font-size:11.5px}
 .tbl th{
   text-align:left;font-size:10px;color:var(--ink-soft);font-weight:700;
@@ -857,6 +875,13 @@ footer b{color:var(--ink)}
       <span class="badge bl" id="ddayTag">예약 전</span>
     </div>
     <div class="tgrid">
+      <div class="blk packblk">
+        <div class="blk-h">✈️ 오사카 가는 날 준비물<span class="tail packtail" id="packTail">0/13 챙김</span></div>
+        <div class="blk-b">
+          <div class="pkgrid" id="packList"></div>
+          <p class="hint">누르면 체크 · 다시 누르면 해제 — 이 브라우저에만 저장돼요</p>
+        </div>
+      </div>
       <div class="blk">
         <div class="blk-h">항공권<span class="tail">2인 왕복 · 1/9 귀국</span></div>
         <div class="blk-b">
@@ -2024,6 +2049,7 @@ footer b{color:var(--ink)}
   store.filter = store.filter || {};
   store.pay = store.pay || {};
   store.addPrj = store.addPrj || [];
+  store.pack = store.pack || {};
 
   function esc(s){
     return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){
@@ -2146,6 +2172,15 @@ footer b{color:var(--ink)}
     var key = b.getAttribute("data-ik") || "";
     var nm = b.getAttribute("data-nm") || "항목";
 
+    if (act === "pack"){
+      var packKey = b.getAttribute("data-pk");
+      var packNm = b.getAttribute("data-nm") || "준비물";
+      if (store.pack[packKey]) delete store.pack[packKey]; else store.pack[packKey] = true;
+      saveLS(store); paintPack();
+      toast(store.pack[packKey] ? "「" + packNm + "」 챙김 " + packDone() + "/" + packTotal()
+                               : "「" + packNm + "」 해제 " + packDone() + "/" + packTotal());
+      return;
+    }
     if (act === "st"){
       var base = b.getAttribute("data-base") || "진행중";
       var next = ST_NEXT[stateOf(key, base)] || "진행중";
@@ -2311,6 +2346,66 @@ footer b{color:var(--ink)}
     });
   });
 
+  /* ── 오사카 가는 날 준비물 체크리스트 (주영님 지정 그대로) ─────── */
+  var PACK = [
+    { id: "bag", em: "👜", g: "작은가방", items: [
+      { k: "작은가방|여권", n: "여권" },
+      { k: "작은가방|여권사본", n: "여권사본" },
+      { k: "작은가방|지갑", n: "지갑", s: "일본엔화 동전지갑" },
+      { k: "작은가방|시험장소 예약 프린트 사본", n: "시험장소 예약 프린트 사본" }
+    ]},
+    { id: "back", em: "🎒", g: "백팩", items: [
+      { k: "백팩|공부제본", n: "공부제본" },
+      { k: "백팩|아이패드", n: "아이패드" },
+      { k: "백팩|모자", n: "모자" },
+      { k: "백팩|다이어리", n: "다이어리" },
+      { k: "백팩|사우나템", n: "사우나템" },
+      { k: "백팩|충전기", n: "충전기" },
+      { k: "백팩|약", n: "약" },
+      { k: "백팩|보조배터리", n: "보조배터리" },
+      { k: "백팩|작은텀블러", n: "작은텀블러" }
+    ]}
+  ];
+  function packTotal(){ var n = 0; PACK.forEach(function(g){ n += g.items.length; }); return n; }
+  function packDone(){ var n = 0; PACK.forEach(function(g){ g.items.forEach(function(it){ if (store.pack[it.k]) n++; }); }); return n; }
+  function paintPack(){
+    var done = packDone(), total = packTotal();
+    document.querySelectorAll(".packit[data-pk]").forEach(function(b){
+      var k = b.getAttribute("data-pk"), on = !!store.pack[k];
+      b.setAttribute("aria-pressed", String(on));
+      var bx = b.querySelector(".bx");
+      if (bx) bx.textContent = on ? "✓" : "";
+      b.setAttribute("aria-label", b.getAttribute("data-nm") + " 챙김: " + (on ? "체크됨" : "안 됨"));
+    });
+    PACK.forEach(function(g){
+      var el = document.getElementById("pkn-" + g.id);
+      if (!el) return;
+      var n = 0; g.items.forEach(function(it){ if (store.pack[it.k]) n++; });
+      el.textContent = n + "/" + g.items.length;
+    });
+    var tail = document.getElementById("packTail");
+    if (tail) tail.textContent = done + "/" + total + " 챙김";
+    var mb = document.querySelectorAll("#mini-exam .mrow b");
+    if (mb[1]) mb[1].textContent = "🎒 준비물 " + done + "/" + total;
+  }
+  function renderPack(){
+    var host = document.getElementById("packList");
+    if (!host) return;
+    host.innerHTML = PACK.map(function(g){
+      return '<div class="packgrp">' +
+        '<div class="packgrp-h"><b>' + esc(g.em + " " + g.g) + '</b><span>' + g.items.length + '종</span>' +
+          '<span class="n" id="pkn-' + esc(g.id) + '">0/' + g.items.length + '</span></div>' +
+        g.items.map(function(it){
+          return '<button class="packit" type="button" data-act="pack" data-pk="' + esc(it.k) + '" data-nm="' + esc(it.n) + '" aria-pressed="false">' +
+            '<span class="bx" aria-hidden="true"></span>' +
+            '<span class="lb">' + esc(it.n) + (it.s ? ' <span class="sub">(' + esc(it.s) + ')</span>' : '') + '</span>' +
+            '</button>';
+        }).join("") +
+        '</div>';
+    }).join("");
+    paintPack();
+  }
+
   /* ── 렌더 ───────────────────────────────────────────── */
   var PROJECTS = [], FILTER = "all";
 
@@ -2430,6 +2525,8 @@ footer b{color:var(--ink)}
         ctl(key, "exam", x.name, "진행중", stateOf(key, "진행중"));
       ew.appendChild(row);
     });
+
+    renderPack();
 
     drawSpark(D.trend);
 
@@ -2821,9 +2918,11 @@ footer b{color:var(--ink)}
     }
     setMini('exam', [
       ['✈️ ' + dLabel, '1/7(목) 13:00 · 오사카'],
+      ['🎒 준비물 ' + packDone() + '/' + packTotal(), '작은가방 · 백팩'],
       ['2안 · 2박 3일', '이스타 07:55 · 1/9 17:00 귀국'],
       ['🏨 칸데오 난바', '2박 27.3만 · 룸온리']
     ]);
+    paintPack();
     setMini('design', [
       ['🖼️ 웹앱 3종', '사진 · PPT · 자막'],
       ['🌽 수영 인스타툰', '1화 5컷 · 확인 대기'],
