@@ -253,6 +253,9 @@ a{color:inherit}
 }
 .prjsum b{font-size:13.5px;font-weight:800;color:#2C7A63;font-variant-numeric:tabular-nums;letter-spacing:-.5px}
 .prjsum .ok{margin-left:auto;font-size:9px;font-weight:800;color:#2C7A63;background:#EAF9F3;border:1px solid #9BD9C6;padding:1px 5px}
+.covsum{display:flex;align-items:center;gap:4px;flex-wrap:wrap;margin:-2px 0 8px;font-size:9px;color:var(--ink-mute);letter-spacing:-.2px}
+.covsum .chip{font-size:9px;padding:1px 5px}
+.covsum .lbl{font-weight:700}
 .apr{border:1px solid var(--hair);background:#fff;padding:6px 8px 7px;margin-bottom:7px}
 .apr .ar{display:flex;align-items:baseline;gap:5px;flex-wrap:wrap;min-width:0}
 .apr .nm{font-size:12.5px;font-weight:800;letter-spacing:-.2px}
@@ -260,6 +263,7 @@ a{color:inherit}
 .apr .dt{margin-left:auto;font-size:9px;color:var(--ink-mute);white-space:nowrap}
 .apr .meta{display:flex;align-items:center;gap:4px;flex-wrap:wrap;margin-top:4px}
 .apr .meta .chip{font-size:9px;padding:1px 5px}
+.apr .nt{margin-top:3px;font-size:9px;color:var(--ink-mute);line-height:1.4}
 .paybtn{
   display:inline-flex;align-items:center;gap:4px;margin-top:5px;font:inherit;font-size:9.5px;font-weight:800;
   letter-spacing:-.2px;padding:3px 7px;background:#fff;border:1px solid var(--line);color:var(--ink-soft);cursor:pointer;
@@ -1088,6 +1092,7 @@ footer b{color:var(--ink)}
         <div class="blk-h">📝 네이버 폼 신청<span class="tail" id="prjFormTail">신청 0명</span></div>
         <div class="blk-b">
           <div class="prjsum"><span>이체 확인</span><b id="prjPayN">0</b><span id="prjPayCnt">/ 0명</span><span class="ok" id="prjPayOk" hidden>모두 확인</span></div>
+          <div class="covsum" id="prjCoverSum"></div>
           <div id="prjFormList"></div>
           <a class="formlink" id="prjFormLink" href="https://naver.me/5HywBIj9" target="_blank" rel="noopener">네이버 폼 열기 ↗</a>
           <p class="hint" style="margin:6px 0 0">공개 페이지라 이름은 가운데만, 연락처는 싣지 않았어요.</p>
@@ -1189,7 +1194,7 @@ footer b{color:var(--ink)}
 
 <script type="application/json" id="fallback">
 {
- "updated": "2026-12-01 23:45",
+ "updated": "2026-12-02 17:35",
  "today": {
   "date": "2026-12-01",
   "weekday": "화",
@@ -1251,7 +1256,7 @@ footer b{color:var(--ink)}
    "블로그 초안 3편 · 체험단 61건 결과 대기"
   ],
   "prj": [
-   "걸스저널 시즌2 폼 신청 2명 — 이체 확인 대기",
+   "걸스저널 시즌2 폼 신청 3명 — 이체 확인 대기",
    "12/14 남포동 모임 준비 8항목"
   ]
  },
@@ -1777,6 +1782,14 @@ footer b{color:var(--ink)}
     "cover": "블랙",
     "strap": "와인",
     "at": ""
+   },
+   {
+    "name": "보라님",
+    "handle": "",
+    "cover": "검정",
+    "strap": "미정",
+    "at": "폼 작성 예정",
+    "note": "1기 참여 · 입금은 나중에"
    }
   ],
   "prep": [
@@ -1867,7 +1880,7 @@ footer b{color:var(--ink)}
   {
    "team": "프로젝트팀",
    "title": "걸스저널 만들기 시즌2",
-   "body": "12/14(월) 18:30 남포동 · 폼 신청 2명 · 준비 8항목(장소·음료·다과·재료 4종)",
+   "body": "12/14(월) 18:30 남포동 · 폼 신청 3명(보라님 1기·입금 추후) · 준비 8항목(장소·음료·다과·재료 4종)",
    "status": "진행 중",
    "meta": "모집·준비"
   }
@@ -2531,14 +2544,44 @@ footer b{color:var(--ink)}
           (a.at ? '<span class="dt">' + esc(a.at) + '</span>' : '') + '</div>' +
         '<div class="meta"><span class="chip pk">커버 ' + esc(a.cover || "-") + '</span>' +
           '<span class="chip gy">끈 ' + esc(a.strap || "-") + '</span></div>' +
+        (a.note ? '<div class="nt">' + esc(a.note) + '</div>' : '') +
         '<button class="paybtn" type="button" data-act="pay" data-pk="' + esc(k) + '" aria-pressed="' +
           (!!store.pay[k]) + '">이체 확인</button>' +
         '</div>';
     }).join("");
+    paintCoverSum(list);
     var tail = document.getElementById("prjFormTail");
     if (tail) tail.textContent = "신청 " + list.length + "명";
     var link = document.getElementById("prjFormLink");
     if (link && p.formUrl) link.setAttribute("href", p.formUrl);
+  }
+
+  /* 가죽 커버·끈 색 집계 (블랙=검정 으로 묶어서 센다) */
+  function normColor(c){ c = String(c || "").trim(); if (!c) return "미정"; return c === "블랙" ? "검정" : c; }
+  function tally(list, field){
+    var out = [], idx = {};
+    list.forEach(function(a){
+      var c = normColor(a[field]);
+      if (idx[c] == null){ idx[c] = out.length; out.push({ c: c, n: 0 }); }
+      out[idx[c]].n++;
+    });
+    return out.sort(function(x, y){
+      var order = { "검정": 0, "와인": 1, "미정": 9 };
+      var o = (order[x.c] == null ? 5 : order[x.c]) - (order[y.c] == null ? 5 : order[y.c]);
+      return o || y.n - x.n;
+    });
+  }
+  function paintCoverSum(list){
+    var host = document.getElementById("prjCoverSum");
+    if (!host) return;
+    if (!list.length){ host.innerHTML = ""; return; }
+    var tone = { "검정": "gy", "와인": "pk", "미정": "yl" };
+    function chips(field, label){
+      return '<span class="lbl">' + label + '</span>' + tally(list, field).map(function(x){
+        return '<span class="chip ' + (tone[x.c] || "gy") + '">' + esc(x.c) + ' ' + x.n + '</span>';
+      }).join("");
+    }
+    host.innerHTML = chips("cover", "가죽") + chips("strap", "끈");
   }
 
   function prjItems(){
