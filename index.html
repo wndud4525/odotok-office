@@ -3796,7 +3796,7 @@ body{padding-bottom:calc(40px + env(safe-area-inset-bottom))}
       items.slice(0, 2).forEach(function(it, k){
         var tone = it.done ? 'gy' : (k === 0 ? 'bl' : 'pk');
         inner += '<span class="cal-ev ' + tone + (it.done ? ' done' : '') + '">' +
-          (it.time ? '<i>' + esc(it.time) + '</i>' : '') +
+          (hasHour(it.time) ? '<i>' + esc(it.time) + '</i>' : '') +
           '<b>' + esc(it.short || shortOf(it.title)) + '</b></span>';
       });
       if (items.length > 2) inner += '<span class="cal-more">+' + (items.length - 2) + '</span>';
@@ -3827,7 +3827,7 @@ body{padding-bottom:calc(40px + env(safe-area-inset-bottom))}
       return '<div class="dl-row' + (it.done ? ' done' : '') + '" data-tlid="' + esc(it.id) + '">' +
         '<button class="dl-cb" type="button" data-tl="toggle" aria-checked="' + (it.done ? "true" : "false") +
           '" aria-label="' + esc(it.title) + ' 완료 체크"><span aria-hidden="true">✓</span></button>' +
-        '<div class="dl-tx"><b>' + (it.time ? '<span class="dl-t">' + esc(it.time) + '</span>' : '') + esc(it.title) + '</b>' +
+        '<div class="dl-tx"><b>' + (hasHour(it.time) ? '<span class="dl-t">' + esc(it.time) + '</span>' : '') + esc(it.title) + '</b>' +
           (it.memo ? '<small>' + esc(it.memo) + '</small>' : '') + '</div>' +
         '<div class="dl-a"><button type="button" data-tl="edit" aria-label="' + esc(it.title) + ' 수정">수정</button>' +
           '<button type="button" data-tl="del" class="' + (armed ? 'arm' : '') + '" aria-label="' + esc(it.title) +
@@ -3843,7 +3843,7 @@ body{padding-bottom:calc(40px + env(safe-area-inset-bottom))}
       '<button class="hev-cb" type="button" data-tl="toggle" aria-checked="' + (it.done ? "true" : "false") +
         '" aria-label="' + esc(it.title) + ' 완료 체크"><span aria-hidden="true">✓</span></button>' +
       '<button class="hev-tx" type="button" data-tl="expand" aria-label="' + esc(it.title) + ' — 크게 보기">' +
-        '<b>' + esc(it.title) + '</b><small>' + esc((it.time || "시간 미정") + (it.memo ? " · " + it.memo : "")) + '</small>' +
+        '<b>' + esc(it.title) + '</b><small>' + esc((hasHour(it.time) ? it.time : "시간 미정") + (it.memo ? " · " + it.memo : "")) + '</small>' +
       '</button>' +
       '<div class="hev-a">' +
         '<button type="button" data-tl="edit" aria-label="' + esc(it.title) + ' 수정">수정</button>' +
@@ -4233,7 +4233,7 @@ body{padding-bottom:calc(40px + env(safe-area-inset-bottom))}
         inner += '<button class="cb-ev ' + (it.done ? 'gy' : (hasHour(it.time) ? 'bl' : 'pk')) + (it.done ? ' done' : '') +
           '" type="button" data-tl="cbpick" data-date="' + ds + '" data-tlid="' + esc(it.id) + '" aria-label="' +
           esc((it.time || "시간 미정") + " " + it.title) + ' — 수정">' +
-          (it.time ? '<i>' + esc(it.time) + '</i>' : '') +
+          (hasHour(it.time) ? '<i>' + esc(it.time) + '</i>' : '') +
           '<b>' + esc(it.title) + '</b></button>';
       });
       inner += '</div>';
@@ -4258,7 +4258,7 @@ body{padding-bottom:calc(40px + env(safe-area-inset-bottom))}
     return '<div class="cb-row' + (it.done ? ' done' : '') + '" data-tlid="' + esc(it.id) + '">' +
       '<button class="cb-cb" type="button" data-tl="cbtoggle" aria-checked="' + (it.done ? "true" : "false") +
         '" aria-label="' + esc(it.title) + ' 완료 체크"><span aria-hidden="true">✓</span></button>' +
-      '<div class="cb-tx"><b>' + (it.time ? '<span class="cb-t">' + esc(it.time) + '</span>' : '') + esc(it.title) + '</b>' +
+      '<div class="cb-tx"><b>' + (hasHour(it.time) ? '<span class="cb-t">' + esc(it.time) + '</span>' : '') + esc(it.title) + '</b>' +
         (it.memo ? '<small>' + esc(it.memo) + '</small>' : '') + '</div>' +
       '<div class="cb-a"><button type="button" data-tl="cbedit" aria-label="' + esc(it.title) + ' 수정">수정</button>' +
         '<button type="button" data-tl="cbdel" class="' + (armed ? 'arm' : '') + '" aria-label="' + esc(it.title) +
