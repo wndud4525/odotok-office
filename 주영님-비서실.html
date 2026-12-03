@@ -863,6 +863,10 @@ a{color:inherit}
 .best td{background:#F2F9F6}
 .best .nm::after{content:"최저가";font-size:9px;background:var(--mint);border:1px solid var(--line);padding:0 4px;margin-left:5px;vertical-align:2px}
 .hint{font-size:10px;color:var(--ink-mute);margin:7px 0 0;line-height:1.45}
+.resvbox{margin-top:9px;border:1.5px solid var(--line);background:#FFF6D6;padding:8px 10px;display:flex;align-items:baseline;gap:5px;flex-wrap:wrap;border-radius:0}
+.resvbox>span{font-size:10px;font-weight:800;color:var(--ink-soft);letter-spacing:.2px}
+.resvbox>b{font-size:15px;font-weight:900;letter-spacing:.5px;font-variant-numeric:tabular-nums;color:var(--ink)}
+.resvbox>i{font-style:normal;font-size:10px;color:var(--ink-mute);margin-left:auto}
 .spark{margin-top:8px}
 .spark svg{display:block;width:100%;height:auto}
 .legend{display:flex;gap:10px;flex-wrap:wrap;font-size:10px;color:var(--ink-soft);margin-top:3px}
@@ -1099,7 +1103,7 @@ body{padding-bottom:calc(40px + env(safe-area-inset-bottom))}
       <p class="src" id="wxAttr">출처 <a href="https://developer.apple.com/weatherkit/data-source-attribution/" target="_blank" rel="noopener">&#xF8FF; Weather</a> · <a href="https://www.airkorea.or.kr/" target="_blank" rel="noopener">AirKorea · 한국환경공단</a></p>
     </div>
     <div class="counters">
-      <div class="cnt"><b id="stExam">D-37</b><span>시험까지</span></div>
+      <div class="cnt"><b id="stExam">D-34</b><span>시험까지</span></div>
       <div class="cnt"><b id="stSched">11</b><span>남은 일정</span></div>
       <div class="cnt"><b id="stApp">3</b><span>운영 웹앱</span></div>
       <div class="cnt"><b id="stProj">7</b><span>진행 프로젝트</span></div>
@@ -1277,16 +1281,16 @@ body{padding-bottom:calc(40px + env(safe-area-inset-bottom))}
       <button class="ib-btn" type="button" data-act="reset" data-team="exam">초기화</button>
     </div>
     <div class="dday">
-      <div class="n" id="dday">D-37</div>
+      <div class="n" id="dday">D-34</div>
       <div class="m">
         <b id="examTitle">오사카 NCLEX 원정 · 2027-01-07(목) 13:00</b>
-        <span id="examParty">어머님과 2인 · 오사카</span>
+        <span id="examParty">1인 원정 · 1/6~8 2박 3일 · 오사카</span>
       </div>
-      <span class="badge bl" id="ddayTag">예약 전</span>
+      <span class="badge bl" id="ddayTag">예약 완료</span>
     </div>
     <div class="tgrid">
       <div class="blk packblk">
-        <div class="blk-h">✈️ 오사카 가는 날 준비물<span class="tail packtail" id="packTail">0/14 챙김</span></div>
+        <div class="blk-h">✈️ 오사카 가는 날 준비물<span class="tail packtail" id="packTail">0/15 챙김</span></div>
         <div class="blk-b">
           <div class="pkgrid" id="packList"></div>
           <div class="packadd">
@@ -1342,26 +1346,27 @@ body{padding-bottom:calc(40px + env(safe-area-inset-bottom))}
         </div>
       </div>
       <div class="blk">
-        <div class="blk-h">항공권<span class="tail">2인 왕복 · 1/9 귀국</span></div>
+        <div class="blk-h">✈️ 항공권<span class="tail">확정 · 이스타 1인 왕복</span></div>
         <div class="blk-b">
           <table class="tbl">
-            <thead><tr><th>편명</th><th style="text-align:right">가격</th></tr></thead>
+            <thead><tr><th>편명</th><th style="text-align:right">일시</th></tr></thead>
             <tbody id="flightBody"></tbody>
           </table>
+          <p class="hint" id="flightNote"></p>
           <div class="spark" id="spark" hidden></div>
           <div class="legend" id="sparkLegend" hidden></div>
           <p class="hint" id="sparkNote"></p>
-          <p class="hint" id="flightNote"></p>
         </div>
       </div>
       <div class="col2">
       <div class="blk">
-        <div class="blk-h">숙소<span class="tail">2인 1실 · 2박</span></div>
+        <div class="blk-h">🏨 숙소<span class="tail">확정 · 호텔 간사이 2박</span></div>
         <div class="blk-b">
           <table class="tbl">
-            <thead><tr><th>호텔 · 객실</th><th style="text-align:right">1박</th></tr></thead>
+            <thead><tr><th>숙소 · 객실</th><th style="text-align:right">2박 요금</th></tr></thead>
             <tbody id="hotelBody"></tbody>
           </table>
+          <div id="hotelResv"></div>
           <p class="hint" id="hotelNote"></p>
         </div>
       </div>
@@ -1824,7 +1829,7 @@ body{padding-bottom:calc(40px + env(safe-area-inset-bottom))}
 
 <script type="application/json" id="fallback">
 {
- "updated": "2026-12-03 16:20",
+ "updated": "2026-12-04 09:10",
  "today": {
   "date": "2026-12-03",
   "weekday": "목",
@@ -1870,11 +1875,11 @@ body{padding-bottom:calc(40px + env(safe-area-inset-bottom))}
  },
  "status": {
   "sec": [
-   "오사카 1/7~9 2박 3일 특가 — 2인 88.8만원, 예매 대기",
+   "오사카 1/6~8 원정 확정 — 이스타 1인 왕복 36.3만 + 호텔 간사이(조식 포함 ¥10,147)",
    "12월 일정 알림 8건 등록 · 12/8 농협 달력 챙기기"
   ],
   "exam": [
-   "이스타 07:55 + 칸데오 난바 2박 — 예매 링크 전달 완료",
+   "오사카 확정 · 이스타 ZE915 1/6 14:20 / ZE916 1/8 17:00 · 호텔 간사이 2박",
    "레딧 신규 복기 14건 + 기존 88항목 병합 대기"
   ],
   "design": [
@@ -1909,10 +1914,10 @@ body{padding-bottom:calc(40px + env(safe-area-inset-bottom))}
       "tone": "blue"
      },
      {
-      "short": "오사카2안",
+      "short": "오사카확정",
       "time": "",
-      "title": "오사카 원정 2안 비교 중",
-      "note": "1/7~9 2박 3일 · 이스타 07:55 + 칸데오 난바 중심",
+      "title": "오사카 원정 1/6~8 확정",
+      "note": "1인 2박 3일 · 이스타 왕복 + 호텔 간사이 (12/4 예약 완료)",
       "tone": "pink"
      }
     ]
@@ -2079,9 +2084,9 @@ body{padding-bottom:calc(40px + env(safe-area-inset-bottom))}
   },
   {
    "when": "12/1(화)",
-   "title": "오사카 원정 2안 비교",
-   "note": "1/7~9 2박 3일 · 이스타 07:55 + 칸데오 난바",
-   "state": "진행",
+   "title": "오사카 원정 1/6~8 확정",
+   "note": "1인 2박 3일 · 이스타 왕복 + 호텔 간사이 (12/4 예약 완료)",
+   "state": "완료",
    "tone": "pink"
   },
   {
@@ -2159,64 +2164,39 @@ body{padding-bottom:calc(40px + env(safe-area-inset-bottom))}
   "datetime": "2027-01-07T13:00:00+09:00",
   "place": "오사카",
   "title": "NCLEX-RN 시험",
-  "party": "어머님과 2인",
-  "tag": "예매 전",
-  "note": "오사카 원정 — 1/7(목) 13:00 · 2안(1/7~9 2박 3일) · 항공·숙소 예매 전"
+  "party": "1인 원정 · 1/6~8 2박 3일",
+  "tag": "예약 완료",
+  "note": "오사카 원정 — 1/7(목) 13:00 · 이스타 ZE915 1/6 14:20 출국 / ZE916 1/8 17:00 귀국 · 호텔 간사이 2박"
  },
  "flights": {
-  "note": "성인 2인 왕복 · 2026-12-01 조회 · 1/7(목) 07:55 출국 / 1/9(토) 17:00 귀국",
+  "note": "1인 왕복 362,995원 · 부킹닷컴 결제·확정 대기 · 기내 수하물 10kg만(위탁 수하물 없음)",
   "items": [
    {
-    "label": "Kiwi.com · 2인",
-    "route": "ZE913 07:55 → 1/9 17:00 ZE914",
-    "price": 887869,
-    "sub": "조회 최저가",
-    "best": true
+    "label": "가는 편 · ZE915",
+    "route": "1/6(수) 김해(PUS) → 간사이(KIX)",
+    "when": "14:20 → 15:50"
    },
    {
-    "label": "트립닷컴 · 2인",
-    "route": "같은 편 · OTA 발권",
-    "price": 925000,
-    "sub": "OTA",
-    "best": false
-   },
-   {
-    "label": "이스타 공식 · 2인",
-    "route": "같은 편 · 위탁 15kg×2 포함",
-    "price": 964400,
-    "sub": "공식가",
-    "best": false
+    "label": "오는 편 · ZE916",
+    "route": "1/8(금) 간사이(KIX) → 김해(PUS)",
+    "when": "17:00 → 18:30"
    }
   ]
  },
  "hotels": {
-  "note": "2인 1실 트윈 · 1/7~9 2박 · 세금 포함 · 칸데오 난바 중심 검토(1안·힐튼 제외)",
+  "note": "체크인 1/6(수) 15:00~00:00 · 체크아웃 1/8(금) 10:00 · 세금 포함 · 현장 결제 · 2027-01-04 23:59 JST까지 무료 취소 · 大阪市北区兎我野町9-15 · +81-6-6312-7971",
   "items": [
    {
-    "name": "칸데오 호텔스 오사카 난바",
-    "room": "스페리어 소파 트윈 18~19㎡ · 룸온리",
-    "price": "272,671원",
-    "sub": "공식 30일 전 회원가 32,760엔",
-    "tag": "선택"
-   },
-   {
-    "name": "도미 인 프리미엄 난바",
-    "room": "트윈 · 천연온천 대욕장",
-    "price": "415,069원",
-    "sub": "2박 기준",
-    "tag": "비교"
-   },
-   {
-    "name": "칸데오 오사카 신사이바시",
-    "room": "트윈 · 루프탑 스카이스파",
-    "price": "410,505원",
-    "sub": "공식 회원가",
-    "tag": "비교"
+    "name": "호텔 간사이 (Hotel Kansai)",
+    "room": "1 싱글룸 · 금연실 · 조식 포함 · 시험장 도보 11분(0.8km)",
+    "price": "¥10,147",
+    "sub": "2박 · 현장 결제",
+    "resv": "비공개 — 폰 미니앱에서 확인"
    }
   ]
  },
  "trend": {
-  "note": "매일 09:00 자동 조회한 가격 그래프는 아래 버튼으로 크게 볼 수 있어요 (성인 1인 · 1/7~8 기준)",
+  "note": "예약 전까지 매일 09:00에 모은 오전 편 가격 추이예요 (1인 · 1/7~8 기준) — 픽하게 볼 수 있는 그래프는 아래 버튼",
   "dates": [
    "11-22",
    "11-23",
@@ -2231,7 +2211,7 @@ body{padding-bottom:calc(40px + env(safe-area-inset-bottom))}
   ],
   "series": [
    {
-    "name": "2안 이스타 07:55",
+    "name": "이스타 07:55",
     "color": "#2D6CDF",
     "values": [
      337408,
@@ -2247,7 +2227,7 @@ body{padding-bottom:calc(40px + env(safe-area-inset-bottom))}
     ]
    },
    {
-    "name": "2안 에어부산 08:30",
+    "name": "에어부산 08:30",
     "color": "#E8849E",
     "values": [
      365000,
@@ -2478,10 +2458,10 @@ body{padding-bottom:calc(40px + env(safe-area-inset-bottom))}
   },
   {
    "team": "엔클팀",
-   "title": "오사카 원정 예매",
-   "body": "2안 1/7~9 2박 3일 · 이스타 07:55 + 칸데오 난바 2박 · 링크 전달 완료",
-   "status": "진행 중",
-   "meta": "예매 대기"
+   "title": "오사카 원정 예약",
+   "body": "1/6~8 1인 2박 3일 확정 · 이스타 ZE915/ZE916 + 호텔 간사이(조식 포함 ¥10,147)",
+   "status": "완료",
+   "meta": "예약 완료"
   },
   {
    "team": "디자인팀",
@@ -3192,7 +3172,8 @@ body{padding-bottom:calc(40px + env(safe-area-inset-bottom))}
       { k: "백팩|작은텀블러", n: "작은텀블러" }
     ]},
     { id: "pre", em: "📋", g: "출발 전 준비", items: [
-      { k: "출발 전 준비|마이뱅크 여행자보험", n: "마이뱅크 여행자보험", m: "가입 및 증서 저장" }
+      { k: "출발 전 준비|마이뱅크 여행자보험", n: "마이뱅크 여행자보험", m: "가입 및 증서 저장" },
+      { k: "출발 전 준비|이심", n: "이심(eSIM)", m: "1/6~8 오사카 데이터 구매·등록" }
     ]}
   ];
 
@@ -3442,12 +3423,19 @@ body{padding-bottom:calc(40px + env(safe-area-inset-bottom))}
     (f.items || []).forEach(function(x){
       var tr = document.createElement("tr");
       if (x.best) tr.className = "best";
-      var dl = x.sub ? '<span class="dl same">' + esc(x.sub) + '</span>'
-             : x.delta > 0 ? '<span class="dl up">▲' + (x.delta / 10000).toFixed(0) + "만</span>"
-             : x.delta < 0 ? '<span class="dl" style="color:#1F4FA8">▼' + Math.abs(x.delta).toLocaleString("ko-KR") + "</span>"
-             : '<span class="dl same">보합</span>';
+      var right;
+      if (x.when != null){
+        right = '<span class="nm">' + esc(x.when) + '</span>' +
+                (x.sub ? '<span class="dl same">' + esc(x.sub) + '</span>' : '');
+      } else {
+        var dl = x.sub ? '<span class="dl same">' + esc(x.sub) + '</span>'
+               : x.delta > 0 ? '<span class="dl up">▲' + (x.delta / 10000).toFixed(0) + "만</span>"
+               : x.delta < 0 ? '<span class="dl" style="color:#1F4FA8">▼' + Math.abs(x.delta).toLocaleString("ko-KR") + "</span>"
+               : '<span class="dl same">보합</span>';
+        right = won(x.price) + dl;
+      }
       tr.innerHTML = '<td><span class="nm">' + esc(x.label) + '</span><span class="rt">' + esc(x.route) + '</span></td>' +
-                     '<td class="pr">' + won(x.price) + dl + '</td>';
+                     '<td class="pr">' + right + '</td>';
       fb.appendChild(tr);
     });
     document.getElementById("flightNote").textContent = f.note || "";
@@ -3462,6 +3450,17 @@ body{padding-bottom:calc(40px + env(safe-area-inset-bottom))}
       hb.appendChild(tr);
     });
     document.getElementById("hotelNote").textContent = h.note || "";
+
+    /* 호텔 예약번호·PIN — 값은 데이터에서 온다(공개 판은 가린 문구가 들어 있음) */
+    var rvb = document.getElementById("hotelResv");
+    if (rvb){
+      var h0 = (h.items || [])[0] || {};
+      rvb.innerHTML = h0.resv
+        ? '<div class="resvbox"><span>예약번호</span><b>' + esc(h0.resv) + '</b>' +
+          (h0.pin ? '<span style="margin-left:6px">PIN</span><b>' + esc(h0.pin) + '</b>' : '') +
+          '<i>체크인 때 제시</i></div>'
+        : "";
+    }
 
     var ew = document.getElementById("examWork");
     ew.innerHTML = "";
@@ -3818,8 +3817,10 @@ body{padding-bottom:calc(40px + env(safe-area-inset-bottom))}
       ['✈️ ' + dLabel, '1/7(목) 13:00 · 오사카'],
       ['🎒 준비물 ' + packDone() + '/' + packTotal(), '작은가방 · 백팩 · 출발 전 준비'],
       ['🗾 오사카 1/6~8', '그라코 먼저 · 코메다 아침'],
-      ['2안 · 2박 3일', '이스타 07:55 · 1/9 17:00 귀국'],
-      ['🏨 칸데오 난바', '2박 27.3만 · 룸온리']
+      ['✈️ 이스타 확정', '1/6 14:20 출 · 1/8 17:00 귀'],
+      ['🏨 호텔 간사이', (function(h0){
+        return h0 && h0.resv ? ('예약번호 ' + h0.resv + (h0.pin ? ' · PIN ' + h0.pin : '')) : '1/6~8 2박 · 조식 포함';
+      })(((D.hotels || {}).items || [])[0])]
     ]);
     paintPack();
     setMini('design', [
@@ -4188,8 +4189,22 @@ body{padding-bottom:calc(40px + env(safe-area-inset-bottom))}
   /* 판을 올리며 나중에 더한 일정 — 이미 저장된 tl:날짜 값을 덮어쓰지 않고,
      그 날 목록에 없을 때만 뒤에 덧붙인다. 주영님이 지우면 tld:날짜에 제목이 남아 다시 붙지 않는다. */
   var TL_LATE = {
+    "2026-12-04": [
+      { time: "", title: "오사카 1/6~8 원정 예약 완료 (이스타 + 호텔 간사이)", short: "오사카확정", memo: "1인 · 2박 3일" }
+    ],
     "2026-12-09": [
       { time: "", title: "부산도시공사 청년 매입임대 접수 시작 (12/9~11, 218호)", short: "청약접수", memo: "BMC 218호 · 12/11 마감" }
+    ],
+    "2027-01-06": [
+      { time: "14:20", title: "김해 → 간사이 ZE915 (14:20 → 15:50)", short: "출국", memo: "기내 10kg만" },
+      { time: "", title: "호텔 간사이 체크인 (15:00~00:00 · 시험장 도보 11분)", short: "체크인", memo: "조식 포함 · 예약번호는 숙소 카드 확인" }
+    ],
+    "2027-01-07": [
+      { time: "13:00", title: "NCLEX-RN 시험 · 오사카 다이이치 생명 빌딩 12층", short: "시험", memo: "여유 있게 도착" }
+    ],
+    "2027-01-08": [
+      { time: "10:00", title: "호텔 간사이 체크아웃", short: "체크아웃", memo: "" },
+      { time: "17:00", title: "간사이 → 김해 ZE916 (17:00 → 18:30)", short: "귀국", memo: "공항 2시간 전 도착" }
     ]
   };
 
