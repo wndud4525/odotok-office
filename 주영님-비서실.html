@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>주영님 비서실</title>
-<meta name="description" content="불이·오도독밤·옥수수·감이 도트 오피스에서 일하는 주영님 비서실 — 날씨·일정·오사카 NCLEX 원정·내 웹앱·프로젝트를 네 팀이 나눠 챙기고, 항목마다 완료·기간만료·삭제를 직접 바꾸는 대시보드.">
+<meta name="description" content="불이·오도독밤·옥수수·감·실이·집이가 도트 오피스에서 일하는 주영님 비서실 — 날씨·일정·오사카 NCLEX 원정·내 웹앱·프로젝트·내집마련 청약을 여섯 팀이 나눠 챙기고, 항목마다 완료·기간만료·삭제를 직접 바꾸는 대시보드.">
 <meta name="theme-color" content="#F7F1E6">
 <link rel="manifest" href="manifest.json">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -80,7 +80,12 @@ a{color:inherit}
   background:#F7F1E5;border:1px solid var(--line);box-shadow:var(--shadow);
 }
 .office canvas{position:absolute;inset:0;display:block;width:100%;height:100%;image-rendering:pixelated}
-.office .stns{position:absolute;inset:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
+.office .stns{position:absolute;inset:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr))}
+@media (max-width:560px){
+  .office .bb{padding:1px 3px;gap:1px}
+  .office .bb b{font-size:7px;letter-spacing:-.4px}
+  .office .bb i{font-size:6.5px;letter-spacing:-.3px}
+}
 .office .stn{
   position:relative;display:block;min-width:0;padding:0;border:0;background:none;
   font:inherit;color:inherit;cursor:pointer;touch-action:manipulation;
@@ -322,6 +327,7 @@ a{color:inherit}
 .team[data-team="design"]{--acc:var(--pink);--acc-soft:var(--pink-soft)}
 .team[data-team="etc"]{--acc:var(--mint);--acc-soft:var(--mint-soft)}
 .team[data-team="prj"]{--acc:#5FC3A8;--acc-soft:#EAF9F3}
+.team[data-team="house"]{--acc:#D98E4A;--acc-soft:#FBEEDD}
 .board4 .team.wide{grid-column:1 / -1}
 .team.flash{animation:flash .85s ease-out 2}
 .team.hl{border-color:var(--blue);box-shadow:0 0 0 3px rgba(45,108,223,.14), var(--shadow)}
@@ -853,6 +859,7 @@ a{color:inherit}
 .fact:last-child{border-bottom:0}
 .fact b{color:var(--ink);font-weight:800;white-space:nowrap}
 .fact .n{margin-left:auto;color:var(--ink);font-weight:800;white-space:nowrap;font-variant-numeric:tabular-nums}
+.fact .fnt{display:block;font-size:10px;font-weight:600;color:var(--ink-mute);line-height:1.35;margin-top:1px;white-space:normal}
 .note{font-size:11.5px;color:var(--ink-soft);line-height:1.5;margin:0 0 6px}
 .note b{color:var(--ink)}
 
@@ -987,7 +994,7 @@ body{padding-bottom:calc(40px + env(safe-area-inset-bottom))}
     <div class="mark">ㅂ</div>
     <div>
       <h1>주영님 비서실</h1>
-      <div class="sub" id="topSub">불이 · 오도독밤 · 옥수수 · 감 · 실이 — 다섯 팀이 챙기는 오늘</div>
+      <div class="sub" id="topSub">불이 · 오도독밤 · 옥수수 · 감 · 실이 · 집이 — 여섯 팀이 챙기는 오늘</div>
     </div>
     <div class="right">
       <b id="topDate">2026-12-01 화</b>
@@ -997,7 +1004,7 @@ body{padding-bottom:calc(40px + env(safe-area-inset-bottom))}
   </header>
 
   <!-- ══ 도트 오피스 (슬림 배너) ═══════════════════════ -->
-  <section class="office" id="office" aria-label="도트 오피스 — 네 팀이 각자 자리에서 일하는 뒷모습">
+  <section class="office" id="office" aria-label="도트 오피스 — 여섯 팀이 각자 자리에서 일하는 뒷모습">
     <canvas id="dotOffice" aria-hidden="true"></canvas>
     <div class="stns" id="stns">
       <button class="stn" type="button" data-team="sec" aria-label="불이 · 날씨와 일정 챙기는 중 — 비서팀으로 이동">
@@ -1014,6 +1021,9 @@ body{padding-bottom:calc(40px + env(safe-area-inset-bottom))}
       </button>
       <button class="stn" type="button" data-team="prj" aria-label="실이 · 걸스저널 시즌2 준비 중 — 프로젝트팀으로 이동">
         <span class="bb"><b>실이</b><i data-s="시즌2">시즌2 준비</i></span>
+      </button>
+      <button class="stn" type="button" data-team="house" aria-label="집이 · 청약 준비 중 — 내집마련팀으로 이동">
+        <span class="bb"><b>집이</b><i data-s="청약">청약 준비</i></span>
       </button>
     </div>
   </section>
@@ -1490,6 +1500,72 @@ body{padding-bottom:calc(40px + env(safe-area-inset-bottom))}
     <button class="more" type="button" data-more="prj">자세히 보기 ▾</button>
   </section>
 
+  <!-- ══ 6. 내집마련팀(공고 모니터링·청약) ═══════════ -->
+  <section class="team wide" id="team-house" data-team="house">
+    <div class="team-h">
+      <button class="av" type="button" data-poke="house" aria-label="집이에게 말 걸기"><svg viewBox="0 0 40 60" aria-hidden="true">
+                  <ellipse cx="20" cy="56.6" rx="9.8" ry="2.1" fill="#2B2620" opacity=".13"/>
+                  <g stroke="#8A4B22" stroke-width="2.2" stroke-linecap="round">
+                    <path d="M17 44.6 16.2 51.8"/><path d="M23 44.6 23.8 51.8"/>
+                  </g>
+                  <g fill="#FFFDF6" stroke="#8A4B22" stroke-width="1.5">
+                    <ellipse cx="15.8" cy="53.2" rx="3.2" ry="1.85"/><ellipse cx="24.2" cy="53.2" rx="3.2" ry="1.85"/>
+                  </g>
+                  <path d="M20 14.4 C28.2 14.4 34.9 20.4 34.9 28.6 C34.9 38.8 28.6 46.8 20 46.8 C11.4 46.8 5.1 38.8 5.1 28.6 C5.1 20.4 11.8 14.4 20 14.4 Z" fill="#F2B07A" stroke="#8A4B22" stroke-width="2.2" stroke-linejoin="round"/>
+                  <path d="M9.7 24 C10.7 20.2 13.9 18 16.9 17.8 C14.1 20.6 12.1 24.4 11.5 29.2 C9.9 28.2 9.3 26.2 9.7 24 Z" fill="#F8CFA9" opacity=".7"/>
+                  <g stroke="#8A4B22" stroke-width="2" stroke-linecap="round" fill="none">
+                    <path d="M6.6 32 C5.2 35.4 5.2 38.2 6 40"/>
+                    <path d="M33.4 32 C34.8 35.4 34.8 38.2 34 40"/>
+                  </g>
+                  <g fill="#FFFDF6" stroke="#8A4B22" stroke-width="1.5">
+                    <circle cx="6.1" cy="41.2" r="2.05"/><circle cx="33.9" cy="41.2" r="2.05"/>
+                  </g>
+                  <g stroke="#7A3410" stroke-width="1.3" stroke-linejoin="round">
+                    <rect x="2.2" y="38.4" width="7.6" height="4.6" fill="#C96F4A"/>
+                    <path d="M6 38.4 V43"/>
+                  </g>
+                  <path d="M9.2 20.2 C9.6 13.4 14.2 9.2 20 9.2 C25.8 9.2 30.4 13.4 30.8 20.2 Z" fill="#F7C948" stroke="#C08A1E" stroke-width="1.9" stroke-linejoin="round"/>
+                  <rect x="4.4" y="18.4" width="31.2" height="4.4" rx="2.2" fill="#F7C948" stroke="#C08A1E" stroke-width="1.9"/>
+                  <path d="M16.6 10.6 C17.4 12.6 17.6 15.6 17.4 18.4" fill="none" stroke="#E5A82C" stroke-width="1.2" stroke-linecap="round"/>
+                  <path d="M23.4 10.6 C22.6 12.6 22.4 15.6 22.6 18.4" fill="none" stroke="#E5A82C" stroke-width="1.2" stroke-linecap="round"/>
+                  <g class="eo" fill="#231106">
+                    <circle cx="15.1" cy="27.4" r="1.9"/><circle cx="24.9" cy="27.4" r="1.9"/><circle cx="14.5" cy="26.8" r=".55" fill="#FFF8EA"/><circle cx="24.3" cy="26.8" r=".55" fill="#FFF8EA"/>
+                  </g>
+                  <g class="ec" stroke="#231106" stroke-width="1.85" stroke-linecap="round">
+                    <path d="M13.2 27.7 H16.9"/><path d="M23.1 27.7 H26.8"/>
+                  </g>
+                  <circle cx="20" cy="27.0" r=".68" fill="#231106"/>
+                  <path d="M16.1 31.0 A1.95 1.95 0 0 0 20 31.0 A1.95 1.95 0 0 0 23.9 31.0"
+                        fill="none" stroke="#231106" stroke-width="1.3" stroke-linecap="round"/>
+                  <g fill="none" stroke="#231106" stroke-width="1.05" stroke-linecap="round">
+                    <path d="M14.4 30.6 q-1.75 2.2 0 4.4"/><path d="M25.6 30.6 q1.75 2.2 0 4.4"/>
+                  </g>
+                  <g stroke="#E86868" stroke-width="1.5" stroke-linecap="round">
+                    <path d="M10.2 31.8 11.3 29.5"/><path d="M11.5 32.2 12.6 29.9"/>
+                    <path d="M29.8 31.8 28.7 29.5"/><path d="M28.4 32.2 27.4 29.9"/>
+                  </g>
+                </svg></button>
+      <div class="hd">
+        <h2><span class="em">🏡</span>내집마련팀<span class="own">담당 · 집이 👷</span></h2>
+        <p class="tl" id="line-house">공고부터 접수까지, 벽돌 하나씩 차곡차곡 쌓을게요</p>
+      </div>
+      <span class="icnt" data-cnt="house">진행 0/0</span>
+      <span class="no">06</span>
+    </div>
+    <div class="mini" id="mini-house"></div>
+    <div class="full">
+    <div class="itmbar" data-team="house">
+      <span class="ib-sum" data-sum="house">항목 <b>0</b> · 진행중 <b>0</b></span>
+      <button class="ib-btn" type="button" data-act="filter" data-team="house" aria-pressed="false">진행중만</button>
+      <button class="ib-btn sp" type="button" data-act="trash">🗑 휴지통 <b data-trashn>0</b></button>
+      <button class="ib-btn" type="button" data-act="reset" data-team="house">초기화</button>
+    </div>
+    <div class="tgrid three" id="houseBlocks"></div>
+    <p class="hint" style="margin:0 12px 12px">공고 일정은 바뀔 수 있어요 — 접수 전에 BMC청약센터 공고문을 한 번 더 확인해요.</p>
+    </div>
+    <button class="more" type="button" data-more="house">자세히 보기 ▾</button>
+  </section>
+
   </div>
 
   </div>
@@ -1618,12 +1694,12 @@ body{padding-bottom:calc(40px + env(safe-area-inset-bottom))}
 
 <script type="application/json" id="fallback">
 {
- "updated": "2026-12-02 17:35",
+ "updated": "2026-12-03 16:20",
  "today": {
   "date": "2026-12-03",
   "weekday": "목",
   "eyebrow": "THU · 2026.12.03 · BUSAN",
-  "greet": "12월 3일, 다섯 팀이 오늘을 챙겼어요",
+  "greet": "12월 3일, 여섯 팀이 오늘을 챙겼어요",
   "lead": "타임라인에 오늘 일정을 한 줄씩 적으면 시간순으로 쌓여요. 달력 날짜를 누르면 그날 타임라인으로 바로 이동해요.",
   "weather": {
    "place": "부산 온천동",
@@ -1682,6 +1758,10 @@ body{padding-bottom:calc(40px + env(safe-area-inset-bottom))}
   "prj": [
    "걸스저널 시즌2 폼 신청 3명 — 이체 확인 대기",
    "12/14 남포동 모임 준비 8항목"
+  ],
+  "house": [
+   "부산도시공사 청년 매입임대 218호 — 12/9(수) 접수 시작",
+   "LH 부산 행복주택 신규 공고 매일 체크"
   ]
  },
  "calendar": {
@@ -1835,6 +1915,13 @@ body{padding-bottom:calc(40px + env(safe-area-inset-bottom))}
       "title": "개인 일정",
       "note": "",
       "tone": "gy"
+     },
+     {
+      "short": "청약접수",
+      "time": "",
+      "title": "부산도시공사 청년 매입임대 접수 시작 (12/9~11, 218호)",
+      "note": "BMC 218호 · 12/11 마감",
+      "tone": "yellow"
      }
     ]
    },
@@ -2418,7 +2505,76 @@ body{padding-bottom:calc(40px + env(safe-area-inset-bottom))}
    "date": "라이브",
    "url": "https://odotok-reels-studio.netlify.app"
   }
- ]
+ ],
+ "house": {
+  "blocks": [
+   {
+    "title": "🔎 공고 모니터링",
+    "tail": "매일 아침 체크",
+    "hint": "새 공고가 뜨면 비서가 먼저 알려드려요.",
+    "items": [
+     {
+      "label": "LH 부산 행복주택",
+      "value": "진행·예정 공고 없음",
+      "note": "12월 통합정례모집에 부산 미포함",
+      "state": "진행"
+     },
+     {
+      "label": "부산도시공사 청년·행복주택",
+      "value": "신규 공고 체크 중",
+      "note": "BMC청약센터 목록 확인",
+      "state": "진행"
+     }
+    ]
+   },
+   {
+    "title": "📝 예정 청약",
+    "tail": "12/9~11 접수",
+    "items": [
+     {
+      "label": "부산도시공사 청년 매입임대",
+      "value": "218호",
+      "note": "공고 11/27 · 부산광역시",
+      "state": "진행"
+     },
+     {
+      "label": "접수 기간",
+      "value": "12/9(수)~12/11(금)",
+      "note": "온라인 접수",
+      "state": "진행"
+     }
+    ],
+    "link": {
+     "label": "BMC청약센터 공고 열기 ↗",
+     "url": "https://apply.bmc.busan.kr/smw/smw113020/selectPbancRentHouseList.do"
+    }
+   },
+   {
+    "title": "✅ 청약 준비",
+    "tail": "3단계",
+    "items": [
+     {
+      "label": "청약자격·소득기준",
+      "value": "공고문 기준 확인",
+      "note": "신청 전 필수",
+      "state": "진행"
+     },
+     {
+      "label": "필요 서류 준비",
+      "value": "공고문 안내 서류",
+      "note": "접수 전날까지 미리",
+      "state": "진행"
+     },
+     {
+      "label": "접수 당일 신청",
+      "value": "12/9(수)",
+      "note": "마감 12/11(금)",
+      "state": "진행"
+     }
+    ]
+   }
+  ]
+ }
 }
 </script>
 <script>
@@ -2551,8 +2707,8 @@ body{padding-bottom:calc(40px + env(safe-area-inset-bottom))}
 
   /* ── 상세 항목 상태(진행중 → 완료 → 기간만료) · 삭제 ────────── */
   var ST_NEXT = { "진행중": "완료", "완료": "기간만료", "기간만료": "진행중" };
-  var TEAM_NAME = { sec: "비서팀", exam: "엔클팀", design: "디자인팀", etc: "기타팀", prj: "프로젝트팀", cal: "캘린더" };
-  var TEAM_IDS = ["sec", "exam", "design", "etc", "prj"];
+  var TEAM_NAME = { sec: "비서팀", exam: "엔클팀", design: "디자인팀", etc: "기타팀", prj: "프로젝트팀", house: "내집마련팀", cal: "캘린더" };
+  var TEAM_IDS = ["sec", "exam", "design", "etc", "prj", "house"];
   var META = {};
   var armKey = null, armEl = null, armTimer = null;
 
@@ -2785,6 +2941,17 @@ body{padding-bottom:calc(40px + env(safe-area-inset-bottom))}
     b.addEventListener("click", function(){ gotoTeam(b.getAttribute("data-team")); });
   });
 
+  /* 6명이 한 줄에 서면 이름표가 좁아지므로, 좁은 화면에서는 상태를 짧게(data-s) 보여 준다 */
+  function fitBannerLabels(){
+    var narrow = window.innerWidth <= 560;
+    document.querySelectorAll(".office .bb i").forEach(function(el){
+      if (!el.getAttribute("data-long")) el.setAttribute("data-long", el.textContent);
+      el.textContent = narrow ? (el.getAttribute("data-s") || el.getAttribute("data-long")) : el.getAttribute("data-long");
+    });
+  }
+  fitBannerLabels();
+  window.addEventListener("resize", fitBannerLabels);
+
   /* ── 휴지통 닫기 ─────────────────────────────────────── */
   (function(){
     var tp = document.getElementById("trash");
@@ -2802,10 +2969,11 @@ body{padding-bottom:calc(40px + env(safe-area-inset-bottom))}
     bam:  ["오도독~ 원정 준비 중이에요 🌰", "항공권 다시 볼까요?", "복기 14건 정리했어요", "제가 같이 갈게요!"],
     corn: ["톡톡 튀는 아이디어 중 🌽", "도구는 한 번에 열려요", "웹툰 5컷 확인해 주세요!", "알갱이만큼 꼼꼼히 볼게요"],
     gam:  ["감 잡았어요! 🍅", "모임 정산 끝났어요", "원고 3편 기다리고 있어요", "제가 감당할게요!"],
-    sil:  ["실 꿰었어요! 🧵", "폼 신청 2명 왔어요", "이체 확인 누르면 제가 세요", "12/14 남포동 준비 중이에요"]
+    sil:  ["실 꿰었어요! 🧵", "폼 신청 2명 왔어요", "이체 확인 누르면 제가 세요", "12/14 남포동 준비 중이에요"],
+    house:["벽돌 한 장씩 쌓는 중이에요 🏠", "12/9 청약 접수, 제가 챙길게요", "LH 부산 공고는 아직 없어요", "자격·서류 미리 확인해 둘까요?"]
   };
-  var pokeIdx = { bul: 1, bam: 1, corn: 1, gam: 1, sil: 1 };
-  var teamOf = { bul: "sec", bam: "exam", corn: "design", gam: "etc", sil: "prj" };
+  var pokeIdx = { bul: 1, bam: 1, corn: 1, gam: 1, sil: 1, house: 1 };
+  var teamOf = { bul: "sec", bam: "exam", corn: "design", gam: "etc", sil: "prj", house: "house" };
   document.querySelectorAll(".av").forEach(function(btn){
     btn.addEventListener("click", function(){
       var k = btn.getAttribute("data-poke");
@@ -2890,7 +3058,7 @@ body{padding-bottom:calc(40px + env(safe-area-inset-bottom))}
     document.getElementById("topDate").textContent = dayLabel(TL_TODAY);
     document.getElementById("topUpdated").textContent = "이 브라우저에 저장";
     document.getElementById("footUpdated").textContent = dayLabel(TL_TODAY);
-    document.getElementById("topSub").textContent = "불이 · 오도독밤 · 옥수수 · 감 · 실이 — 다섯 팀이 챙기는 오늘";
+    document.getElementById("topSub").textContent = "불이 · 오도독밤 · 옥수수 · 감 · 실이 · 집이 — 여섯 팀이 챙기는 오늘";
     if (D.status) window.__heroStatus = D.status;
     renderFocus(D);
 
@@ -3018,6 +3186,7 @@ body{padding-bottom:calc(40px + env(safe-area-inset-bottom))}
     renderCal(D);
     renderMinis(D);
     renderEtc(D);
+    renderHouse(D);
     renderPrj();
     var sn = document.getElementById("sparkNote");
     if (sn) sn.textContent = (D.trend && D.trend.note) || "";
@@ -3058,6 +3227,33 @@ body{padding-bottom:calc(40px + env(safe-area-inset-bottom))}
       }).join("");
       blk.innerHTML = '<div class="blk-h">' + esc(b.title) + '<span class="tail">' + esc(b.tail || "") + '</span></div>' +
         '<div class="blk-b">' + rows + (b.hint ? '<p class="hint">' + esc(b.hint) + '</p>' : "") + '</div>';
+      host.appendChild(blk);
+    });
+  }
+
+  /* ── 내집마련팀(공고 모니터링·청약, data.json) ────────── */
+  function renderHouse(D){
+    var host = document.getElementById("houseBlocks");
+    if (!host) return;
+    host.innerHTML = "";
+    var H = D.house || {};
+    (H.blocks || []).forEach(function(b){
+      var blk = document.createElement("div");
+      blk.className = "blk";
+      var rows = (b.items || []).map(function(it){
+        var key = "h|" + it.label;
+        var base = it.state === "완료" ? "완료" : "진행중";
+        regItem(key, "house", it.label);
+        return '<div class="fact itm" data-ik="' + esc(key) + '" data-team="house" data-base="' + esc(base) + '">' +
+          '<b>' + esc(it.label) + '</b><span>' + esc(it.value) +
+          (it.note ? '<small class="fnt">' + esc(it.note) + '</small>' : "") + '</span>' +
+          ctl(key, "house", it.label, base, stateOf(key, base)) + '</div>';
+      }).join("");
+      blk.innerHTML = '<div class="blk-h">' + esc(b.title) + '<span class="tail">' + esc(b.tail || "") + '</span></div>' +
+        '<div class="blk-b">' + rows +
+          (b.link ? '<p class="hint" style="margin:7px 0 0"><a class="formlink" href="' + esc(b.link.url) +
+            '" target="_blank" rel="noopener">' + esc(b.link.label) + '</a></p>' : "") +
+          (b.hint ? '<p class="hint">' + esc(b.hint) + '</p>' : "") + '</div>';
       host.appendChild(blk);
     });
   }
@@ -3303,6 +3499,11 @@ body{padding-bottom:calc(40px + env(safe-area-inset-bottom))}
       ['✏️ 블로그 · 소식지', '초안 3편 · 검수 대기'],
       ['🎁 체험단', '무신사 25 · 카카오 36']
     ]);
+    setMini('house', [
+      ['🏡 부산도시공사 218호', '12/9(수)~12/11(금) 접수'],
+      ['🏗 LH 부산 행복주택', '진행·예정 공고 없음 · 매일 체크'],
+      ['📋 청약 준비', '자격 · 서류 · 접수 당일']
+    ]);
     var pj = D.prj || {};
     var apps = pj.applicants || [];
     var prep = prjPrep();
@@ -3387,9 +3588,10 @@ body{padding-bottom:calc(40px + env(safe-area-inset-bottom))}
       bam:  { b: "#F5D88E", d: "#33170A", l: "#FBEAB8" },
       corn: { b: "#F7C948", d: "#4A3208", l: "#FBE28C" },
       gam:  { b: "#F0813C", d: "#7A3410", l: "#F7A166" },
-      prj:  { b: "#5FC3A8", d: "#2C7A63", l: "#A9E5D3" }
+      prj:  { b: "#5FC3A8", d: "#2C7A63", l: "#A9E5D3" },
+      house:{ b: "#F2B07A", d: "#8A4B22", l: "#F8CFA9" }
     };
-    var WHO = ["bul", "bam", "corn", "gam", "prj"];
+    var WHO = ["bul", "bam", "corn", "gam", "prj", "house"];
 
     function size(){
       var r = cv.getBoundingClientRect();
@@ -3535,7 +3737,7 @@ body{padding-bottom:calc(40px + env(safe-area-inset-bottom))}
         P(-6, 22 + bob, 2, 1, "#6FA83C");
         P(4, 22 + bob, 2, 1, "#6FA83C");
         P(-5, 6, 2, 12, "rgba(255,255,255,.16)");
-      } else {
+      } else if (who === "prj"){
         /* 실이 — 민트 몸통 + 앞치마 끈(뒤에서 세로 두 줄) + 허리 매듭 + 실 몽치 */
         P(-6, 7, 1, 11, "#A9E5D3");
         P(5, 7, 1, 11, "#A9E5D3");
@@ -3545,6 +3747,22 @@ body{padding-bottom:calc(40px + env(safe-area-inset-bottom))}
         P(-4, 18, 2, 1, "#A9E5D3");
         P(6, 9, 2, 2, "#E8849E");
         P(-5, 6, 1, 11, "rgba(255,255,255,.22)");
+      } else {
+        /* 집이 — 노란 안전모(뒤에서 돔+넓은 챙) + 책상 위 벽돌 더미 */
+        P(-7, 26 + bob, 14, 2, "#F7C948");
+        P(-6, 28 + bob, 12, 1, "#F7C948");
+        P(-4, 27 + bob, 8, 1, "#E5A82C");
+        P(-9, 25 + bob, 18, 1, "#E0A82E");
+        P(-7, 25 + bob, 2, 1, "#C9911F");
+        P(5, 25 + bob, 2, 1, "#C9911F");
+        /* 책상 위 벽돌 두 단 */
+        P(-dw + 1, 8, 4, 2, "#C96F4A");
+        P(-dw + 1, 8, 4, 1, "#D97C55");
+        P(-dw + 2, 10, 3, 1, "#C96F4A");
+        P(-dw + 2, 10, 1, 1, "#B85F3C");
+        /* 작업복 끈 */
+        P(-5, 4, 1, 12, "#B85F3C");
+        P(4, 4, 1, 12, "#B85F3C");
       }
       /* 타이핑하는 팔 — 책상 위 손 */
       P(-11, 8 + arm, 2, 4, p.d);
@@ -3634,6 +3852,14 @@ body{padding-bottom:calc(40px + env(safe-area-inset-bottom))}
   /* 12월 기본 일정 — 공개 판은 공개 data.json 의 가림 항목만 시드로 쓴다 */
   var TL_SEED = {};
 
+  /* 판을 올리며 나중에 더한 일정 — 이미 저장된 tl:날짜 값을 덮어쓰지 않고,
+     그 날 목록에 없을 때만 뒤에 덧붙인다. 주영님이 지우면 tld:날짜에 제목이 남아 다시 붙지 않는다. */
+  var TL_LATE = {
+    "2026-12-09": [
+      { time: "", title: "부산도시공사 청년 매입임대 접수 시작 (12/9~11, 218호)", short: "청약접수", memo: "BMC 218호 · 12/11 마감" }
+    ]
+  };
+
   function pad2(n){ return (n < 10 ? "0" : "") + n; }
   function isoOf(d){ return d.getFullYear() + "-" + pad2(d.getMonth() + 1) + "-" + pad2(d.getDate()); }
   function dateOf(iso){ var p = String(iso).split("-"); return new Date(+p[0], +p[1] - 1, +p[2]); }
@@ -3699,33 +3925,50 @@ body{padding-bottom:calc(40px + env(safe-area-inset-bottom))}
     return out;
   }
 
+  function mergeLate(date, list){
+    var late = TL_LATE[date];
+    if (!late || !late.length) return list;
+    var gone = LS.get("tld:" + date);
+    if (Object.prototype.toString.call(gone) !== "[object Array]") gone = [];
+    var have = {}, out = list.slice();
+    list.forEach(function(it){ have[String(it.title || "").trim()] = 1; });
+    late.forEach(function(s){
+      var t = String(s.title || "").trim();
+      if (have[t] || gone.indexOf(t) >= 0) return;
+      var n = normItem(s, date + "#n" + out.length);
+      n.short = s.short || shortOf(s.title);
+      out.push(n);
+    });
+    return out;
+  }
+
   function dayItems(date){
     var saved = LS.get("tl:" + date);
     if (Object.prototype.toString.call(saved) === "[object Array]"){
       saved = unblind(date, saved);
-      return saved.map(function(it, i){
+      return mergeLate(date, saved.map(function(it, i){
         var n = normItem(it, date + "#k" + i);
         if (!n.short) n.short = shortOf(n.title);
         return n;
-      });
+      }));
     }
     if (TL_SEED[date]){
-      return TL_SEED[date].map(function(it, i){
+      return mergeLate(date, TL_SEED[date].map(function(it, i){
         var n = normItem(it, date + "#s" + i);
         n.short = it.short || shortOf(it.title);
         return n;
-      });
+      }));
     }
     var leg = legacyItems(date);
     if (leg){
-      return leg.map(function(it, i){
+      return mergeLate(date, leg.map(function(it, i){
         var n = normItem({ id: date + "#l" + i, time: it.time || "", title: it.title || "",
                            short: it.short || "", memo: it.note || "" });
         if (!n.short) n.short = shortOf(n.title);
         return n;
-      });
+      }));
     }
-    return [];
+    return mergeLate(date, []);
   }
 
   function tlSort(arr){
@@ -3794,13 +4037,13 @@ body{padding-bottom:calc(40px + env(safe-area-inset-bottom))}
       var cls = 'cal-cell' + (wd === 0 ? ' sun' : wd === 6 ? ' sat' : '') +
         (ds === TL_TODAY ? ' today' : '') + (ds === TL_DATE ? ' sel' : '');
       var inner = '<span class="cal-num">' + d + '</span>';
-      items.slice(0, 2).forEach(function(it, k){
-        var tone = it.done ? 'gy' : (k === 0 ? 'bl' : 'pk');
+      items.slice(0, 3).forEach(function(it, k){
+        var tone = it.done ? 'gy' : (k === 0 ? 'bl' : k === 1 ? 'pk' : 'yl');
         inner += '<span class="cal-ev ' + tone + (it.done ? ' done' : '') + '">' +
           (hasHour(it.time) ? '<i>' + esc(it.time) + '</i>' : '') +
           '<b>' + esc(it.short || shortOf(it.title)) + '</b></span>';
       });
-      if (items.length > 2) inner += '<span class="cal-more">+' + (items.length - 2) + '</span>';
+      if (items.length > 3) inner += '<span class="cal-more">+' + (items.length - 3) + '</span>';
       cells.push('<div class="' + cls + '" data-date="' + ds + '" role="button" tabindex="0" aria-label="' +
         (+m) + '월 ' + d + '일 일정 ' + items.length + '건' + esc(ariaOf(items)) + ' — 이 날 보기">' + inner + '</div>');
     }
@@ -4032,8 +4275,15 @@ body{padding-bottom:calc(40px + env(safe-area-inset-bottom))}
 
   function handleDel(id){
     if (TL_ARM === id){
-      var arr = dayItems(TL_DATE), name = "";
-      arr = arr.filter(function(it){ if (it.id === id){ name = it.title; return false; } return true; });
+      var arr = dayItems(TL_DATE), name = "", gone = null;
+      arr = arr.filter(function(it){ if (it.id === id){ name = it.title; gone = it; return false; } return true; });
+      /* 나중에 더한 일정을 지우면 같은 날 다시 붙지 않게 표시해 둔다 */
+      if (gone && TL_LATE[TL_DATE] && TL_LATE[TL_DATE].some(function(s){ return s.title === gone.title; })){
+        var g = LS.get("tld:" + TL_DATE);
+        if (Object.prototype.toString.call(g) !== "[object Array]") g = [];
+        if (g.indexOf(gone.title) < 0) g.push(gone.title);
+        LS.set("tld:" + TL_DATE, g);
+      }
       tlWrite(TL_DATE, arr);
       TL_ARM = null; TL_EDIT = null;
       paint();
@@ -4326,7 +4576,7 @@ body{padding-bottom:calc(40px + env(safe-area-inset-bottom))}
          GitHub Pages: 이 브라우저가 api.github.com 과 직접 통신, 토큰은 localStorage
      ═══════════════════════════════════════════════════════════ */
   var SYNC_FILE = "odotok-office-sync.json";
-  var SYNC_KEYS = /^(tl:|bs:|bd:|pack:|prj_pay:|prj_chk:|proj_ok:|proj_note:)/;
+  var SYNC_KEYS = /^(tl:|tld:|bs:|bd:|pack:|prj_pay:|prj_chk:|proj_ok:|proj_note:)/;
 
   function syncTouch(k){
     if (!SYNC_KEYS.test(k)) return;
