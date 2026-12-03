@@ -1768,7 +1768,7 @@ body{padding-bottom:calc(40px + env(safe-area-inset-bottom))}
       <p class="sm-state" id="syncState">아직 연결하지 않았어요 — 지금도 이 기기에는 자동 저장돼요.</p>
       <label class="sm-lb" for="syncPat">GitHub 토큰 (gist 권한)</label>
       <input class="sm-in" id="syncPat" type="password" autocomplete="off" spellcheck="false" placeholder="ghp_… — 비워 두면 저장된 토큰 그대로">
-      <label class="sm-lb" for="syncGist">Gist ID <span style="font-weight:600;color:var(--ink-mute)">— 비워 두면 첫 저장 때 비공개 Gist를 만들어요</span></label>
+      <label class="sm-lb" for="syncGist">Gist ID <span style="font-weight:600;color:var(--ink-mute)">(비워 두면 토큰만으로 자동 연결돼요)</span></label>
       <input class="sm-in" id="syncGist" type="text" autocomplete="off" spellcheck="false" placeholder="예: 3f1a9c…">
       <p class="sm-err" id="syncErr" hidden></p>
       <div class="sm-row">
@@ -5046,7 +5046,9 @@ body{padding-bottom:calc(40px + env(safe-area-inset-bottom))}
     }
     function webPull(){
       var c = cfg();
-      if (!c.pat || !c.gistId) throw new Error("not-configured");
+      if (!c.pat) throw new Error("not-configured");
+      /* 아직 Gist 가 정해지기 전이면 받을 것도 없다 — 첫 push 가 Gist 를 만들며 채운다 */
+      if (!c.gistId) return Promise.resolve(null);
       return gh("/gists/" + c.gistId).then(function(g){
         var f = g && g.files && g.files[SYNC_FILE];
         if (!f || !f.content) return null;
@@ -5068,6 +5070,25 @@ body{padding-bottom:calc(40px + env(safe-area-inset-bottom))}
         });
       }
       return gh("/gists/" + c.gistId, { method: "PATCH", body: body });
+    }
+    /* 토큰만 넣었을 때: 이 계정의 Gist 중 이 앱 동기화 파일을 가진 가장 최근 것을 찾는다 */
+    function findGist(){
+      return gh("/gists?per_page=100").then(function(list){
+        var arr = Object.prototype.toString.call(list) === "[object Array]" ? list : [];
+        for (var i = 0; i < arr.length; i++){
+          var g = arr[i], f = g && g.files;
+          if (g && g.id && f && f[SYNC_FILE]) return g.id;
+        }
+        return "";
+      });
+    }
+    function createGist(doc){
+      var files = {};
+      files[SYNC_FILE] = { content: JSON.stringify(doc) };
+      return gh("/gists", { method: "POST", body: {
+        description: "주영님 비서실 — 폰·컴퓨터 일정 동기화 (비공개)",
+        public: false, files: files
+      } }).then(function(g){ return (g && g.id) || ""; });
     }
 
     /* ── 미니앱: app.py 백엔드가 대신 ───────────────────── */
@@ -5227,10 +5248,17 @@ body{padding-bottom:calc(40px + env(safe-area-inset-bottom))}
             if (elPat) elPat.value = "";
             paintChip(); paintModal();
             if (!st.configured){ toast("토큰을 넣어 주세요"); return; }
-            bootstrapTs();
-            toast("동기화를 연결했어요");
-            close();
-            return syncNow(false);
+            /* 이어 쓸 Gist 가 있으면(자동 찾음 포함) 먼저 받아 합친 뒤 시드를 채운다 */
+            var ready = st.gistId
+              ? pull().then(function(remote){ var n = mergeRemote(remote); if (n) repaintFromStore(); })
+                      .catch(function(){})
+              : Promise.resolve();
+            return ready.then(function(){
+              bootstrapTs();
+              toast("동기화를 연결했어요");
+              close();
+              return syncNow(false);
+            });
           })
           .catch(function(e){
             busy = false; st.error = (e && e.message) || String(e);
@@ -5247,7 +5275,12 @@ body{padding-bottom:calc(40px + env(safe-area-inset-bottom))}
       return gh("/user")
         .then(function(u){
           if (c.gistId) return gh("/gists/" + c.gistId);
-          return null;
+          /* Gist ID 를 비워 뒀으면 이 계정에 이미 있는 동기화 Gist 를 먼저 찾아 잇는다
+             (찾지 않고 새로 만들면 컴퓨터와 폰이 서로 다른 Gist 를 갖게 된다) */
+          return findGist().then(function(found){
+            if (found){ c.gistId = found; putCfg(c); }
+            return null;
+          });
         })
         .then(function(){
           busy = false;
@@ -5257,7 +5290,25 @@ body{padding-bottom:calc(40px + env(safe-area-inset-bottom))}
           st.error = "";
           if (elPat) elPat.value = "";
           paintChip(); paintModal();
+          if (!c.gistId) return null;
+          /* 이어 쓸 Gist 가 있으면 먼저 받아 합친 뒤에 시드를 채운다
+             (시드를 먼저 now 로 적으면 다른 기기가 올린 일정이 밀려난다) */
+          return pull().then(function(remote){
+            var n = mergeRemote(remote);
+            if (n) repaintFromStore();
+            return null;
+          }).catch(function(){ return null; });
+        })
+        .then(function(){
           bootstrapTs();
+          if (c.gistId) return null;
+          /* 찾은 Gist 도 없을 때만 비공개 Gist 하나를 새로 만든다 */
+          return createGist(buildDoc()).then(function(newId){
+            if (!newId) return;
+            c.gistId = newId; putCfg(c); st.gistId = newId; paintModal();
+          });
+        })
+        .then(function(){
           toast("동기화를 연결했어요");
           close();
           return syncNow(false);
