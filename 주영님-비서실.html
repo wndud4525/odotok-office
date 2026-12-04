@@ -271,6 +271,39 @@ a{color:inherit}
 .paybtn::before{content:"○";font-size:10px;line-height:1}
 .paybtn[aria-pressed="true"]{background:#EAF9F3;border-color:#2C7A63;color:#2C7A63}
 .paybtn[aria-pressed="true"]::before{content:"✓"}
+/* ── 신청자 명단 CRUD(직접 추가·수정·삭제·입금 확인) ───────── */
+.prjsum.cnt{margin-bottom:4px}
+.prjsum .cap{font-variant-numeric:tabular-nums;white-space:nowrap}
+.prjsum .ok.over{color:var(--pink-deep);background:var(--pink-soft);border-color:#F1C6D1}
+.apr{display:flex;align-items:flex-start;gap:7px;padding:6px 7px 6px 6px}
+.apr.paid{background:#F6FCF9;border-color:#BFE5D8}
+.apr .pchk{
+  flex:0 0 auto;width:20px;height:20px;margin:1px 0 0;padding:0;border:1.5px solid #8C8275;background:#fff;
+  display:grid;place-items:center;font:inherit;font-size:11px;font-weight:900;line-height:1;color:transparent;
+  cursor:pointer;-webkit-tap-highlight-color:transparent;
+}
+.apr .pchk:active{background:var(--cream)}
+.apr .pchk[aria-pressed="true"]{background:#2C7A63;border-color:#2C7A63;color:#fff}
+.apr .bd{flex:1 1 auto;min-width:0}
+.apr .tel{font-size:9.5px;font-weight:700;color:var(--blue-deep);text-decoration:none;border-bottom:1px solid #B9CDF5}
+.apr .paytag{font-size:9px;font-weight:800;color:#2C7A63;background:#EAF9F3;border:1px solid #9BD9C6;padding:1px 5px}
+.apr .pbtns{display:flex;flex:0 0 auto;align-self:stretch;align-items:stretch}
+.apr .pbtns button{
+  font:inherit;font-size:14px;line-height:1;color:#7C7466;background:none;border:0;border-left:1px solid #F0E7D4;
+  padding:0;width:27px;cursor:pointer;-webkit-tap-highlight-color:transparent;
+}
+.apr .pbtns button:active{background:var(--cream)}
+.apr .pbtns button.pdel{font-size:12px;font-weight:800;color:#B08A86}
+.apr .pbtns button.pdel.arm{background:var(--pink-soft);color:var(--pink-deep);width:auto;padding:0 6px;font-size:9.5px;font-weight:800;white-space:nowrap}
+.stockrow{display:flex;align-items:center;gap:4px;flex-wrap:wrap;margin:0 0 8px;font-size:9px;color:var(--ink-mute);letter-spacing:-.2px}
+.stockrow .lbl{font-weight:800;color:var(--ink-soft)}
+.stockrow .st{font-size:9px;font-weight:800;padding:1px 5px;border:1px solid var(--hair);background:#fff;color:var(--ink-soft);font-variant-numeric:tabular-nums}
+.stockrow .st i{font-style:normal;font-weight:600;color:var(--ink-mute)}
+.jm-alloc{display:flex;align-items:center;gap:6px;margin:10px 0 0;font-size:10.5px;font-weight:700;color:var(--ink-soft);letter-spacing:-.2px}
+.jm-alloc input{width:18px;height:18px;margin:0;accent-color:#2C7A63}
+@media (max-width:520px){
+  .apr .pbtns button{width:30px;min-height:34px}
+}
 .chatrow{display:flex;gap:4px;flex-wrap:wrap}
 .chatrow .chatIn{
   flex:1 1 100%;min-width:0;font:inherit;font-size:10.5px;padding:5px 7px;
@@ -1635,11 +1668,14 @@ body{padding-bottom:calc(40px + env(safe-area-inset-bottom))}
       <div class="blk">
         <div class="blk-h">📝 네이버 폼 신청<span class="tail" id="prjFormTail">신청 0명</span></div>
         <div class="blk-b">
+          <div class="prjsum cnt"><span>신청 인원</span><b id="prjMemN">0</b><span class="cap" id="prjMemCap">/ 0명</span><span class="ok over" id="prjFull" hidden>정원 초과</span></div>
           <div class="prjsum"><span>이체 확인</span><b id="prjPayN">0</b><span id="prjPayCnt">/ 0명</span><span class="ok" id="prjPayOk" hidden>모두 확인</span></div>
           <div class="covsum" id="prjCoverSum"></div>
+          <div class="stockrow" id="prjStock"></div>
           <div id="prjFormList"></div>
+          <div class="packadd"><button class="pkb" type="button" data-act="prjadd" aria-label="신청자 추가 — 이름·쓰레드 ID·연락처·색 입력">＋ 신청자 추가</button></div>
           <a class="formlink" id="prjFormLink" href="https://naver.me/5HywBIj9" target="_blank" rel="noopener">네이버 폼 열기 ↗</a>
-          <p class="hint" style="margin:6px 0 0">이름은 가운데만, 연락처는 싣지 않았어요.</p>
+          <p class="hint" style="margin:6px 0 0">체크는 입금 확인 · ✎ 수정 · ✕ 두 번이면 삭제 — 폰·컴퓨터에 같이 저장돼요.</p>
         </div>
       </div>
       <div class="blk">
@@ -1877,6 +1913,35 @@ body{padding-bottom:calc(40px + env(safe-area-inset-bottom))}
       <div class="pm-row">
         <button class="pt" type="button" data-pact="save" id="pmSave">추가</button>
         <button class="dz" type="button" data-pact="pdel" id="pmDel" hidden>삭제</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 신청자 추가 · 수정 -->
+<div class="pmodal" id="prjModal" hidden>
+  <div class="pm-box" role="dialog" aria-modal="true" aria-labelledby="jmTitle">
+    <div class="pm-h"><b id="jmTitle">신청자 추가</b><button class="btn small" type="button" data-pact="jmclose">닫기 ✕</button></div>
+    <div class="pm-b">
+      <label class="pm-lb" for="jmName">이름 <span>— 입금자명</span></label>
+      <input class="pm-in" id="jmName" type="text" autocomplete="off" enterkeyhint="next" placeholder="예: 신청자 이름">
+      <label class="pm-lb" for="jmHandle">쓰레드 ID <span>(선택)</span></label>
+      <input class="pm-in" id="jmHandle" type="text" autocomplete="off" enterkeyhint="next" placeholder="예: @thread_id">
+      <label class="pm-lb" for="jmPhone">연락처 <span>(선택 · 폰 미니앱에만 보여요)</span></label>
+      <input class="pm-in" id="jmPhone" type="tel" inputmode="tel" autocomplete="off" enterkeyhint="next" placeholder="010-0000-0000">
+      <label class="pm-lb">커버색</label>
+      <div class="pm-chips" id="jmCoverChips"></div>
+      <input class="pm-in" id="jmCover" type="text" autocomplete="off" enterkeyhint="next" placeholder="예: 와인 · 블랙 · 미정">
+      <label class="pm-lb">끈색</label>
+      <div class="pm-chips" id="jmStrapChips"></div>
+      <input class="pm-in" id="jmStrap" type="text" autocomplete="off" enterkeyhint="next" placeholder="예: 와인 · 블랙 · 미정">
+      <label class="pm-lb" for="jmMemo">메모 <span>— 입금 여부 · 신청 경로 (선택)</span></label>
+      <textarea class="pm-in pm-ta" id="jmMemo" rows="3" placeholder="예: 네이버 폼 신청 · 2만원 입금 완료"></textarea>
+      <label class="jm-alloc" for="jmAlloc"><input type="checkbox" id="jmAlloc"> 가죽 재고에서 빼기(배정)</label>
+      <p class="pm-err" id="jmErr" hidden></p>
+      <div class="pm-row">
+        <button class="pt" type="button" data-pact="jmsave" id="jmSave">추가</button>
+        <button class="dz" type="button" data-pact="jmdel" id="jmDel" hidden>삭제</button>
       </div>
     </div>
   </div>
@@ -2444,20 +2509,69 @@ body{padding-bottom:calc(40px + env(safe-area-inset-bottom))}
   "when": "12/14(월) 18:30 · 남포동",
   "formUrl": "https://naver.me/5HywBIj9",
   "formNote": "네이버 폼 · 2번 문항 금액 2만원 확인 필요",
-  "applicants": [
+  "cap": 5,
+  "stock": {
+   "와인": 4,
+   "블랙": 4
+  },
+  "prep": [
    {
-    "name": "이*진",
-    "handle": "@haesol_70_",
-    "cover": "와인",
-    "strap": "블랙",
-    "at": "12/1 12:15"
+    "label": "남포동 장소 예약하기",
+    "note": "12/14(월) 18:30 · 남포동",
+    "id": "p1"
    },
    {
-    "name": "양*슬",
-    "handle": "@yes._.eul2",
+    "label": "음료 준비하기",
+    "note": "",
+    "id": "p2"
+   },
+   {
+    "label": "다과 준비하기",
+    "note": "",
+    "id": "p3"
+   },
+   {
+    "label": "네이버 폼 2번 문항 금액(2만7천원→2만원) 확인",
+    "note": "신청 폼 문항 수정",
+    "id": "p4"
+   },
+   {
+    "label": "재료 구입 · 가죽 (검정/와인 · 12/4 테무)",
+    "note": "A7 커버용",
+    "id": "p5"
+   },
+   {
+    "label": "재료 구입 · A7 6공 바인더 링 (12/5 쿠팡)",
+    "note": "",
+    "id": "p6"
+   },
+   {
+    "label": "재료 구입 · 2mm 가죽 끈 (검정/와인)",
+    "note": "",
+    "id": "p7"
+   },
+   {
+    "label": "재료 구입 · A7 속지 인쇄 (80×120mm)",
+    "note": "속지 6종 PDF",
+    "id": "p8"
+   }
+  ],
+  "applicants": [
+   {
+    "name": "신청자 1",
+    "handle": "",
+    "cover": "와인",
+    "strap": "블랙",
+    "at": "12/1 12:15",
+    "id": "a1"
+   },
+   {
+    "name": "신청자 2",
+    "handle": "",
     "cover": "블랙",
     "strap": "와인",
-    "at": ""
+    "at": "",
+    "id": "a2"
    },
    {
     "name": "보라님",
@@ -2465,41 +2579,18 @@ body{padding-bottom:calc(40px + env(safe-area-inset-bottom))}
     "cover": "검정",
     "strap": "미정",
     "at": "폼 작성 예정",
+    "id": "a3",
     "note": "1기 참여 · 입금은 나중에"
-   }
-  ],
-  "prep": [
-   {
-    "label": "남포동 장소 예약하기",
-    "note": "12/14(월) 18:30 · 남포동"
    },
    {
-    "label": "음료 준비하기",
-    "note": ""
-   },
-   {
-    "label": "다과 준비하기",
-    "note": ""
-   },
-   {
-    "label": "네이버 폼 2번 문항 금액(2만7천원→2만원) 확인",
-    "note": "신청 폼 문항 수정"
-   },
-   {
-    "label": "재료 구입 · 가죽 (검정/와인 · 12/4 테무)",
-    "note": "A7 커버용"
-   },
-   {
-    "label": "재료 구입 · A7 6공 바인더 링 (12/5 쿠팡)",
-    "note": ""
-   },
-   {
-    "label": "재료 구입 · 2mm 가죽 끈 (검정/와인)",
-    "note": ""
-   },
-   {
-    "label": "재료 구입 · A7 속지 인쇄 (80×120mm)",
-    "note": "속지 6종 PDF"
+    "name": "신청자 3",
+    "handle": "",
+    "cover": "와인",
+    "strap": "와인",
+    "at": "12/4 10:15",
+    "id": "a4",
+    "note": "네이버 폼 신청",
+    "alloc": true
    }
   ]
  },
@@ -2794,7 +2885,7 @@ body{padding-bottom:calc(40px + env(safe-area-inset-bottom))}
 
   function loadStore(){
     var st = { status:{}, del:{}, meta:{}, filter:{}, pay:{}, addPrj:[], pack:{},
-               packAdd:{}, packEdit:{}, packDel:{},
+               packAdd:{}, packEdit:{}, packDel:{}, p2add:{}, p2edit:{}, p2del:{},
                chk:{}, checked:{}, notes:{}, memo:"", chat:"" };
     var n = 0;
     try{ n = localStorage.length; }catch(e){ n = 0; }
@@ -2811,6 +2902,9 @@ body{padding-bottom:calc(40px + env(safe-area-inset-bottom))}
       else if (k.indexOf("packedit:") === 0) st.packEdit[k.slice(9)] = v;
       else if (k.indexOf("packdel:") === 0) st.packDel[k.slice(8)] = !!v;
       else if (k.indexOf("prj_pay:") === 0) st.pay[k.slice(8)] = !!v;
+      else if (k.indexOf("p2add:") === 0) st.p2add[k.slice(6)] = v;
+      else if (k.indexOf("p2edit:") === 0) st.p2edit[k.slice(7)] = v;
+      else if (k.indexOf("p2del:") === 0) st.p2del[k.slice(6)] = !!v;
       else if (k.indexOf("prj_chk:") === 0) st.chk[k.slice(8)] = !!v;
       else if (k.indexOf("proj_ok:") === 0) st.checked[k.slice(8)] = !!v;
       else if (k.indexOf("proj_note:") === 0) st.notes[k.slice(10)] = String(v == null ? "" : v);
@@ -2835,11 +2929,14 @@ body{padding-bottom:calc(40px + env(safe-area-inset-bottom))}
   store.packAdd = store.packAdd || {};
   store.packEdit = store.packEdit || {};
   store.packDel = store.packDel || {};
+  store.p2add = store.p2add || {};
+  store.p2edit = store.p2edit || {};
+  store.p2del = store.p2del || {};
   store.chk = store.chk || {};
 
   /* 저장은 주영님이 눌렀을 때만. 바뀐 항목만 그 키에 쓴다. */
   var LAST = { status:{}, del:{}, pay:{}, pack:{}, packAdd:{}, packEdit:{}, packDel:{},
-               chk:{}, ok:{}, notes:{}, filter:{} };
+               p2add:{}, p2edit:{}, p2del:{}, chk:{}, ok:{}, notes:{}, filter:{} };
 
   function syncMap(obj, last, pre){
     var cur = {};
@@ -2863,6 +2960,9 @@ body{padding-bottom:calc(40px + env(safe-area-inset-bottom))}
     LAST.packAdd  = syncMap(store.packAdd, LAST.packAdd, "packitem:");
     LAST.packEdit = syncMap(store.packEdit, LAST.packEdit, "packedit:");
     LAST.packDel  = syncMap(store.packDel, LAST.packDel, "packdel:");
+    LAST.p2add    = syncMap(store.p2add, LAST.p2add, "p2add:");
+    LAST.p2edit   = syncMap(store.p2edit, LAST.p2edit, "p2edit:");
+    LAST.p2del    = syncMap(store.p2del, LAST.p2del, "p2del:");
     LAST.chk    = syncMap(store.chk, LAST.chk, "prj_chk:");
     LAST.ok     = syncMap(store.checked, LAST.ok, "proj_ok:");
     LAST.notes  = syncMap(store.notes, LAST.notes, "proj_note:");
@@ -3079,9 +3179,26 @@ body{padding-bottom:calc(40px + env(safe-area-inset-bottom))}
     }
     if (act === "pay"){
       var pk = b.getAttribute("data-pk");
-      if (store.pay[pk]) delete store.pay[pk]; else store.pay[pk] = true;
-      saveLS(store); paintPay();
-      toast(store.pay[pk] ? "이체 확인으로 표시했어요" : "이체 확인을 해제했어요");
+      var mem = prjFind(pk);
+      if (payOn(mem)){
+        delete store.pay[pk];
+        if (mem && mem.name) delete store.pay[mem.name];
+      } else {
+        store.pay[pk] = true;
+      }
+      saveLS(); renderPrjForm();
+      toast(payOn(prjFind(pk)) ? "「" + (mem ? mem.name : pk) + "」 입금 확인으로 표시했어요" : "입금 확인을 해제했어요");
+      return;
+    }
+    if (act === "prjadd"){ disarmJm(); openPrjModal(""); return; }
+    if (act === "prjedit"){ disarmJm(); openPrjModal(b.getAttribute("data-id") || ""); return; }
+    if (act === "prjdel"){
+      var mid = b.getAttribute("data-id") || "";
+      if (jmArmId === mid && jmArmEl === b){ disarmJm(); prjDelete(mid); return; }
+      disarmJm();
+      jmArmId = mid; jmArmEl = b;
+      b.classList.add("arm"); b.textContent = "삭제?";
+      jmArmTimer = setTimeout(disarmJm, 3400);
       return;
     }
     if (act === "chat-save"){
@@ -3133,6 +3250,41 @@ body{padding-bottom:calc(40px + env(safe-area-inset-bottom))}
     var m = document.getElementById("packModal");
     if (!m) return;
     m.addEventListener("click", function(e){ if (e.target === m) closePackModal(); });
+  })();
+
+  /* ── 신청자 편집 시트 ─────────────────────────────── */
+  document.addEventListener("click", function(e){
+    var b = e.target.closest("[data-pact]");
+    if (!b) return;
+    var a = b.getAttribute("data-pact");
+    if (a === "jmclose"){ closePrjModal(); return; }
+    if (a === "jmpick"){
+      var el = document.getElementById(b.getAttribute("data-for") || "");
+      if (el){ el.value = b.getAttribute("data-v") || ""; jmChips(); }
+      return;
+    }
+    if (a === "jmsave"){ prjSave(); return; }
+    if (a === "jmdel"){
+      if (!JM_EDIT){ closePrjModal(); return; }
+      if (b.classList.contains("arm")){ prjDelete(JM_EDIT); return; }
+      b.classList.add("arm"); b.textContent = "정말 삭제?";
+      setTimeout(function(){ b.classList.remove("arm"); b.textContent = "삭제"; }, 3400);
+      return;
+    }
+  });
+  document.addEventListener("input", function(e){
+    var t = e.target;
+    if (t && (t.id === "jmCover" || t.id === "jmStrap")) jmChips();
+  });
+  document.addEventListener("keydown", function(e){
+    if (e.key !== "Escape") return;
+    var m = document.getElementById("prjModal");
+    if (m && !m.hidden) closePrjModal();
+  });
+  (function(){
+    var m = document.getElementById("prjModal");
+    if (!m) return;
+    m.addEventListener("click", function(e){ if (e.target === m) closePrjModal(); });
   })();
 
   /* ── 팀으로 이동 (도트 오피스 캐릭터 누르기) ──────────── */
@@ -3646,56 +3798,152 @@ body{padding-bottom:calc(40px + env(safe-area-inset-bottom))}
 
   /* ── 프로젝트팀(걸스저널 시즌2) ─────────────────────── */
   function prjData(){ return (DATA && DATA.prj) || {}; }
-  function payKey(name){
-    var list = (DATA && DATA.prj && DATA.prj.applicants) || [];
-    for (var i = 0; i < list.length; i++){
-      if (list[i].name === name) return list[i].id || ("a" + (i + 1));
+  function prjCap(){ var c = +((prjData().cap) || 0); return c > 0 ? c : 0; }
+
+  /* 신청자 명단 — 기본 시드(prj.applicants)에 주영님이 손댄 것을 얹어 만든다.
+       p2add:<id>   직접 추가한 신청자 {n,h,c,s,m,p,at,al}
+       p2edit:<id>  기본 신청자의 이름·아이디·색·메모 바꿔치기 {n,h,c,s,m,p,al}
+       p2del:<id>   지운 신청자 (동기화 표시)
+     입금 확인은 예전 그대로 prj_pay:<id> 를 쓴다(예전에 이름으로 저장된 키도 같이 본다). */
+  function prjMembers(){
+    var seed = prjData().applicants || [], out = [], i, a, id, e;
+    for (i = 0; i < seed.length; i++){
+      a = seed[i];
+      id = a.id || ("a" + (i + 1));
+      if (store.p2del[id]) continue;
+      e = store.p2edit[id] || {};
+      out.push({
+        id: id, base: true, at: a.at || "",
+        name:  (e.n  != null ? e.n  : a.name)      || "",
+        handle:(e.h  != null ? e.h  : a.handle)    || "",
+        cover: (e.c  != null ? e.c  : a.cover)     || "",
+        strap: (e.s  != null ? e.s  : a.strap)     || "",
+        note:  (e.m  != null ? e.m  : a.note)      || "",
+        phone: (e.p  != null ? e.p  : a.phone)     || "",
+        alloc: (e.al != null ? !!e.al : !!a.alloc)
+      });
     }
-    return name || "a0";
+    for (var kid in store.p2add){
+      var c = store.p2add[kid];
+      if (!c || typeof c !== "object" || store.p2del[kid]) continue;
+      out.push({ id: kid, base: false, at: c.at || "", name: c.n || "신청자",
+                 handle: c.h || "", cover: c.c || "", strap: c.s || "",
+                 note: c.m || "", phone: c.p || "", alloc: !!c.al });
+    }
+    return out;
+  }
+  function prjFind(id){
+    var list = prjMembers();
+    for (var i = 0; i < list.length; i++) if (list[i].id === id) return list[i];
+    return null;
+  }
+  /* 기본 시드 하나의 원래 값(수정 시 바뀐 항목만 저장하려고) */
+  function prjSeedOf(id){
+    var seed = prjData().applicants || [];
+    for (var i = 0; i < seed.length; i++){
+      if ((seed[i].id || ("a" + (i + 1))) === id) return seed[i];
+    }
+    return null;
+  }
+  function payOn(a){
+    if (!a) return false;
+    return !!(store.pay[a.id] || (a.name && store.pay[a.name]));
   }
 
   function paintPay(){
-    var p = prjData(), list = p.applicants || [];
-    var n = list.filter(function(a){ return !!store.pay[payKey(a.name)]; }).length;
+    var list = prjMembers(), cap = prjCap();
+    var n = list.filter(payOn).length;
     var num = document.getElementById("prjPayN");
     if (num) num.textContent = n;
     var cntEl = document.getElementById("prjPayCnt");
     if (cntEl) cntEl.textContent = "/ " + list.length + "명";
     var ok = document.getElementById("prjPayOk");
     if (ok) ok.hidden = !(list.length && n === list.length);
+    var mn = document.getElementById("prjMemN");
+    if (mn) mn.textContent = list.length;
+    var mc = document.getElementById("prjMemCap");
+    if (mc) mc.textContent = cap ? "/ " + cap + "명" : "/ 정원 없음";
+    var full = document.getElementById("prjFull");
+    if (full) full.hidden = !(cap && list.length > cap);
+    var tail = document.getElementById("prjFormTail");
+    if (tail) tail.textContent = cap ? "신청 " + list.length + " / " + cap + "명" : "신청 " + list.length + "명";
     var mb = document.querySelectorAll("#mini-prj .mrow b");
-    if (mb[1]) mb[1].textContent = "💳 이체 확인 " + n + "/" + list.length + "";
-    document.querySelectorAll('.paybtn[data-pk]').forEach(function(b){
+    if (mb[1]) mb[1].textContent = "💳 이체 확인 " + n + "/" + list.length;
+    var mrow0 = document.querySelector("#mini-prj .mrow");
+    if (mrow0){
+      var b0 = mrow0.querySelector("b"), s0 = mrow0.querySelector("span");
+      if (b0) b0.textContent = "📝 폼 신청 " + list.length + (cap ? "/" + cap : "") + "명";
+      if (s0) s0.textContent = list.map(function(a){ return a.name; }).join(" · ") || "아래 ＋로 직접 추가";
+    }
+    document.querySelectorAll('.pchk[data-pk]').forEach(function(b){
       b.setAttribute("aria-pressed", String(!!store.pay[b.getAttribute("data-pk")]));
     });
   }
 
   function renderPrjForm(){
-    var p = prjData(), host = document.getElementById("prjFormList");
+    var host = document.getElementById("prjFormList");
     if (!host) return;
-    var list = p.applicants || [];
-    host.innerHTML = list.map(function(a){
-      var k = payKey(a.name);
-      return '<div class="apr">' +
-        '<div class="ar"><b class="nm">' + esc(a.name) + '</b>' +
-          (a.handle ? '<span class="hd">' + esc(a.handle) + '</span>' : '') +
-          (a.at ? '<span class="dt">' + esc(a.at) + '</span>' : '') + '</div>' +
-        '<div class="meta"><span class="chip pk">커버 ' + esc(a.cover || "-") + '</span>' +
-          '<span class="chip gy">끈 ' + esc(a.strap || "-") + '</span></div>' +
-        (a.note ? '<div class="nt">' + esc(a.note) + '</div>' : '') +
-        '<button class="paybtn" type="button" data-act="pay" data-pk="' + esc(k) + '" aria-pressed="' +
-          (!!store.pay[k]) + '">이체 확인</button>' +
-        '</div>';
-    }).join("");
+    var list = prjMembers();
+    if (!list.length){
+      host.innerHTML = '<p class="hint" style="margin:0 0 6px">아직 신청자가 없어요 — 아래 ＋ 신청자 추가로 바로 넣을 수 있어요.</p>';
+    } else {
+      host.innerHTML = list.map(function(a){
+        var k = a.id, on = payOn(a);
+        var tel = String(a.phone || "").replace(/[^0-9+]/g, "");
+        return '<div class="apr' + (on ? " paid" : "") + '" data-id="' + esc(k) + '">' +
+          '<button class="pchk" type="button" data-act="pay" data-pk="' + esc(k) + '" aria-pressed="' + on +
+            '" aria-label="' + esc(a.name) + ' 입금 확인"><span class="bx" aria-hidden="true">✓</span></button>' +
+          '<div class="bd">' +
+            '<div class="ar"><b class="nm">' + esc(a.name) + '</b>' +
+              (a.handle ? '<span class="hd">' + esc(a.handle) + '</span>' : '') +
+              (a.at ? '<span class="dt">' + esc(a.at) + '</span>' : '') + '</div>' +
+            '<div class="meta"><span class="chip pk">커버 ' + esc(a.cover || "-") + '</span>' +
+              '<span class="chip gy">끈 ' + esc(a.strap || "-") + '</span>' +
+              (on ? '<span class="paytag">입금 확인</span>' : '') + '</div>' +
+            (tel ? '<div class="nt"><a class="tel" href="tel:' + esc(tel) + '">' + esc(a.phone) + '</a></div>' : '') +
+            (a.note ? '<div class="nt">' + esc(a.note) + '</div>' : '') +
+          '</div>' +
+          '<span class="pbtns">' +
+            '<button class="pedit" type="button" data-act="prjedit" data-id="' + esc(k) + '" aria-label="' + esc(a.name) + ' 수정">✎</button>' +
+            '<button class="pdel" type="button" data-act="prjdel" data-id="' + esc(k) + '" data-nm="' + esc(a.name) + '" aria-label="' + esc(a.name) + ' 삭제">✕</button>' +
+          '</span>' +
+          '</div>';
+      }).join("");
+    }
     paintCoverSum(list);
-    var tail = document.getElementById("prjFormTail");
-    if (tail) tail.textContent = "신청 " + list.length + "명";
+    paintStock(list);
+    paintPay();
     var link = document.getElementById("prjFormLink");
-    if (link && p.formUrl) link.setAttribute("href", p.formUrl);
+    if (link && prjData().formUrl) link.setAttribute("href", prjData().formUrl);
+  }
+
+  /* 가죽 재고 — 구입 수량에서 \"배정\" 표시된 신청자 수만큼 빼서 보여 준다 */
+  function paintStock(list){
+    var host = document.getElementById("prjStock");
+    if (!host) return;
+    var stock = prjData().stock || {}, names = [], c;
+    for (c in stock){ if (names.indexOf(c) < 0) names.push(c); }
+    if (!names.length){ host.innerHTML = ""; return; }
+    var used = {}, allocN = 0;
+    (list || prjMembers()).forEach(function(a){
+      if (!a.alloc) return;
+      allocN++;
+      var k = normColor(a.cover);
+      used[k] = (used[k] || 0) + 1;
+    });
+    host.innerHTML = '<span class="lbl">가죽 재고</span>' + names.map(function(nm){
+      var buy = +stock[nm] || 0, left = Math.max(0, buy - (used[nm] || 0));
+      return '<span class="st">' + esc(nm) + ' ' + left + ' <i>/ ' + buy + '</i></span>';
+    }).join("") + '<span class="st">배정 ' + allocN + '명</span>';
   }
 
   /* 가죽 커버·끈 색 집계 (블랙=검정 으로 묶어서 센다) */
-  function normColor(c){ c = String(c || "").trim(); if (!c) return "미정"; return c === "블랙" ? "검정" : c; }
+  function normColor(c){
+    c = String(c || "").replace(/\([^)]*\)/g, "").trim();
+    if (!c) return "미정";
+    if (c === "블랙" || c === "검정" || c === "black") return "검정";
+    return c;
+  }
   function tally(list, field){
     var out = [], idx = {};
     list.forEach(function(a){
@@ -3722,6 +3970,126 @@ body{padding-bottom:calc(40px + env(safe-area-inset-bottom))}
     host.innerHTML = chips("cover", "가죽") + chips("strap", "끈");
   }
 
+  /* ── 신청자 직접 추가·수정·삭제 ──────────────────────────── */
+  var JM_EDIT = null;
+  var JM_OPTS = ["와인", "블랙", "미정"];
+  var jmArmId = null, jmArmEl = null, jmArmTimer = null;
+
+  function disarmJm(){
+    if (jmArmEl){ jmArmEl.classList.remove("arm"); jmArmEl.textContent = "✕"; }
+    jmArmEl = null; jmArmId = null; clearTimeout(jmArmTimer);
+  }
+  function jmErr(msg){
+    var el = document.getElementById("jmErr");
+    if (!el) return;
+    if (msg){ el.hidden = false; el.textContent = msg; } else { el.hidden = true; el.textContent = ""; }
+  }
+  function jmChips(){
+    [["jmCoverChips", "jmCover"], ["jmStrapChips", "jmStrap"]].forEach(function(pair){
+      var box = document.getElementById(pair[0]), inp = document.getElementById(pair[1]);
+      if (!box) return;
+      var cur = ((inp && inp.value) || "").trim();
+      box.innerHTML = JM_OPTS.map(function(n){
+        return '<button class="pm-chip' + (n === cur ? " on" : "") + '" type="button" data-pact="jmpick" data-for="' +
+          pair[1] + '" data-v="' + esc(n) + '">' + esc(n) + '</button>';
+      }).join("");
+    });
+  }
+  function openPrjModal(id){
+    JM_EDIT = id || null;
+    var d = null;
+    if (JM_EDIT){ d = prjFind(JM_EDIT); if (!d) JM_EDIT = null; }
+    var t = document.getElementById("jmTitle");
+    if (t) t.textContent = JM_EDIT ? "신청자 수정" : "신청자 추가";
+    var nEl = document.getElementById("jmName"), hEl = document.getElementById("jmHandle"),
+        pEl = document.getElementById("jmPhone"), cEl = document.getElementById("jmCover"),
+        sEl = document.getElementById("jmStrap"), mEl = document.getElementById("jmMemo"),
+        aEl = document.getElementById("jmAlloc");
+    if (nEl) nEl.value = d ? d.name : "";
+    if (hEl) hEl.value = d ? d.handle : "";
+    if (pEl) pEl.value = d ? d.phone : "";
+    if (cEl) cEl.value = d ? d.cover : "";
+    if (sEl) sEl.value = d ? d.strap : "";
+    if (mEl) mEl.value = d ? d.note : "";
+    if (aEl) aEl.checked = !!(d && d.alloc);
+    var dB = document.getElementById("jmDel");
+    if (dB){ dB.hidden = !JM_EDIT; dB.classList.remove("arm"); dB.textContent = "삭제"; }
+    var sB = document.getElementById("jmSave");
+    if (sB) sB.textContent = JM_EDIT ? "저장" : "추가";
+    jmChips(); jmErr("");
+    var m = document.getElementById("prjModal");
+    if (m) m.hidden = false;
+    document.body.classList.add("pm-open");
+    if (!JM_EDIT) setTimeout(function(){ try{ if (nEl) nEl.focus(); }catch(e){} }, 80);
+  }
+  function closePrjModal(){
+    var m = document.getElementById("prjModal");
+    if (m) m.hidden = true;
+    document.body.classList.remove("pm-open");
+    JM_EDIT = null;
+  }
+  function nowLabel(){
+    var d = new Date();
+    return (d.getMonth() + 1) + "/" + d.getDate() + " " + pad2(d.getHours()) + ":" + pad2(d.getMinutes());
+  }
+  function prjSave(){
+    var g = function(id){ var el = document.getElementById(id); return el ? el.value : ""; };
+    var name  = g("jmName").replace(/\s+/g, " ").trim();
+    var handle = g("jmHandle").replace(/\s+/g, "").trim();
+    var phone = g("jmPhone").replace(/[^0-9+\-() ]/g, "").trim();
+    var cover = g("jmCover").replace(/\s+/g, " ").trim();
+    var strap = g("jmStrap").replace(/\s+/g, " ").trim();
+    var memo  = g("jmMemo").replace(/[ \t]{2,}/g, " ").trim();
+    var aEl = document.getElementById("jmAlloc");
+    var alloc = !!(aEl && aEl.checked);
+    if (!name){ jmErr("이름을 적어 주세요"); var nEl = document.getElementById("jmName"); if (nEl) nEl.focus(); return; }
+    if (name.length > 24) name = name.slice(0, 24);
+    if (handle && handle.charAt(0) !== "@") handle = "@" + handle;
+    if (handle.length > 40) handle = handle.slice(0, 40);
+    if (phone.length > 24) phone = phone.slice(0, 24);
+    if (cover.length > 16) cover = cover.slice(0, 16);
+    if (strap.length > 16) strap = strap.slice(0, 16);
+    if (memo.length > 200) memo = memo.slice(0, 200);
+    var list, cap;
+    if (JM_EDIT){
+      var d = prjFind(JM_EDIT);
+      if (!d){ closePrjModal(); return; }
+      if (d.base){
+        var s = prjSeedOf(JM_EDIT) || {}, e = {};
+        if (name   !== (s.name || ""))   e.n  = name;
+        if (handle !== (s.handle || "")) e.h  = handle;
+        if (cover  !== (s.cover || ""))  e.c  = cover;
+        if (strap  !== (s.strap || ""))  e.s  = strap;
+        if (memo   !== (s.note || ""))   e.m  = memo;
+        if (phone  !== (s.phone || ""))  e.p  = phone;
+        if (alloc  !== !!s.alloc)         e.al = alloc;
+        if (Object.keys(e).length) store.p2edit[JM_EDIT] = e; else delete store.p2edit[JM_EDIT];
+      } else {
+        var c0 = store.p2add[JM_EDIT] || {};
+        store.p2add[JM_EDIT] = { n: name, h: handle, c: cover, s: strap, m: memo, p: phone,
+                                 at: c0.at || nowLabel(), al: alloc };
+      }
+      saveLS(); renderPrjForm(); closePrjModal();
+      toast("「" + name + "」 수정했어요");
+    } else {
+      var id = "m" + Date.now().toString(36) + Math.random().toString(36).slice(2, 5);
+      store.p2add[id] = { n: name, h: handle, c: cover, s: strap, m: memo, p: phone, at: nowLabel(), al: alloc };
+      saveLS(); renderPrjForm(); closePrjModal();
+      list = prjMembers(); cap = prjCap();
+      toast("「" + name + "」 추가했어요 · 신청 " + list.length + (cap ? "/" + cap : "") + "명");
+    }
+  }
+  function prjDelete(id){
+    var d = prjFind(id), nm = d ? d.name : "신청자";
+    store.p2del[id] = true;
+    delete store.p2add[id];
+    delete store.p2edit[id];
+    delete store.pay[id];
+    if (d && d.name) delete store.pay[d.name];
+    saveLS(); renderPrjForm(); closePrjModal(); disarmJm();
+    var list = prjMembers(), cap = prjCap();
+    toast("「" + nm + "」 지웠어요 · 신청 " + list.length + (cap ? "/" + cap : "") + "명");
+  }
   /* prjPrep()·renderPrjCheck() 는 타임라인 모듈에 있다 */
 
   function paintChat(){
@@ -3894,12 +4262,13 @@ body{padding-bottom:calc(40px + env(safe-area-inset-bottom))}
       ['📋 청약 준비', '자격 · 서류 · 접수 당일']
     ]);
     var pj = D.prj || {};
-    var apps = pj.applicants || [];
+    var apps = prjMembers();
     var prep = prjPrep();
     var prepDone = prep.filter(function(x){ return !!store.chk[x.id]; }).length;
+    var pcap = prjCap();
     setMini('prj', [
-      ['📝 폼 신청 ' + apps.length + '명', apps.map(function(a){ return a.name; }).join(' · ')],
-      ['💳 이체 확인 0/' + apps.length, '누르면 바로 집계'],
+      ['📝 폼 신청 ' + apps.length + (pcap ? '/' + pcap : '') + '명', apps.map(function(a){ return a.name; }).join(' · ')],
+      ['💳 이체 확인 0/' + apps.length, '체크하면 바로 집계'],
       ['🧵 준비 ' + prepDone + '/' + prep.length, '장소 · 음료 · 다과 · 재료']
     ]);
     paintPay();
@@ -4979,7 +5348,7 @@ body{padding-bottom:calc(40px + env(safe-area-inset-bottom))}
          GitHub Pages: 이 브라우저가 api.github.com 과 직접 통신, 토큰은 localStorage
      ═══════════════════════════════════════════════════════════ */
   var SYNC_FILE = "odotok-office-sync.json";
-  var SYNC_KEYS = /^(tl:|tld:|bs:|bd:|pack:|packitem:|packedit:|packdel:|prj_pay:|prj_chk:|proj_ok:|proj_note:)/;
+  var SYNC_KEYS = /^(tl:|tld:|bs:|bd:|pack:|packitem:|packedit:|packdel:|prj_pay:|prj_chk:|proj_ok:|proj_note:|p2add:|p2edit:|p2del:)/;
 
   function syncTouch(k){
     if (!SYNC_KEYS.test(k)) return;
@@ -5270,6 +5639,7 @@ body{padding-bottom:calc(40px + env(safe-area-inset-bottom))}
       store.pack = store.pack || {}; store.chk = store.chk || {};
       store.packAdd = store.packAdd || {}; store.packEdit = store.packEdit || {};
       store.packDel = store.packDel || {};
+      store.p2add = store.p2add || {}; store.p2edit = store.p2edit || {}; store.p2del = store.p2del || {};
       render(DATA);
       paint();
     }
