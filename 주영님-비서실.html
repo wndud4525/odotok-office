@@ -1087,7 +1087,13 @@ footer b{color:var(--ink)}
   box-shadow:1px 1px 0 rgba(43,38,32,.1);
 }
 .led-top{display:flex;flex-wrap:wrap;align-items:center;gap:7px;padding:10px 12px 9px;border-bottom:1px dashed var(--hair)}
-.led-sum{display:flex;align-items:baseline;gap:6px;min-width:0;flex:1 1 auto}
+.led-sum{display:flex;align-items:baseline;gap:5px;min-width:0;flex:1 1 auto;flex-wrap:wrap}
+.led-mnav{
+  font:inherit;font-size:11px;font-weight:800;line-height:1;width:20px;height:20px;padding:0;
+  border:1px solid var(--hair);background:#fff;color:var(--ink-soft);cursor:pointer;
+  display:grid;place-items:center;-webkit-tap-highlight-color:transparent;
+}
+.led-mnav:active{background:var(--cream)}
 .led-sum b{font-size:19px;font-weight:800;letter-spacing:-.9px;line-height:1.1;font-variant-numeric:tabular-nums;color:#A6475F}
 .led-sum span{font-size:10px;font-weight:700;color:var(--ink-soft);letter-spacing:-.2px}
 .led-sum .led-cnt{font-size:9.5px;font-weight:800;color:var(--ink-mute);background:#fff;border:1px solid var(--hair);padding:1px 5px;white-space:nowrap}
@@ -1853,7 +1859,9 @@ body{padding-bottom:calc(40px + env(safe-area-inset-bottom))}
     <div class="led-top">
       <div class="led-sum">
         <b id="ledTotal">0원</b>
+        <button class="led-mnav" type="button" data-act="led-mprev" aria-label="지난달 보기">‹</button>
         <span id="ledSumLb">이번 달 지출</span>
+        <button class="led-mnav" type="button" data-act="led-mnext" aria-label="다음 달 보기">›</button>
         <span class="led-cnt" id="ledCnt">0건</span>
       </div>
       <button class="led-add" type="button" data-act="led-add">＋ 내역 추가</button>
@@ -3369,6 +3377,8 @@ body{padding-bottom:calc(40px + env(safe-area-inset-bottom))}
       paintLedger();
       return;
     }
+    if (act === "led-mprev"){ ledShift(-1); return; }
+    if (act === "led-mnext"){ ledShift(1); return; }
     if (act === "led-filter"){
       var cv = b.getAttribute("data-c") || "";
       LED_FILTER = (cv === "전체") ? "" : cv;
@@ -4328,6 +4338,7 @@ body{padding-bottom:calc(40px + env(safe-area-inset-bottom))}
   var LED_CATS = ["다이어리 모임", "오사카", "공부", "생활"];
   var LED_TONE = { "다이어리 모임": "pk", "오사카": "bl", "공부": "mt", "생활": "yl" };
   var LED_FILTER = "";      /* "" = 전체, 아니면 카테고리 값 */
+  var LED_MONTH = "";       /* 보고 있는 달 YYYY-MM — 비어 있으면 이번 달 */
   var LED_EDIT = null;      /* 수정 중인 내역 id */
   var LED_OPEN = {};        /* 펼친 상세 메모 */
   var ledArmId = null, ledArmEl = null, ledArmTimer = null;
@@ -4370,7 +4381,13 @@ body{padding-bottom:calc(40px + env(safe-area-inset-bottom))}
     for (var i = 0; i < list.length; i++) if (list[i].id === id) return list[i];
     return null;
   }
-  function ledMonth(){ return String(TL_TODAY).slice(0, 7); }
+  function ledMonth(){ return LED_MONTH || String(TL_TODAY).slice(0, 7); }
+  function ledShift(n){
+    var m = ledMonth().split("-");
+    var d = new Date(+m[0], (+m[1]) - 1 + n, 1);
+    LED_MONTH = d.getFullYear() + "-" + pad2(d.getMonth() + 1);
+    paintLedger();
+  }
   function ledMonthLb(){
     var m = ledMonth();
     return m.slice(0, 4) + "년 " + (+m.slice(5, 7)) + "월";
@@ -4437,12 +4454,13 @@ body{padding-bottom:calc(40px + env(safe-area-inset-bottom))}
     var lb = document.getElementById("ledSumLb");
     if (lb) lb.textContent = ledMonthLb() + " 지출" + (LED_FILTER ? " · " + (LED_FILTER || "기타") : "");
     var hc = document.getElementById("ledHeadCnt");
-    if (hc) hc.textContent = (+mon.slice(5, 7)) + "월 " + rows.length + "건";
+    if (hc) hc.textContent = (mon === String(TL_TODAY).slice(0, 7) ? "" : mon.slice(2, 4) + "년 ") +
+      (+mon.slice(5, 7)) + "월 " + rows.length + "건";
 
     if (!rows.length){
       host.innerHTML = '<p class="hint" style="margin:8px 0 10px;line-height:1.6">' +
         (all.length
-          ? "이 달에는 아직 내역이 없어요" + (LED_FILTER ? " — 다른 카테고리를 눌러 보세요" : "") + "."
+          ? "이 달에는 내역이 없어요" + (LED_FILTER ? " — 다른 카테고리를 눌러 보세요." : " — ‹ ›로 다른 달을 볼 수 있어요.")
           : "아직 적은 내역이 없어요 — <b>＋ 내역 추가</b>로 첫 줄을 남겨 보세요.") + '</p>';
       return;
     }
@@ -4556,6 +4574,7 @@ body{padding-bottom:calc(40px + env(safe-area-inset-bottom))}
     if (c.length > 16) c = c.slice(0, 16);
     if (mem.length > 1500) mem = mem.slice(0, 1500);
     var rec = { at: at, k: kind, a: amt, t: t, c: c, m: mem };
+    LED_MONTH = at.slice(0, 7);      /* 저장한 내역이 보이도록 그 달로 이동 */
     if (LED_EDIT){
       var id = LED_EDIT;
       if (store.ledAdd[id]) store.ledAdd[id] = rec;
