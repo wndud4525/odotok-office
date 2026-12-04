@@ -4495,7 +4495,7 @@ body{padding-bottom:calc(40px + env(safe-area-inset-bottom))}
   function ledSeed(){
     var seed = ledData().items || [];
     if (!seed.length) return;
-    try{ if (localStorage.getItem("led_seed") === "1") return; }catch(e){ return; }
+    try{ if (LS.get("led_seed") === "1") return; }catch(e){ return; }
     var n = 0;
     seed.forEach(function(s, i){
       var id = s.id || ("L" + (i + 1));
