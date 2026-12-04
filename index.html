@@ -1079,6 +1079,71 @@ footer b{color:var(--ink)}
 .item[data-jump]:active{background:var(--cream)}
 .item .jump{margin-left:auto;align-self:center;font-size:14px;font-weight:800;color:var(--ink-mute);padding-left:4px}
 
+/* ── 💰 가계부 ───────────────────────────────────────── */
+.team[data-team="ledger"]{--acc:#D9B23C;--acc-soft:#FBF3D6}
+.led-av{
+  width:32px;height:40px;flex:0 0 auto;display:grid;place-items:center;
+  font-size:19px;line-height:1;background:#fff;border:1px solid var(--hair);
+  box-shadow:1px 1px 0 rgba(43,38,32,.1);
+}
+.led-top{display:flex;flex-wrap:wrap;align-items:center;gap:7px;padding:10px 12px 9px;border-bottom:1px dashed var(--hair)}
+.led-sum{display:flex;align-items:baseline;gap:6px;min-width:0;flex:1 1 auto}
+.led-sum b{font-size:19px;font-weight:800;letter-spacing:-.9px;line-height:1.1;font-variant-numeric:tabular-nums;color:#A6475F}
+.led-sum span{font-size:10px;font-weight:700;color:var(--ink-soft);letter-spacing:-.2px}
+.led-sum .led-cnt{font-size:9.5px;font-weight:800;color:var(--ink-mute);background:#fff;border:1px solid var(--hair);padding:1px 5px;white-space:nowrap}
+.led-add{
+  flex:0 0 auto;font:inherit;font-size:10.5px;font-weight:800;letter-spacing:-.2px;
+  padding:5px 9px;border:1px solid #8A6B1F;background:#F7D774;color:#5F4708;cursor:pointer;
+  box-shadow:1px 1px 0 rgba(43,38,32,.16);
+}
+.led-add:active{transform:translate(1px,1px);box-shadow:none}
+.led-chips{display:flex;gap:4px;flex-wrap:wrap;flex:1 1 100%;order:3}
+.led-chip{
+  font:inherit;font-size:9.5px;font-weight:800;letter-spacing:-.2px;padding:3px 7px;
+  border:1px solid var(--hair);background:#fff;color:var(--ink-soft);cursor:pointer;white-space:nowrap;
+}
+.led-chip[aria-pressed="true"]{background:var(--yellow-soft);border-color:#D9AE33;color:#8A6B1F}
+.led-list{padding:2px 12px 4px}
+.led-row{padding:7px 0;border-bottom:1px dashed #EDE3CE}
+.led-row:last-child{border-bottom:0}
+.led-r1{display:flex;align-items:center;gap:5px;min-width:0}
+.led-dt{font-size:9.5px;font-weight:800;color:var(--ink-mute);font-variant-numeric:tabular-nums;white-space:nowrap}
+.led-cat{font-size:8.5px;font-weight:800;letter-spacing:-.2px;padding:1px 5px;border:1px solid #CFC4AC;background:#F3EEE2;color:var(--ink-soft);white-space:nowrap}
+.led-cat.pk{border-color:#F1C6D1;background:var(--pink-soft);color:var(--pink-deep)}
+.led-cat.bl{border-color:#B9CDF5;background:var(--blue-soft);color:var(--blue-deep)}
+.led-cat.mt{border-color:#9BD9C6;background:var(--mint-soft);color:var(--mint-deep)}
+.led-cat.yl{border-color:#E5CF86;background:var(--yellow-soft);color:#8A6B1F}
+.led-amt{margin-left:auto;font-size:13px;font-weight:800;letter-spacing:-.5px;font-variant-numeric:tabular-nums;color:#A6475F;white-space:nowrap}
+.led-amt.in{color:#2C7A63}
+.led-r2{display:flex;align-items:flex-start;gap:5px;margin-top:1px;min-width:0}
+.led-ti{flex:1 1 auto;min-width:0;font-size:12px;font-weight:700;letter-spacing:-.25px;line-height:1.35;overflow-wrap:anywhere}
+.led-btns{flex:0 0 auto;display:flex;align-items:center;gap:3px}
+.led-btns button{
+  font:inherit;font-size:12px;line-height:1;width:26px;height:24px;padding:0;
+  border:1px solid var(--hair);background:#fff;color:#7C7466;cursor:pointer;
+  display:grid;place-items:center;-webkit-tap-highlight-color:transparent;
+}
+.led-btns button:active{background:var(--cream)}
+.led-btns button.led-more{width:auto;padding:0 6px;font-size:9px;font-weight:800;color:var(--blue-deep);border-color:#B9CDF5;background:var(--blue-soft)}
+.led-btns button.led-more.on{background:#fff;color:var(--ink-soft);border-color:var(--hair)}
+.led-btns button[data-act="led-del"]{font-size:11px;font-weight:800;color:#B08A86}
+.led-btns button[data-act="led-del"].arm{width:auto;padding:0 6px;font-size:9px;background:var(--pink-soft);border-color:var(--pink);color:var(--pink-deep);white-space:nowrap}
+.led-memo{
+  margin:5px 0 1px;padding:6px 8px;background:var(--cream);border-left:3px solid var(--hair);
+  font-size:10px;line-height:1.65;color:var(--ink-soft);white-space:pre-wrap;overflow-wrap:anywhere;
+  font-variant-numeric:tabular-nums;
+}
+.led-hint{padding:0 12px 11px;margin:2px 0 0}
+.led-whenrow{display:flex;gap:4px}
+.led-whenrow .pm-in{flex:1 1 auto;min-width:0}
+.led-now{flex:0 0 auto;font:inherit;font-size:10.5px;font-weight:800;padding:0 10px;border:1px solid var(--line);background:var(--cream);color:var(--ink);cursor:pointer}
+@media (max-width:520px){
+  .led-sum b{font-size:17px}
+  .led-btns button{width:29px;height:27px}
+  .led-list{padding:2px 9px 4px}
+  .led-hint{padding:0 9px 11px}
+}
+
 /* ── 미니앱 안전 여백(홈 인디케이터·탭바) ─────────────── */
 body{padding-bottom:calc(40px + env(safe-area-inset-bottom))}
 @media (max-width:520px){ body{padding-bottom:calc(34px + env(safe-area-inset-bottom))} }
@@ -1774,6 +1839,30 @@ body{padding-bottom:calc(40px + env(safe-area-inset-bottom))}
 
   </div>
 
+  <!-- ══ 💰 가계부 ══════════════════════════════════════ -->
+  <section class="team wide led" id="team-ledger" data-team="ledger" aria-label="가계부 — 지출·수입 내역과 이번 달 합계">
+    <div class="team-h">
+      <span class="av led-av" aria-hidden="true">💰</span>
+      <div class="hd">
+        <h2>가계부<span class="own">담당 · 감</span></h2>
+        <p class="tl" id="line-led">쓴 돈은 그때그때 적어 둘게요</p>
+      </div>
+      <span class="icnt" id="ledHeadCnt">12월 0건</span>
+      <span class="no">07</span>
+    </div>
+    <div class="led-top">
+      <div class="led-sum">
+        <b id="ledTotal">0원</b>
+        <span id="ledSumLb">이번 달 지출</span>
+        <span class="led-cnt" id="ledCnt">0건</span>
+      </div>
+      <button class="led-add" type="button" data-act="led-add">＋ 내역 추가</button>
+      <div class="led-chips" id="ledChips" role="group" aria-label="카테고리 필터"></div>
+    </div>
+    <div class="led-list" id="ledList" aria-live="polite"></div>
+    <p class="hint led-hint">사용처 옆 <b>메모</b>를 누르면 상세가 펼쳐져요 · ✎ 수정 · ✕ 두 번이면 삭제 — 폰·컴퓨터에 같이 저장돼요.</p>
+  </section>
+
   <!-- ══ 프로젝트 보드 ══════════════════════════════════ -->
   <section class="board">
     <div class="board-h">
@@ -1942,6 +2031,37 @@ body{padding-bottom:calc(40px + env(safe-area-inset-bottom))}
       <div class="pm-row">
         <button class="pt" type="button" data-pact="jmsave" id="jmSave">추가</button>
         <button class="dz" type="button" data-pact="jmdel" id="jmDel" hidden>삭제</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 가계부 내역 추가 · 수정 -->
+<div class="pmodal" id="ledModal" hidden>
+  <div class="pm-box" role="dialog" aria-modal="true" aria-labelledby="ledTitle">
+    <div class="pm-h"><b id="ledTitle">내역 추가</b><button class="btn small" type="button" data-lact="ledclose">닫기 ✕</button></div>
+    <div class="pm-b">
+      <label class="pm-lb" for="ledWhen">날짜·시각 <span>— 2026-12-04 02:20 처럼</span></label>
+      <div class="led-whenrow">
+        <input class="pm-in" id="ledWhen" type="text" inputmode="numeric" autocomplete="off" enterkeyhint="next" placeholder="YYYY-MM-DD HH:MM">
+        <button class="led-now" type="button" data-lact="lednow">지금</button>
+      </div>
+      <label class="pm-lb">구분</label>
+      <div class="pm-chips" id="ledKindChips"></div>
+      <input type="hidden" id="ledKind" value="지출">
+      <label class="pm-lb" for="ledAmt">금액 <span>— 숫자만 (원)</span></label>
+      <input class="pm-in" id="ledAmt" type="number" inputmode="numeric" min="0" step="1" autocomplete="off" enterkeyhint="next" placeholder="예: 12000">
+      <label class="pm-lb" for="ledTi">사용처 / 제목</label>
+      <input class="pm-in" id="ledTi" type="text" autocomplete="off" enterkeyhint="next" placeholder="예: 테무 · 재료 주문">
+      <label class="pm-lb">카테고리</label>
+      <div class="pm-chips" id="ledCatChips"></div>
+      <input class="pm-in" id="ledCat" type="text" autocomplete="off" enterkeyhint="next" placeholder="예: 다이어리 모임 · 오사카 · 공부 · 생활">
+      <label class="pm-lb" for="ledMemo">상세 메모 <span>(선택 · 여러 줄 가능)</span></label>
+      <textarea class="pm-in pm-ta" id="ledMemo" rows="5" placeholder="예: 실결제 금액 (크레딧 적용)&#10;- 항목별로 한 줄씩"></textarea>
+      <p class="pm-err" id="ledErr" hidden></p>
+      <div class="pm-row">
+        <button class="pt" type="button" data-lact="ledsave" id="ledSave">추가</button>
+        <button class="dz" type="button" data-lact="leddel" id="ledDel" hidden>삭제</button>
       </div>
     </div>
   </div>
@@ -2840,6 +2960,16 @@ body{padding-bottom:calc(40px + env(safe-area-inset-bottom))}
     ]
    }
   ]
+ },
+ "led": {
+  "month": "2026-12",
+  "cats": [
+   "다이어리 모임",
+   "오사카",
+   "공부",
+   "생활"
+  ],
+  "items": []
  }
 }
 </script>
@@ -2896,7 +3026,8 @@ body{padding-bottom:calc(40px + env(safe-area-inset-bottom))}
   function loadStore(){
     var st = { status:{}, del:{}, meta:{}, filter:{}, pay:{}, addPrj:[], pack:{},
                packAdd:{}, packEdit:{}, packDel:{}, p2add:{}, p2edit:{}, p2del:{},
-               chk:{}, checked:{}, notes:{}, memo:"", chat:"" };
+               chk:{}, checked:{}, notes:{}, memo:"", chat:"",
+               ledAdd:{}, ledEdit:{}, ledDel:{} };
     var n = 0;
     try{ n = localStorage.length; }catch(e){ n = 0; }
     for (var i = 0; i < n; i++){
@@ -2915,6 +3046,9 @@ body{padding-bottom:calc(40px + env(safe-area-inset-bottom))}
       else if (k.indexOf("p2add:") === 0) st.p2add[k.slice(6)] = v;
       else if (k.indexOf("p2edit:") === 0) st.p2edit[k.slice(7)] = v;
       else if (k.indexOf("p2del:") === 0) st.p2del[k.slice(6)] = !!v;
+      else if (k.indexOf("led_add:") === 0) st.ledAdd[k.slice(8)] = v;
+      else if (k.indexOf("led_edit:") === 0) st.ledEdit[k.slice(9)] = v;
+      else if (k.indexOf("led_del:") === 0) st.ledDel[k.slice(8)] = !!v;
       else if (k.indexOf("prj_chk:") === 0) st.chk[k.slice(8)] = !!v;
       else if (k.indexOf("proj_ok:") === 0) st.checked[k.slice(8)] = !!v;
       else if (k.indexOf("proj_note:") === 0) st.notes[k.slice(10)] = String(v == null ? "" : v);
@@ -2942,11 +3076,15 @@ body{padding-bottom:calc(40px + env(safe-area-inset-bottom))}
   store.p2add = store.p2add || {};
   store.p2edit = store.p2edit || {};
   store.p2del = store.p2del || {};
+  store.ledAdd = store.ledAdd || {};
+  store.ledEdit = store.ledEdit || {};
+  store.ledDel = store.ledDel || {};
   store.chk = store.chk || {};
 
   /* 저장은 주영님이 눌렀을 때만. 바뀐 항목만 그 키에 쓴다. */
   var LAST = { status:{}, del:{}, pay:{}, pack:{}, packAdd:{}, packEdit:{}, packDel:{},
-               p2add:{}, p2edit:{}, p2del:{}, chk:{}, ok:{}, notes:{}, filter:{} };
+               p2add:{}, p2edit:{}, p2del:{}, chk:{}, ok:{}, notes:{}, filter:{},
+               ledAdd:{}, ledEdit:{}, ledDel:{} };
 
   function syncMap(obj, last, pre){
     var cur = {};
@@ -2973,6 +3111,9 @@ body{padding-bottom:calc(40px + env(safe-area-inset-bottom))}
     LAST.p2add    = syncMap(store.p2add, LAST.p2add, "p2add:");
     LAST.p2edit   = syncMap(store.p2edit, LAST.p2edit, "p2edit:");
     LAST.p2del    = syncMap(store.p2del, LAST.p2del, "p2del:");
+    LAST.ledAdd   = syncMap(store.ledAdd,  LAST.ledAdd,  "led_add:");
+    LAST.ledEdit  = syncMap(store.ledEdit, LAST.ledEdit, "led_edit:");
+    LAST.ledDel   = syncMap(store.ledDel,  LAST.ledDel,  "led_del:");
     LAST.chk    = syncMap(store.chk, LAST.chk, "prj_chk:");
     LAST.ok     = syncMap(store.checked, LAST.ok, "proj_ok:");
     LAST.notes  = syncMap(store.notes, LAST.notes, "proj_note:");
@@ -3211,6 +3352,29 @@ body{padding-bottom:calc(40px + env(safe-area-inset-bottom))}
       jmArmTimer = setTimeout(disarmJm, 3400);
       return;
     }
+    if (act === "led-add"){ disarmLed(); openLedModal(""); return; }
+    if (act === "led-edit"){ disarmLed(); openLedModal(b.getAttribute("data-id") || ""); return; }
+    if (act === "led-del"){
+      var lid = b.getAttribute("data-id") || "";
+      if (ledArmId === lid && ledArmEl === b){ disarmLed(); ledDelete(lid); return; }
+      disarmLed();
+      ledArmId = lid; ledArmEl = b;
+      b.classList.add("arm"); b.textContent = "삭제?";
+      ledArmTimer = setTimeout(disarmLed, 3400);
+      return;
+    }
+    if (act === "led-open"){
+      var oid = b.getAttribute("data-id") || "";
+      if (LED_OPEN[oid]) delete LED_OPEN[oid]; else LED_OPEN[oid] = true;
+      paintLedger();
+      return;
+    }
+    if (act === "led-filter"){
+      var cv = b.getAttribute("data-c") || "";
+      LED_FILTER = (cv === "전체") ? "" : cv;
+      paintLedger();
+      return;
+    }
     if (act === "chat-save"){
       var inp = document.getElementById("chatUrl");
       var u = ((inp && inp.value) || "").trim();
@@ -3295,6 +3459,58 @@ body{padding-bottom:calc(40px + env(safe-area-inset-bottom))}
     var m = document.getElementById("prjModal");
     if (!m) return;
     m.addEventListener("click", function(e){ if (e.target === m) closePrjModal(); });
+  })();
+
+  /* ── 가계부 편집 시트 ─────────────────────────────── */
+  document.addEventListener("click", function(e){
+    var b = e.target.closest("[data-lact]");
+    if (!b) return;
+    var a = b.getAttribute("data-lact");
+    if (a === "ledclose"){ closeLedModal(); return; }
+    if (a === "ledkind"){
+      var kEl = document.getElementById("ledKind");
+      if (kEl) kEl.value = b.getAttribute("data-v") || "지출";
+      ledChips();
+      return;
+    }
+    if (a === "ledcat"){
+      var cEl = document.getElementById("ledCat");
+      if (cEl){ cEl.value = b.getAttribute("data-v") || ""; ledChips(); }
+      return;
+    }
+    if (a === "lednow"){
+      var wEl = document.getElementById("ledWhen");
+      if (wEl) wEl.value = ledNow();
+      return;
+    }
+    if (a === "ledsave"){ ledSave(); return; }
+    if (a === "leddel"){
+      if (!LED_EDIT){ closeLedModal(); return; }
+      if (b.classList.contains("arm")){ ledDelete(LED_EDIT); return; }
+      b.classList.add("arm"); b.textContent = "정말 삭제?";
+      setTimeout(function(){ b.classList.remove("arm"); b.textContent = "삭제"; }, 3400);
+      return;
+    }
+  });
+  document.addEventListener("input", function(e){
+    var t = e.target;
+    if (t && t.id === "ledCat") ledChips();
+  });
+  document.addEventListener("keydown", function(e){
+    if (e.key !== "Escape") return;
+    var m = document.getElementById("ledModal");
+    if (m && !m.hidden) closeLedModal();
+  });
+  document.addEventListener("keydown", function(e){
+    if (e.key !== "Enter") return;
+    var t = e.target;
+    if (!t) return;
+    if (t.id === "ledTi" || t.id === "ledAmt" || t.id === "ledWhen"){ e.preventDefault(); ledSave(); }
+  });
+  (function(){
+    var m = document.getElementById("ledModal");
+    if (!m) return;
+    m.addEventListener("click", function(e){ if (e.target === m) closeLedModal(); });
   })();
 
   /* ── 팀으로 이동 (도트 오피스 캐릭터 누르기) ──────────── */
@@ -3736,6 +3952,7 @@ body{padding-bottom:calc(40px + env(safe-area-inset-bottom))}
     renderEtc(D);
     renderHouse(D);
     renderPrj();
+    paintLedger();
     var sn = document.getElementById("sparkNote");
     if (sn) sn.textContent = (D.trend && D.trend.note) || "";
     document.getElementById("todayMemo").value = store.memo || "";
@@ -4100,6 +4317,268 @@ body{padding-bottom:calc(40px + env(safe-area-inset-bottom))}
     var list = prjMembers(), cap = prjCap();
     toast("「" + nm + "」 지웠어요 · 신청 " + list.length + (cap ? "/" + cap : "") + "명");
   }
+  /* ── 💰 가계부 ────────────────────────────────────────── */
+  /* 시드(data.led.items)에 주영님이 손댄 것을 얹어 목록을 만든다.
+       led_add:<id>   직접 추가한 내역 {at,k,a,t,c,m}
+       led_edit:<id>  시드·추가 내역 덮어쓰기 {at,k,a,t,c,m}
+                      — 시드도 처음 한 번 여기로 옮겨 담아 Gist 로 컴퓨터까지 따라간다
+       led_del:<id>   지운 내역 (동기화 표시)
+     필드는 짧게: at=날짜·시각, k=지출/수입, a=금액, t=사용처, c=카테고리, m=메모 */
+  var LED_KINDS = ["지출", "수입"];
+  var LED_CATS = ["다이어리 모임", "오사카", "공부", "생활"];
+  var LED_TONE = { "다이어리 모임": "pk", "오사카": "bl", "공부": "mt", "생활": "yl" };
+  var LED_FILTER = "";      /* "" = 전체, 아니면 카테고리 값 */
+  var LED_EDIT = null;      /* 수정 중인 내역 id */
+  var LED_OPEN = {};        /* 펼친 상세 메모 */
+  var ledArmId = null, ledArmEl = null, ledArmTimer = null;
+
+  function ledData(){ return (DATA && DATA.led) || {}; }
+  function ledRec(o){
+    o = o || {};
+    return { at: String(o.at || "").trim(),
+             k: (o.k === "수입" ? "수입" : "지출"),
+             a: Math.max(0, Math.round(+o.a || 0)),
+             t: String(o.t || "").trim(),
+             c: String(o.c || "").trim(),
+             m: String(o.m || "") };
+  }
+  function ledList(){
+    var seed = ledData().items || [], out = [], i, id, r, e;
+    for (i = 0; i < seed.length; i++){
+      id = seed[i].id || ("L" + (i + 1));
+      if (store.ledDel[id]) continue;
+      e = store.ledEdit[id];
+      r = ledRec(e ? e : seed[i]);
+      r.id = id;
+      out.push(r);
+    }
+    for (var kid in store.ledAdd){
+      if (store.ledDel[kid]) continue;
+      e = store.ledEdit[kid];
+      r = ledRec(e ? e : store.ledAdd[kid]);
+      r.id = kid;
+      out.push(r);
+    }
+    out.sort(function(x, y){
+      if (x.at === y.at) return 0;
+      return (x.at < y.at) ? 1 : -1;
+    });
+    return out;
+  }
+  function ledFind(id){
+    var list = ledList();
+    for (var i = 0; i < list.length; i++) if (list[i].id === id) return list[i];
+    return null;
+  }
+  function ledMonth(){ return String(TL_TODAY).slice(0, 7); }
+  function ledMonthLb(){
+    var m = ledMonth();
+    return m.slice(0, 4) + "년 " + (+m.slice(5, 7)) + "월";
+  }
+  function ledWhenLabel(at){
+    var s = String(at || "");
+    var m = /^(\d{4})-(\d{2})-(\d{2})(?:[ T](\d{2}):(\d{2}))?/.exec(s);
+    if (!m) return s;
+    var head = (m[1] === String(TL_TODAY).slice(0, 4)) ? (m[2] + "/" + m[3])
+                                                       : (m[1].slice(2) + "/" + m[2] + "/" + m[3]);
+    return head + (m[4] ? " " + m[4] + ":" + m[5] : "");
+  }
+  function ledNow(){
+    var d = new Date();
+    return isoOf(d) + " " + pad2(d.getHours()) + ":" + pad2(d.getMinutes());
+  }
+  function disarmLed(){
+    if (ledArmEl){ ledArmEl.classList.remove("arm"); ledArmEl.textContent = "✕"; }
+    ledArmEl = null; ledArmId = null; clearTimeout(ledArmTimer);
+  }
+  function ledErr(msg){
+    var el = document.getElementById("ledErr");
+    if (!el) return;
+    if (msg){ el.hidden = false; el.textContent = msg; } else { el.hidden = true; el.textContent = ""; }
+  }
+
+  function paintLedger(){
+    var host = document.getElementById("ledList");
+    if (!host) return;
+    var all = ledList(), mon = ledMonth();
+    /* 카테고리 목록: 시드에 적힌 것 → 실제 내역에 있는 것 순서로 */
+    var cats = [], seen = {};
+    function pushCat(v){
+      var lb = v || "기타";
+      if (seen[lb]) return;
+      seen[lb] = 1; cats.push({ v: v, lb: lb });
+    }
+    (ledData().cats || LED_CATS).forEach(pushCat);
+    all.forEach(function(x){ pushCat(x.c); });
+    var has = false;
+    cats.forEach(function(c){ if (c.v === LED_FILTER) has = true; });
+    if (!has) LED_FILTER = "";
+
+    var chips = document.getElementById("ledChips");
+    if (chips){
+      chips.innerHTML = [{ v: "", lb: "전체" }].concat(cats).map(function(c){
+        return '<button class="led-chip" type="button" data-act="led-filter" data-c="' + esc(c.v) +
+          '" aria-pressed="' + (LED_FILTER === c.v) + '">' + esc(c.lb) + '</button>';
+      }).join("");
+    }
+
+    var rows = all.filter(function(x){
+      if (String(x.at).slice(0, 7) !== mon) return false;
+      if (LED_FILTER && x.c !== LED_FILTER) return false;
+      return true;
+    });
+    var out = 0, inn = 0;
+    rows.forEach(function(x){ if (x.k === "수입") inn += x.a; else out += x.a; });
+
+    var tb = document.getElementById("ledTotal");
+    if (tb) tb.textContent = won(out);
+    var cnt = document.getElementById("ledCnt");
+    if (cnt) cnt.textContent = rows.length + "건" + (inn ? " · 수입 " + won(inn) : "");
+    var lb = document.getElementById("ledSumLb");
+    if (lb) lb.textContent = ledMonthLb() + " 지출" + (LED_FILTER ? " · " + (LED_FILTER || "기타") : "");
+    var hc = document.getElementById("ledHeadCnt");
+    if (hc) hc.textContent = (+mon.slice(5, 7)) + "월 " + rows.length + "건";
+
+    if (!rows.length){
+      host.innerHTML = '<p class="hint" style="margin:8px 0 10px;line-height:1.6">' +
+        (all.length
+          ? "이 달에는 아직 내역이 없어요" + (LED_FILTER ? " — 다른 카테고리를 눌러 보세요" : "") + "."
+          : "아직 적은 내역이 없어요 — <b>＋ 내역 추가</b>로 첫 줄을 남겨 보세요.") + '</p>';
+      return;
+    }
+    host.innerHTML = rows.map(function(x){
+      var tone = LED_TONE[x.c] || "gy";
+      var open = !!LED_OPEN[x.id];
+      var nm = x.t || "내역";
+      return '<div class="led-row" data-led="' + esc(x.id) + '">' +
+        '<div class="led-r1">' +
+          '<span class="led-dt">' + esc(ledWhenLabel(x.at)) + '</span>' +
+          '<span class="led-cat ' + tone + '">' + esc(x.c || "기타") + '</span>' +
+          '<span class="led-amt' + (x.k === "수입" ? " in" : "") + '">' +
+            (x.k === "수입" ? "+" : "−") + esc(won(x.a)) + '</span>' +
+        '</div>' +
+        '<div class="led-r2">' +
+          '<b class="led-ti">' + esc(nm) + '</b>' +
+          '<span class="led-btns">' +
+            (x.m ? '<button class="led-more' + (open ? " on" : "") + '" type="button" data-act="led-open" data-id="' +
+              esc(x.id) + '" aria-expanded="' + open + '" aria-label="' + esc(nm) + ' 상세 메모 ' +
+              (open ? "접기" : "펼치기") + '">메모 ' + (open ? "▴" : "▾") + '</button>' : "") +
+            '<button type="button" data-act="led-edit" data-id="' + esc(x.id) + '" aria-label="' + esc(nm) + ' 수정">✎</button>' +
+            '<button type="button" data-act="led-del" data-id="' + esc(x.id) + '" data-nm="' + esc(nm) +
+              '" aria-label="' + esc(nm) + ' 삭제">✕</button>' +
+          '</span>' +
+        '</div>' +
+        (x.m && open ? '<div class="led-memo">' + esc(x.m) + '</div>' : "") +
+      '</div>';
+    }).join("");
+  }
+
+  /* 시드 → 저장소(led_edit) 한 번 옮겨 담기: 그래야 Gist 를 거쳐 컴퓨터에서도 보인다 */
+  function ledSeed(){
+    var seed = ledData().items || [];
+    if (!seed.length) return;
+    try{ if (localStorage.getItem("led_seed") === "1") return; }catch(e){ return; }
+    var n = 0;
+    seed.forEach(function(s, i){
+      var id = s.id || ("L" + (i + 1));
+      if (store.ledDel[id] || store.ledEdit[id] || store.ledAdd[id]) return;
+      store.ledEdit[id] = ledRec(s);
+      n++;
+    });
+    LS.set("led_seed", "1");
+    if (n) saveLS();
+  }
+
+  function ledChips(){
+    var kBox = document.getElementById("ledKindChips"),
+        cBox = document.getElementById("ledCatChips"),
+        kEl = document.getElementById("ledKind"),
+        cEl = document.getElementById("ledCat");
+    if (kBox && kEl){
+      kBox.innerHTML = LED_KINDS.map(function(k){
+        return '<button class="pm-chip' + (kEl.value === k ? " on" : "") +
+          '" type="button" data-lact="ledkind" data-v="' + esc(k) + '">' + esc(k) + '</button>';
+      }).join("");
+    }
+    if (cBox && cEl){
+      var cur = (cEl.value || "").trim(), list = [];
+      (ledData().cats || LED_CATS).forEach(function(c){ if (list.indexOf(c) < 0) list.push(c); });
+      ledList().forEach(function(x){ if (x.c && list.indexOf(x.c) < 0) list.push(x.c); });
+      cBox.innerHTML = list.map(function(c){
+        return '<button class="pm-chip' + (cur === c ? " on" : "") +
+          '" type="button" data-lact="ledcat" data-v="' + esc(c) + '">' + esc(c) + '</button>';
+      }).join("");
+    }
+  }
+  function openLedModal(id){
+    LED_EDIT = id || null;
+    var d = null;
+    if (LED_EDIT){ d = ledFind(LED_EDIT); if (!d) LED_EDIT = null; }
+    var t = document.getElementById("ledTitle");
+    if (t) t.textContent = LED_EDIT ? "내역 수정" : "내역 추가";
+    var set = function(elId, v){ var el = document.getElementById(elId); if (el) el.value = v; };
+    set("ledWhen", d ? d.at : ledNow());
+    set("ledKind", d ? d.k : "지출");
+    set("ledAmt", d ? String(d.a || "") : "");
+    set("ledTi", d ? d.t : "");
+    set("ledCat", d ? d.c : "");
+    set("ledMemo", d ? d.m : "");
+    var dB = document.getElementById("ledDel");
+    if (dB){ dB.hidden = !LED_EDIT; dB.classList.remove("arm"); dB.textContent = "삭제"; }
+    var sB = document.getElementById("ledSave");
+    if (sB) sB.textContent = LED_EDIT ? "저장" : "추가";
+    ledChips(); ledErr("");
+    var m = document.getElementById("ledModal");
+    if (m) m.hidden = false;
+    document.body.classList.add("pm-open");
+    if (!LED_EDIT) setTimeout(function(){ var el = document.getElementById("ledTi"); if (el) el.focus(); }, 80);
+  }
+  function closeLedModal(){
+    var m = document.getElementById("ledModal");
+    if (m) m.hidden = true;
+    document.body.classList.remove("pm-open");
+    LED_EDIT = null;
+  }
+  function ledSave(){
+    var g = function(id){ var el = document.getElementById(id); return el ? el.value : ""; };
+    var at = g("ledWhen").replace(/[Tt]/, " ").replace(/\s+/g, " ").trim();
+    var kind = (g("ledKind") === "수입") ? "수입" : "지출";
+    var amt = Math.round(+String(g("ledAmt")).replace(/[^0-9.]/g, "") || 0);
+    var t = g("ledTi").replace(/\s+/g, " ").trim();
+    var c = g("ledCat").replace(/\s+/g, " ").trim();
+    var mem = g("ledMemo").replace(/\r/g, "").replace(/[ \t]+\n/g, "\n").trim();
+    var mm = /^(\d{4})-(\d{1,2})-(\d{1,2})(?:[ ](\d{1,2}):(\d{2})(?::\d{2})?)?$/.exec(at);
+    if (!mm){ ledErr("날짜·시각을 2026-12-04 02:20 처럼 적어 주세요"); return; }
+    at = mm[1] + "-" + pad2(+mm[2]) + "-" + pad2(+mm[3]) + " " + pad2(+(mm[4] || 0)) + ":" + pad2(+(mm[5] || 0));
+    if (!(amt > 0)){ ledErr("금액을 숫자로 적어 주세요"); var aEl = document.getElementById("ledAmt"); if (aEl) aEl.focus(); return; }
+    if (!t){ ledErr("사용처나 제목을 적어 주세요"); var tEl = document.getElementById("ledTi"); if (tEl) tEl.focus(); return; }
+    if (t.length > 60) t = t.slice(0, 60);
+    if (c.length > 16) c = c.slice(0, 16);
+    if (mem.length > 1500) mem = mem.slice(0, 1500);
+    var rec = { at: at, k: kind, a: amt, t: t, c: c, m: mem };
+    if (LED_EDIT){
+      var id = LED_EDIT;
+      if (store.ledAdd[id]) store.ledAdd[id] = rec;
+      else store.ledEdit[id] = rec;
+      saveLS(); paintLedger(); closeLedModal();
+      toast("「" + t + "」 수정했어요");
+      return;
+    }
+    var nid = "l" + Date.now().toString(36) + Math.random().toString(36).slice(2, 5);
+    store.ledAdd[nid] = rec;
+    saveLS(); paintLedger(); closeLedModal();
+    toast("「" + t + "」 " + kind + " " + won(amt) + " 적었어요");
+  }
+  function ledDelete(id){
+    var d = ledFind(id), nm = d ? d.t : "내역";
+    store.ledDel[id] = true;
+    delete store.ledAdd[id];
+    delete store.ledEdit[id];
+    delete LED_OPEN[id];
+    saveLS(); paintLedger(); closeLedModal(); disarmLed();
+    toast("「" + nm + "」 지웠어요");
+  }
+
   /* prjPrep()·renderPrjCheck() 는 타임라인 모듈에 있다 */
 
   function paintChat(){
@@ -5358,7 +5837,7 @@ body{padding-bottom:calc(40px + env(safe-area-inset-bottom))}
          GitHub Pages: 이 브라우저가 api.github.com 과 직접 통신, 토큰은 localStorage
      ═══════════════════════════════════════════════════════════ */
   var SYNC_FILE = "odotok-office-sync.json";
-  var SYNC_KEYS = /^(tl:|tld:|bs:|bd:|pack:|packitem:|packedit:|packdel:|prj_pay:|prj_chk:|proj_ok:|proj_note:|p2add:|p2edit:|p2del:)/;
+  var SYNC_KEYS = /^(tl:|tld:|bs:|bd:|pack:|packitem:|packedit:|packdel:|prj_pay:|prj_chk:|proj_ok:|proj_note:|p2add:|p2edit:|p2del:|led_add:|led_edit:|led_del:)/;
 
   function syncTouch(k){
     if (!SYNC_KEYS.test(k)) return;
@@ -5650,6 +6129,7 @@ body{padding-bottom:calc(40px + env(safe-area-inset-bottom))}
       store.packAdd = store.packAdd || {}; store.packEdit = store.packEdit || {};
       store.packDel = store.packDel || {};
       store.p2add = store.p2add || {}; store.p2edit = store.p2edit || {}; store.p2del = store.p2del || {};
+      store.ledAdd = store.ledAdd || {}; store.ledEdit = store.ledEdit || {}; store.ledDel = store.ledDel || {};
       render(DATA);
       paint();
     }
@@ -6026,6 +6506,7 @@ body{padding-bottom:calc(40px + env(safe-area-inset-bottom))}
     var D = {};
     try{ D = JSON.parse(document.getElementById("fallback").textContent); }catch(e){ D = {}; }
     render(D);
+    ledSeed();
     tlInit();
     try{ SYNC.init(); }catch(e){}
   }
