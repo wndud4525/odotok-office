@@ -274,6 +274,7 @@ a{color:inherit}
 /* ── 신청자 명단 CRUD(직접 추가·수정·삭제·입금 확인) ───────── */
 .prjsum.cnt{margin-bottom:4px}
 .prjsum .cap{font-variant-numeric:tabular-nums;white-space:nowrap}
+.prjsum .pend{font-size:9px;font-weight:700;color:#8A6B1F;background:var(--yellow-soft);border:1px solid #E6CB84;padding:1px 5px;white-space:nowrap}
 .prjsum .ok.over{color:var(--pink-deep);background:var(--pink-soft);border-color:#F1C6D1}
 .apr{display:flex;align-items:flex-start;gap:7px;padding:6px 7px 6px 6px}
 .apr.paid{background:#F6FCF9;border-color:#BFE5D8}
@@ -287,6 +288,13 @@ a{color:inherit}
 .apr .bd{flex:1 1 auto;min-width:0}
 .apr .tel{font-size:9.5px;font-weight:700;color:var(--blue-deep);text-decoration:none;border-bottom:1px solid #B9CDF5}
 .apr .paytag{font-size:9px;font-weight:800;color:#2C7A63;background:#EAF9F3;border:1px solid #9BD9C6;padding:1px 5px}
+/* 환불자 — 명단에는 한 줄 남기고 인원·재고에서는 빼고 회색·취소선으로 보여 준다 (2026-12-06) */
+.apr.refund{background:#FAF7F3;border-style:dashed;border-color:#D7CCC4}
+.apr.refund .nm{color:#9E958D;text-decoration:line-through;text-decoration-thickness:1px}
+.apr.refund .dt{color:#B08A86}
+.apr.refund .pchk.rfd{display:flex;align-items:center;justify-content:center;font-size:11px;color:#B08A86;
+  background:#fff;border:1px dashed #D7CCC4}
+.apr .meta .chip.rf{color:#A2645E;background:#FBF1EF;border-color:#E7C9C4;font-weight:800}
 .apr .pbtns{display:flex;flex:0 0 auto;align-self:stretch;align-items:stretch}
 .apr .pbtns button{
   font:inherit;font-size:14px;line-height:1;color:#7C7466;background:none;border:0;border-left:1px solid #F0E7D4;
@@ -1739,7 +1747,7 @@ body{padding-bottom:calc(40px + env(safe-area-inset-bottom))}
       <div class="blk">
         <div class="blk-h">📝 네이버 폼 신청<span class="tail" id="prjFormTail">신청 0명</span></div>
         <div class="blk-b">
-          <div class="prjsum cnt"><span>신청 인원</span><b id="prjMemN">0</b><span class="cap" id="prjMemCap">/ 0명</span><span class="ok over" id="prjFull" hidden>정원 초과</span></div>
+          <div class="prjsum cnt"><span>신청 인원</span><b id="prjMemN">0</b><span class="cap" id="prjMemCap">/ 0명</span><span class="pend" id="prjMemPend" hidden>미정 0 포함</span><span class="ok over" id="prjFull" hidden>정원 초과</span></div>
           <div class="prjsum"><span>이체 확인</span><b id="prjPayN">0</b><span id="prjPayCnt">/ 0명</span><span class="ok" id="prjPayOk" hidden>모두 확인</span></div>
           <div class="covsum" id="prjCoverSum"></div>
           <div class="stockrow" id="prjStock"></div>
@@ -2704,16 +2712,6 @@ body{padding-bottom:calc(40px + env(safe-area-inset-bottom))}
     "alloc": true
    },
    {
-    "name": "보라님",
-    "handle": "",
-    "cover": "검정",
-    "strap": "미정",
-    "at": "폼 작성 예정",
-    "id": "a3",
-    "note": "1기 참여 · 입금은 나중에",
-    "alloc": true
-   },
-   {
     "name": "신청자 3",
     "handle": "",
     "cover": "와인",
@@ -2724,7 +2722,17 @@ body{padding-bottom:calc(40px + env(safe-area-inset-bottom))}
     "alloc": true
    },
    {
-    "name": "신청자 4",
+    "name": "신청자 4 (환불)",
+    "handle": "",
+    "cover": "",
+    "strap": "",
+    "at": "",
+    "id": "a4r",
+    "note": "환불 완료 · 인원 제외",
+    "refund": true
+   },
+   {
+    "name": "신청자 5",
     "handle": "",
     "cover": "와인",
     "strap": "와인",
@@ -2734,13 +2742,23 @@ body{padding-bottom:calc(40px + env(safe-area-inset-bottom))}
     "alloc": true
    },
    {
-    "name": "신청자 5",
+    "name": "신청자 6",
     "handle": "",
     "cover": "와인",
     "strap": "와인",
     "at": "12/6",
     "id": "a6",
     "note": "네이버 폼 신청",
+    "alloc": true
+   },
+   {
+    "name": "보라님",
+    "handle": "",
+    "cover": "검정",
+    "strap": "미정",
+    "at": "신청 미정",
+    "id": "a3",
+    "note": "1기 참여 · 폼 작성 전 · 입금은 나중에",
     "alloc": true
    }
   ]
@@ -4070,7 +4088,8 @@ body{padding-bottom:calc(40px + env(safe-area-inset-bottom))}
         strap: (e.s  != null ? e.s  : a.strap)     || "",
         note:  (e.m  != null ? e.m  : a.note)      || "",
         phone: (e.p  != null ? e.p  : a.phone)     || "",
-        alloc: (e.al != null ? !!e.al : !!a.alloc)
+        alloc: (e.al != null ? !!e.al : !!a.alloc),
+        refund: !!a.refund
       });
     }
     for (var kid in store.p2add){
@@ -4078,9 +4097,13 @@ body{padding-bottom:calc(40px + env(safe-area-inset-bottom))}
       if (!c || typeof c !== "object" || store.p2del[kid]) continue;
       out.push({ id: kid, base: false, at: c.at || "", name: c.n || "신청자",
                  handle: c.h || "", cover: c.c || "", strap: c.s || "",
-                 note: c.m || "", phone: c.p || "", alloc: !!c.al });
+                 note: c.m || "", phone: c.p || "", alloc: !!c.al, refund: !!c.rf });
     }
     return out;
+  }
+  /* 실제 인원 — 환불자는 명단에는 남기되 인원·재고 카운트에서 뺀다(2026-12-06) */
+  function prjLive(list){
+    return (list || prjMembers()).filter(function(a){ return !a.refund; });
   }
   function prjFind(id){
     var list = prjMembers();
@@ -4101,29 +4124,33 @@ body{padding-bottom:calc(40px + env(safe-area-inset-bottom))}
   }
 
   function paintPay(){
-    var list = prjMembers(), cap = prjCap();
-    var n = list.filter(payOn).length;
+    var list = prjMembers(), live = prjLive(list), cap = prjCap();
+    var n = live.filter(payOn).length;
     var num = document.getElementById("prjPayN");
     if (num) num.textContent = n;
     var cntEl = document.getElementById("prjPayCnt");
-    if (cntEl) cntEl.textContent = "/ " + list.length + "명";
+    if (cntEl) cntEl.textContent = "/ " + live.length + "명";
     var ok = document.getElementById("prjPayOk");
-    if (ok) ok.hidden = !(list.length && n === list.length);
+    if (ok) ok.hidden = !(live.length && n === live.length);
     var mn = document.getElementById("prjMemN");
-    if (mn) mn.textContent = list.length;
+    if (mn) mn.textContent = live.length;
     var mc = document.getElementById("prjMemCap");
     if (mc) mc.textContent = cap ? "/ " + cap + "명" : "/ 정원 없음";
     var full = document.getElementById("prjFull");
-    if (full) full.hidden = !(cap && list.length > cap);
+    if (full) full.hidden = !(cap && live.length > cap);
     var tail = document.getElementById("prjFormTail");
-    if (tail) tail.textContent = cap ? "신청 " + list.length + " / " + cap + "명" : "신청 " + list.length + "명";
+    if (tail) tail.textContent = cap ? "신청 " + live.length + " / " + cap + "명" : "신청 " + live.length + "명";
+    // 보라님처럼 ‘신청 미정’인 사람이 몇 명 섮여 있는지 함께 보여 준다(2026-12-06)
+    var pend = live.filter(function(a){ return /신청\s*미정|미정$/.test(String(a.at || "")); }).length;
+    var pe = document.getElementById("prjMemPend");
+    if (pe){ pe.hidden = !pend; pe.textContent = "미정 " + pend + " 포함"; }
     var mb = document.querySelectorAll("#mini-prj .mrow b");
-    if (mb[1]) mb[1].textContent = "💳 이체 확인 " + n + "/" + list.length;
+    if (mb[1]) mb[1].textContent = "💳 이체 확인 " + n + "/" + live.length;
     var mrow0 = document.querySelector("#mini-prj .mrow");
     if (mrow0){
       var b0 = mrow0.querySelector("b"), s0 = mrow0.querySelector("span");
-      if (b0) b0.textContent = "📝 폼 신청 " + list.length + (cap ? "/" + cap : "") + "명";
-      if (s0) s0.textContent = list.map(function(a){ return a.name; }).join(" · ") || "아래 ＋로 직접 추가";
+      if (b0) b0.textContent = "📝 폼 신청 " + live.length + (cap ? "/" + cap : "") + "명";
+      if (s0) s0.textContent = live.map(function(a){ return a.name; }).join(" · ") || "아래 ＋로 직접 추가";
     }
     document.querySelectorAll('.pchk[data-pk]').forEach(function(b){
       b.setAttribute("aria-pressed", String(!!store.pay[b.getAttribute("data-pk")]));
@@ -4138,17 +4165,23 @@ body{padding-bottom:calc(40px + env(safe-area-inset-bottom))}
       host.innerHTML = '<p class="hint" style="margin:0 0 6px">아직 신청자가 없어요 — 아래 ＋ 신청자 추가로 바로 넣을 수 있어요.</p>';
     } else {
       host.innerHTML = list.map(function(a){
-        var k = a.id, on = payOn(a);
+        var k = a.id, on = payOn(a), rf = !!a.refund;
         var tel = String(a.phone || "").replace(/[^0-9+]/g, "");
-        return '<div class="apr' + (on ? " paid" : "") + '" data-id="' + esc(k) + '">' +
-          '<button class="pchk" type="button" data-act="pay" data-pk="' + esc(k) + '" aria-pressed="' + on +
-            '" aria-label="' + esc(a.name) + ' 입금 확인"><span class="bx" aria-hidden="true">✓</span></button>' +
+        var pend = /신청\s*미정|미정$/.test(String(a.at || ""));
+        return '<div class="apr' + (on ? " paid" : "") + (rf ? " refund" : "") + '" data-id="' + esc(k) + '">' +
+          (rf
+            ? '<span class="pchk rfd" aria-hidden="true">↩</span>'
+            : '<button class="pchk" type="button" data-act="pay" data-pk="' + esc(k) + '" aria-pressed="' + on +
+              '" aria-label="' + esc(a.name) + ' 입금 확인"><span class="bx" aria-hidden="true">✓</span></button>') +
           '<div class="bd">' +
             '<div class="ar"><b class="nm">' + esc(a.name) + '</b>' +
               (a.handle ? '<span class="hd">' + esc(a.handle) + '</span>' : '') +
               (a.at ? '<span class="dt">' + esc(a.at) + '</span>' : '') + '</div>' +
-            '<div class="meta"><span class="chip pk">커버 ' + esc(a.cover || "-") + '</span>' +
-              '<span class="chip gy">끈 ' + esc(a.strap || "-") + '</span>' +
+            '<div class="meta">' +
+              (rf ? '<span class="chip rf">환불 · 인원 제외</span>'
+                  : '<span class="chip pk">커버 ' + esc(a.cover || "-") + '</span>' +
+                    '<span class="chip gy">끈 ' + esc(a.strap || "-") + '</span>') +
+              (pend ? '<span class="chip yl">신청 미정</span>' : '') +
               (on ? '<span class="paytag">입금 확인</span>' : '') + '</div>' +
             (tel ? '<div class="nt"><a class="tel" href="tel:' + esc(tel) + '">' + esc(a.phone) + '</a></div>' : '') +
             (a.note ? '<div class="nt">' + esc(a.note) + '</div>' : '') +
@@ -4210,6 +4243,7 @@ body{padding-bottom:calc(40px + env(safe-area-inset-bottom))}
   function paintCoverSum(list){
     var host = document.getElementById("prjCoverSum");
     if (!host) return;
+    list = (list || []).filter(function(a){ return !a.refund; });
     if (!list.length){ host.innerHTML = ""; return; }
     var tone = { "검정": "gy", "와인": "pk", "미정": "yl" };
     function chips(field, label){

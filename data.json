@@ -626,16 +626,6 @@
     "alloc": true
    },
    {
-    "name": "보라님",
-    "handle": "",
-    "cover": "검정",
-    "strap": "미정",
-    "at": "폼 작성 예정",
-    "id": "a3",
-    "note": "1기 참여 · 입금은 나중에",
-    "alloc": true
-   },
-   {
     "name": "신청자 3",
     "handle": "",
     "cover": "와인",
@@ -646,7 +636,17 @@
     "alloc": true
    },
    {
-    "name": "신청자 4",
+    "name": "신청자 4 (환불)",
+    "handle": "",
+    "cover": "",
+    "strap": "",
+    "at": "",
+    "id": "a4r",
+    "note": "환불 완료 · 인원 제외",
+    "refund": true
+   },
+   {
+    "name": "신청자 5",
     "handle": "",
     "cover": "와인",
     "strap": "와인",
@@ -656,13 +656,23 @@
     "alloc": true
    },
    {
-    "name": "신청자 5",
+    "name": "신청자 6",
     "handle": "",
     "cover": "와인",
     "strap": "와인",
     "at": "12/6",
     "id": "a6",
     "note": "네이버 폼 신청",
+    "alloc": true
+   },
+   {
+    "name": "보라님",
+    "handle": "",
+    "cover": "검정",
+    "strap": "미정",
+    "at": "신청 미정",
+    "id": "a3",
+    "note": "1기 참여 · 폼 작성 전 · 입금은 나중에",
     "alloc": true
    }
   ]
