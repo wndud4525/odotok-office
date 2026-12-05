@@ -2077,7 +2077,7 @@ body{padding-bottom:calc(40px + env(safe-area-inset-bottom))}
 
 <script type="application/json" id="fallback">
 {
- "updated": "2026-12-04 09:10",
+ "updated": "2026-12-06 01:20",
  "today": {
   "date": "2026-12-03",
   "weekday": "목",
@@ -2139,7 +2139,7 @@ body{padding-bottom:calc(40px + env(safe-area-inset-bottom))}
    "블로그 초안 3편 · 체험단 61건 결과 대기"
   ],
   "prj": [
-   "걸스저널 시즌2 폼 신청 3명 — 이체 확인 대기",
+   "걸스저널 시즌2 신청 6명 — 이체 확인 대기",
    "12/14 남포동 모임 준비 8항목"
   ],
   "house": [
@@ -2637,7 +2637,7 @@ body{padding-bottom:calc(40px + env(safe-area-inset-bottom))}
   "when": "12/14(월) 18:30 · 남포동",
   "formUrl": "https://naver.me/5HywBIj9",
   "formNote": "네이버 폼 · 2번 문항 금액 2만원 확인 필요",
-  "cap": 5,
+  "cap": 8,
   "stock": {
    "와인": 4,
    "블랙": 4
@@ -2691,7 +2691,8 @@ body{padding-bottom:calc(40px + env(safe-area-inset-bottom))}
     "cover": "와인",
     "strap": "블랙",
     "at": "12/1 12:15",
-    "id": "a1"
+    "id": "a1",
+    "alloc": true
    },
    {
     "name": "신청자 2",
@@ -2699,7 +2700,8 @@ body{padding-bottom:calc(40px + env(safe-area-inset-bottom))}
     "cover": "블랙",
     "strap": "와인",
     "at": "",
-    "id": "a2"
+    "id": "a2",
+    "alloc": true
    },
    {
     "name": "보라님",
@@ -2708,7 +2710,8 @@ body{padding-bottom:calc(40px + env(safe-area-inset-bottom))}
     "strap": "미정",
     "at": "폼 작성 예정",
     "id": "a3",
-    "note": "1기 참여 · 입금은 나중에"
+    "note": "1기 참여 · 입금은 나중에",
+    "alloc": true
    },
    {
     "name": "신청자 3",
@@ -2727,6 +2730,16 @@ body{padding-bottom:calc(40px + env(safe-area-inset-bottom))}
     "strap": "와인",
     "at": "12/4 10:53",
     "id": "a5",
+    "note": "네이버 폼 신청",
+    "alloc": true
+   },
+   {
+    "name": "신청자 5",
+    "handle": "",
+    "cover": "와인",
+    "strap": "와인",
+    "at": "12/6",
+    "id": "a6",
     "note": "네이버 폼 신청",
     "alloc": true
    }
@@ -2785,7 +2798,7 @@ body{padding-bottom:calc(40px + env(safe-area-inset-bottom))}
   {
    "team": "프로젝트팀",
    "title": "걸스저널 만들기 시즌2",
-   "body": "12/14(월) 18:30 남포동 · 폼 신청 3명(보라님 1기·입금 추후) · 준비 8항목(장소·음료·다과·재료 4종)",
+   "body": "12/14(월) 18:30 남포동 · 신청 6명(보라님 1기·입금 추후) · 준비 8항목(장소·음료·다과·재료 4종)",
    "status": "진행 중",
    "meta": "모집·준비"
   }
@@ -4169,7 +4182,7 @@ body{padding-bottom:calc(40px + env(safe-area-inset-bottom))}
       used[k] = (used[k] || 0) + 1;
     });
     host.innerHTML = '<span class="lbl">가죽 재고</span>' + names.map(function(nm){
-      var buy = +stock[nm] || 0, left = Math.max(0, buy - (used[nm] || 0));
+      var buy = +stock[nm] || 0, left = Math.max(0, buy - (used[normColor(nm)] || 0));
       return '<span class="st">' + esc(nm) + ' ' + left + ' <i>/ ' + buy + '</i></span>';
     }).join("") + '<span class="st">배정 ' + allocN + '명</span>';
   }
