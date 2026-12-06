@@ -1204,12 +1204,12 @@ a{color:var(--blue-deep)}
 .syncchip.err{border-color:#FCA5A5;background:#fff;color:var(--pink-deep)}
 
 /* ── 도트 미니룸 배너 · 팀 바로가기 ─────────────────────── */
-.hero{margin-top:14px;border:1px solid var(--line);background:#fff}
+.hero{margin-top:12px;border:1px solid var(--line);background:#fff}
 .hero-img{display:block;width:100%;height:auto;image-rendering:pixelated;image-rendering:crisp-edges}
-.hero-foot{display:flex;align-items:baseline;gap:8px;padding:8px 12px;border-top:1px solid var(--line);background:#fff}
-.hero-foot b{font-size:11.5px;font-weight:700;letter-spacing:-.01em}
-.hero-foot span{font-size:10.5px;color:var(--ink-mute)}
-.hero-foot .hf-r{margin-left:auto;font-family:var(--font-num);font-size:9.5px;color:var(--ink-mute)}
+.hero-foot{display:flex;align-items:baseline;gap:8px;padding:7px 12px;border-top:1px solid var(--line);background:#fff}
+.hero-foot b{flex:none;font-size:11.5px;font-weight:700;letter-spacing:-.01em}
+.hero-foot span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:10.5px;color:var(--ink-mute)}
+.hero-foot .hf-r{flex:none;margin-left:auto;font-family:var(--font-num);font-size:9.5px;color:var(--ink-mute)}
 .teamnav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;
   background:var(--line);border:1px solid var(--line);border-top:0;margin-top:0}
 @media (min-width:720px){.teamnav{grid-template-columns:repeat(6,minmax(0,1fr))}}
@@ -1673,12 +1673,12 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
     </div>
   </header>
 
-  <!-- ══ 도트 미니룸 배너 (태권도 도장) ═══════════════════════ -->
-  <section class="hero" id="office" aria-label="태권도 도장 미니룸 — 단발머리에 도복을 입고 앞차기하는 픽셀 캐릭터">
-    <img class="hero-img" src="assets/banner.png" width="794" height="318" alt="따뜻한 나무 바닥 미니룸에서 짧은 단발머리 캐릭터가 흰 태권도 도복과 검은 띠를 하고 앞차기를 하고 있어요. 옆에는 샌드백과 트로피 선반, 파란·빨간 매트, 시계와 화분이 있는 픽셀 아트.">
+  <!-- ══ 도트 미니룸 배너 (3칸 · 다꾸·태권도·수영) ═════════════ -->
+  <section class="hero" id="office" aria-label="세 칸 미니룸 — 숏컷 캐릭터가 다꾸·태권도·수영을 하는 픽셀 아트">
+    <img class="hero-img" src="assets/banner.png" width="1086" height="320" alt="순백 파스텔 톤 세 칸 미니룸 픽셀 아트. 왼쪽 칸은 짧은 숏컷 캐릭터가 책상에서 다이어리에 스티커와 마스킹테이프로 다꾸를 하고, 가운데 칸은 흰 도복에 검은 띠를 두르고 태권도 앞차기를 하고, 오른쪽 칸은 연분홍 수영복에 수모와 물안경을 쓰고 수영장에서 물장구를 치고 있어요.">
     <div class="hero-foot">
       <b>오늘의 비서실</b>
-      <span>태권도 도장 미니룸 · 여섯 팀이 챙기는 하루</span>
+      <span>다꾸·태권도·수영 · 여섯 팀의 하루</span>
       <span class="hf-r">2026년 12월</span>
     </div>
   </section>
