@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>주영님 비서실</title>
-<meta name="description" content="태권도 도장 미니룸에서 여섯 팀이 일하는 주영님 비서실 — 날씨·일정·오사카 NCLEX 원정·내 웹앱·프로젝트·내집마련 청약을 여섯 팀이 나눠 챙기고, 항목마다 완료·기간만료·삭제를 직접 바꾸는 대시보드.">
+<title>비서실</title>
+<meta name="description" content="태권도 도장 미니룸에서 여섯 팀이 일하는 비서실 — 날씨·일정·오사카 NCLEX 원정·내 웹앱·프로젝트·내집마련 청약을 여섯 팀이 나눠 챙기고, 항목마다 완료·기간만료·삭제를 직접 바꾸는 대시보드.">
 <meta name="theme-color" content="#FFFFFF">
 <link rel="manifest" href="manifest.json">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -1171,7 +1171,7 @@ body{padding-bottom:calc(40px + env(safe-area-inset-bottom))}
 .chatplain a{font-size:10.5px;color:var(--blue-deep);word-break:break-all;text-decoration:underline}
 /* ══════════════════════════════════════════════════════════════
    가계부 스킨 — 순백 바탕 · 완전 직각 · 얇은 회색 선 (2026-12-06)
-   주영님 가계부(mini_apps/odotok-ledger)의 톤: #FFFFFF / #E5E7EB
+   가계부(mini_apps/odotok-ledger)의 톤: #FFFFFF / #E5E7EB
    ══════════════════════════════════════════════════════════════ */
 :root{
   --font-num:'JetBrains Mono',ui-monospace,'SFMono-Regular',Menlo,monospace;
@@ -1663,7 +1663,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
   <header class="top">
     <div class="mark">ㅂ</div>
     <div>
-      <h1>주영님 비서실</h1>
+      <h1>비서실</h1>
       <div class="sub" id="topSub">불이 · 오도독밤 · 옥수수 · 감 · 실이 · 집이 — 여섯 팀이 챙기는 오늘</div>
     </div>
     <div class="right">
@@ -2189,7 +2189,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
   </div>
 
   <footer>
-    <span>주영님 비서실 · <b id="footUpdated">2026-12-01 17:05</b> 기준</span>
+    <span>비서실 · <b id="footUpdated">2026-12-01 17:05</b> 기준</span>
     <span>·</span>
     <span>주영님만 여는 비서실이에요. 주소·연락처·계정 정보는 담지 않았어요.</span>
     <span>·</span>
@@ -6058,7 +6058,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
       body.files[SYNC_FILE] = { content: JSON.stringify(doc) };
       if (!c.gistId){
         return gh("/gists", { method: "POST", body: {
-          description: "주영님 비서실 — 폰·컴퓨터 일정 동기화 (비공개)",
+          description: "비서실 — 폰·컴퓨터 일정 동기화 (비공개)",
           public: false, files: body.files
         } }).then(function(g){
           c.gistId = g.id; putCfg(c);
@@ -6083,7 +6083,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
       var files = {};
       files[SYNC_FILE] = { content: JSON.stringify(doc) };
       return gh("/gists", { method: "POST", body: {
-        description: "주영님 비서실 — 폰·컴퓨터 일정 동기화 (비공개)",
+        description: "비서실 — 폰·컴퓨터 일정 동기화 (비공개)",
         public: false, files: files
       } }).then(function(g){ return (g && g.id) || ""; });
     }
