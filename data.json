@@ -277,8 +277,22 @@
     "date": "2026-12-18",
     "items": [
      {
+      "short": "개인09",
+      "time": "09:30",
+      "title": "개인 일정",
+      "note": "",
+      "tone": "gy"
+     },
+     {
       "short": "개인16",
       "time": "16:00",
+      "title": "개인 일정",
+      "note": "",
+      "tone": "gy"
+     },
+     {
+      "short": "개인17",
+      "time": "17:00",
       "title": "개인 일정",
       "note": "",
       "tone": "gy"
